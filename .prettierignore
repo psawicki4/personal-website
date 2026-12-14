@@ -17,6 +17,5 @@ cypress/support
 
 .nx/self-healing
 # AI agent skills managed by `npx skills` - keep upstream formatting
-.agents/skills
 .claude/skills
 skills-lock.json
