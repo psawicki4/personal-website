@@ -19,7 +19,6 @@
     "list": "Wirtualna Lista",
     "grid": "Zaawansowana Tabela",
     "model-3d": "Wizualizacja 3D",
-    "ai-assistant": "Asystent AI",
     "diagram": "Kreator Diagramów"
   },
   "CONTACT": {
@@ -100,16 +99,6 @@
     "rotation": "Rotacja",
     "lighting": "Oświetlenie",
     "model-animation": "Animacja modelu"
-  },
-  "AI_ASSISTANT": {
-    "header": "Asystent AI",
-    "component-desc": "Zaawansowany asystent AI integrujący multimodalny model Gemini do analizy obrazu w czasie rzeczywistym. Komponent wykorzystuje Web Camera API do przechwytywania otoczenia i zapewnia informację głosową poprzez Speech Synthesis, demonstrując możliwości nowoczesnej sztucznej inteligencji w zwiększaniu dostępności cyfrowej.",
-    "prompt": "Jesteś asystentem osoby niedowidzącej. Opisz zwięźle i naturalnie co znajduje się na zdjęciu. Podaj tylko bezpośrednią odpowiedź, bez wstępów i zakończeń.",
-    "capture": "Opisz co widzisz",
-    "loading": "Przetwarzanie obrazu...",
-    "content-error": "Przepraszam, wystąpił błąd podczas generowania opisu.",
-    "sound-reminder": "Pamiętaj o udostępnieniu kamery i włączeniu dźwięku.",
-    "camera-off": "Dostęp do kamery nie jest włączony."
   },
   "DIAGRAM": {
     "header": "Kreator Diagramów",
