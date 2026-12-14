@@ -1,5 +1,4 @@
 allowBuilds:
-  '@google/genai': false
   '@parcel/watcher': true
   '@swc/core': true
   cypress: true

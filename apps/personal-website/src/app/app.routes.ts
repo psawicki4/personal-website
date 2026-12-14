@@ -22,10 +22,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/model-3d/model-3d.component').then((mod) => mod.Model3DComponent),
   },
   {
-    path: 'ai-assistant',
-    loadComponent: () => import('./pages/ai-assistant/ai-assistant.component').then((mod) => mod.AiAssistantComponent),
-  },
-  {
     path: 'diagram',
     loadComponent: () => import('./pages/diagram/diagram.component').then((mod) => mod.DiagramComponent),
   },
