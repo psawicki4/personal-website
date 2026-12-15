@@ -21,7 +21,7 @@ export const SAMPLE_NODES: Node<NodeData>[] = [
     id: 'is-valid',
     type: 'decision',
     position: { x: 600, y: 375 },
-    data: { label: text('is-valid'), color: '#a65100' },
+    data: { label: text('is-valid'), color: '#9e4d00' },
   },
   {
     id: 'rejection',

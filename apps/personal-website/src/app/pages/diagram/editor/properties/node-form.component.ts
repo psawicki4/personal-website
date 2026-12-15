@@ -57,7 +57,7 @@ export class NodeFormComponent {
   private readonly properties = linkedSignal({ source: this.saved, computation: keepEdits<NodeProperties> });
 
   protected readonly axes = ['x', 'y'] as const;
-  protected readonly colors = ['#27282b', '#691e6b', '#1a3d8a', '#0f6135', '#a65100', '#852323'];
+  protected readonly colors = ['#27282b', '#691e6b', '#1a3d8a', '#0f6135', '#9e4d00', '#852323'];
   protected readonly nodeForm = form(
     this.properties,
     (path) => {
