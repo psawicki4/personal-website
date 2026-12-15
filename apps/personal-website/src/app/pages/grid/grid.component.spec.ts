@@ -1,9 +1,7 @@
-import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoService } from '@jsverse/transloco';
 import { GridApi, GridReadyEvent, StateUpdatedEvent } from 'ag-grid-community';
 import { of } from 'rxjs';
-import { createTranslocoMock, LangService } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { describe, expect, it, Mock, vi } from 'vitest';
 import { GridComponent } from './grid.component';
 import { GridService } from './grid.service';
@@ -13,7 +11,6 @@ describe('GridComponent', () => {
   let fixture: ComponentFixture<GridComponent>;
   let gridServiceSpy: { getCountries: Mock };
 
-  const translocoMock = createTranslocoMock();
   const localStorageMock = {
     getItem: vi.fn().mockReturnValue(null),
     setItem: vi.fn(),
@@ -50,12 +47,7 @@ describe('GridComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [GridComponent],
-      providers: [
-        provideZonelessChangeDetection(),
-        { provide: GridService, useValue: gridServiceSpy },
-        { provide: TranslocoService, useValue: translocoMock },
-        LangService,
-      ],
+      providers: [{ provide: GridService, useValue: gridServiceSpy }, provideTranslocoTesting()],
     });
 
     fixture = TestBed.createComponent(GridComponent);

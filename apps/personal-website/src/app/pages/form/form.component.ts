@@ -1,17 +1,7 @@
 import { ENTER } from '@angular/cdk/keycodes';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { JsonPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild,
-} from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { FormField, form, hidden, max, maxLength, min, required } from '@angular/forms/signals';
 import { provideLuxonDateAdapter } from '@angular/material-luxon-adapter';
 import { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
@@ -101,7 +91,6 @@ const createInitialPetModel = (): PetFormModel => ({
   ],
   templateUrl: './form.component.html',
   styleUrl: './form.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormComponent {
   snackBar = inject(MatSnackBar);
@@ -125,9 +114,9 @@ export class FormComponent {
   ];
   filteredOptions: CatOption[] = [];
   separatorKeysCodes = [ENTER];
-  bredInput = viewChild<ElementRef>('bred');
+  readonly bredInput = viewChild<ElementRef>('bred');
 
-  model = signal<PetFormModel>(createInitialPetModel());
+  readonly model = signal<PetFormModel>(createInitialPetModel());
 
   petForm = form(this.model, (f) => {
     required(f.petType);
@@ -143,7 +132,7 @@ export class FormComponent {
     ageBirthdayValidator(f.cat);
   });
 
-  toys = computed(() => this.petForm.cat.toys().value() ?? []);
+  readonly toys = computed(() => this.petForm.cat.toys().value() ?? []);
 
   constructor() {
     this.filteredOptions = this.options.slice();
@@ -289,9 +278,8 @@ export class FormComponent {
 }
 
 @Component({
-  selector: 'dog-dialog',
-  templateUrl: 'dog-dialog.html',
+  selector: 'psa-dog-dialog',
+  templateUrl: './dog-dialog.html',
   imports: [MatDialogModule, MatButton, TranslocoDirective],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DogDialog {}

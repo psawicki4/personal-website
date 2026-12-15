@@ -2,7 +2,6 @@ import { Directive, inject, TemplateRef } from '@angular/core';
 
 @Directive({
   selector: '[libListItemTemplate]',
-  standalone: true,
 })
 export class ListItemTemplateDirective<T> {
   templateRef: TemplateRef<{ $implicit: T }> = inject(TemplateRef);

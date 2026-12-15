@@ -1,14 +1,5 @@
 import { AG_GRID_LOCALE_EN, AG_GRID_LOCALE_PL } from '@ag-grid-community/locale';
-import {
-  afterNextRender,
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  inject,
-  TemplateRef,
-  viewChild,
-  ViewContainerRef,
-} from '@angular/core';
+import { afterNextRender, Component, effect, inject, TemplateRef, viewChild, ViewContainerRef } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
@@ -37,7 +28,6 @@ ModuleRegistry.registerModules([AllCommunityModule]);
   providers: [CountriesStore],
   templateUrl: './grid.component.html',
   styleUrl: './grid.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GridComponent {
   gridService = inject(GridService);
@@ -45,8 +35,8 @@ export class GridComponent {
   lang = inject(LangService);
   store = inject(CountriesStore);
   portraitService = inject(PortraitService);
-  outletRef = viewChild('outlet', { read: ViewContainerRef });
-  contentRef = viewChild.required('content', { read: TemplateRef<unknown> });
+  readonly outletRef = viewChild('outlet', { read: ViewContainerRef });
+  readonly contentRef = viewChild.required('content', { read: TemplateRef<unknown> });
   theme = themeQuartz.withParams({
     backgroundColor: '#242424',
     headerBackgroundColor: '#102f2f',

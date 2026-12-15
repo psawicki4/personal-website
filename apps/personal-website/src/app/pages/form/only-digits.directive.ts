@@ -1,11 +1,13 @@
-import { Directive, HostListener } from '@angular/core';
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[psaOnlyDigits]',
-  standalone: true,
+  host: {
+    '(keypress)': 'onKeyPress($event)',
+    '(paste)': 'onPaste($event)',
+  },
 })
 export class OnlyDigitsDirective {
-  @HostListener('keypress', ['$event'])
   onKeyPress(event: KeyboardEvent) {
     const newKey = event.key;
 
@@ -14,7 +16,6 @@ export class OnlyDigitsDirective {
     }
   }
 
-  @HostListener('paste', ['$event'])
   onPaste(event: ClipboardEvent) {
     const clipboardData = event.clipboardData;
     if (clipboardData) {

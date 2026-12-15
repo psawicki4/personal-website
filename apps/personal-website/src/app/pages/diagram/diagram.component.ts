@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslocoDirective } from '@jsverse/transloco';
 import {
@@ -33,7 +33,6 @@ import { DEFAULT_DIAGRAM_EDGES, DEFAULT_DIAGRAM_NODES } from './diagram.model';
   providers: [provideNgDiagram()],
   templateUrl: './diagram.component.html',
   styleUrl: './diagram.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DiagramComponent {
   portraitService = inject(PortraitService);

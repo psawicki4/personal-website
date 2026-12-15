@@ -1,8 +1,8 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoService } from '@jsverse/transloco';
 import { provideNgDiagram } from 'ng-diagram';
-import { LangService, createTranslocoMock } from 'utils';
+import { LangService } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DiagramPaletteComponent } from './diagram-palette.component';
 
@@ -20,7 +20,7 @@ describe('DiagramPaletteComponent', () => {
       imports: [DiagramPaletteComponent],
       providers: [
         { provide: LangService, useValue: mockLangService },
-        { provide: TranslocoService, useValue: createTranslocoMock() },
+        provideTranslocoTesting({ pl: { DIAGRAM_PALETTE: { process: 'Proces', decision: 'Decyzja' } } }),
         provideNgDiagram(),
       ],
     }).compileComponents();
@@ -44,11 +44,7 @@ describe('DiagramPaletteComponent', () => {
   });
 
   it('should have initial labels for palette items', () => {
-    // translateSignal in tests with current mock returns the translation function
-    const processLabel = component.processLabel() as any;
-    expect(processLabel('DIAGRAM_PALETTE.process')).toBe('DIAGRAM_PALETTE.process');
-
-    const decisionLabel = component.decisionLabel() as any;
-    expect(decisionLabel('DIAGRAM_PALETTE.decision')).toBe('DIAGRAM_PALETTE.decision');
+    expect(component.processLabel()).toBe('Proces');
+    expect(component.decisionLabel()).toBe('Decyzja');
   });
 });

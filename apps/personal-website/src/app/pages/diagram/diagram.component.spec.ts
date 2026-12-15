@@ -1,8 +1,8 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoService } from '@jsverse/transloco';
 import { provideNgDiagram } from 'ng-diagram';
-import { PortraitService, createTranslocoMock } from 'utils';
+import { PortraitService } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DiagramComponent } from './diagram.component';
 
@@ -20,7 +20,7 @@ describe('DiagramComponent', () => {
       imports: [DiagramComponent],
       providers: [
         { provide: PortraitService, useValue: mockPortraitService },
-        { provide: TranslocoService, useValue: createTranslocoMock() },
+        provideTranslocoTesting(),
         provideNgDiagram(),
       ],
     }).compileComponents();

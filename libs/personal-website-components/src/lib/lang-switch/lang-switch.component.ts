@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { TranslocoService } from '@jsverse/transloco';
 import { LangCode, LangService } from 'utils';
@@ -8,7 +8,6 @@ import { LangCode, LangService } from 'utils';
   imports: [MatButton],
   templateUrl: './lang-switch.component.html',
   styleUrl: './lang-switch.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LangSwitchComponent {
   transloco = inject(TranslocoService);

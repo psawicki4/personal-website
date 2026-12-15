@@ -1,11 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Country } from './country.type';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class GridService {
   httpClient = inject(HttpClient);
 

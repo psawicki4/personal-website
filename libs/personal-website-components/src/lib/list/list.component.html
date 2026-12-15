@@ -5,9 +5,9 @@
         *cdkVirtualFor="let dataItem of data(); let i = index; trackBy: trackBy"
         [id]="i"
         role="option"
-        aria-selected="false"
-        [attr.aria-selected]="selectedItem === dataItem ? 'true' : 'false'"
-        [ngClass]="selectedItem === dataItem ? 'card__selected' : 'card'"
+        [attr.aria-selected]="selectedItem === dataItem"
+        class="card"
+        [class.card__selected]="selectedItem === dataItem"
         matRipple
         [tabindex]="focusableIndex === i ? 0 : -1"
         (click)="selectItem(dataItem)"
@@ -15,8 +15,10 @@
         (keydown.arrowDown)="changeFocus(i + 1)"
         (keydown.arrowUp)="changeFocus(i - 1)"
       >
-        <ng-container [ngTemplateOutlet]="itemTemplate.templateRef" [ngTemplateOutletContext]="{ $implicit: dataItem }">
-        </ng-container>
+        <ng-container
+          [ngTemplateOutlet]="itemTemplate.templateRef"
+          [ngTemplateOutletContext]="{ $implicit: dataItem }"
+        />
       </li>
     </ul>
   }

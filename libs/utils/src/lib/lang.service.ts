@@ -1,9 +1,7 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class LangService {
   private readonly _lang = signal(LangCode.PL);
   readonly lang = this._lang.asReadonly();

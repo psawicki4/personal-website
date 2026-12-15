@@ -58,13 +58,17 @@
     "@nx/angular:library": {
       "linter": "eslint",
       "unitTestRunner": "vitest-analog",
-      "style": "scss",
-      "changeDetection": "OnPush"
+      "style": "scss"
     },
     "@nx/angular:component": {
       "style": "scss",
-      "changeDetection": "OnPush",
       "type": "component"
+    },
+    "@nx/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
     }
   },
   "analytics": false,

@@ -9,7 +9,7 @@
       <form [formRoot]="nodeForm" class="flex flex-col gap-2">
         @for (item of selectedNode().data | keyvalue: () => 0; track item.key) {
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label id="{{ 'label-' + item.key }}">{{ t(item.key) }}</mat-label>
+            <mat-label [id]="`label-${item.key}`">{{ t(item.key) }}</mat-label>
             @switch (item.key) {
               @case ('color') {
                 <input
@@ -18,10 +18,10 @@
                   [colorPicker]="selectedNode().data['color']"
                   cpAlphaChannel="disabled"
                   cpPosition="top-left"
-                  cpPresetLabel="{{ t('preset-colors') }}"
+                  [cpPresetLabel]="t('preset-colors')"
                   [cpPresetColors]="['#27282b', '#691e6b', '#1a3d8a', '#0f6135', '#a65100', '#852323']"
                   (colorPickerChange)="onColorPickerNodeChange($event)"
-                  aria-labelledby="{{ 'label-' + item.key }}"
+                  [aria-labelledby]="`label-${item.key}`"
                 />
               }
               @case ('note') {
@@ -31,11 +31,11 @@
                   [formField]="nodeForm.data[item.key]"
                   rows="2"
                   cdkAutosizeMaxRows="6"
-                  aria-labelledby="{{ 'label-' + item.key }}"
+                  [aria-labelledby]="`label-${item.key}`"
                 ></textarea>
               }
               @default {
-                <input matInput [formField]="nodeForm.data[item.key]" aria-labelledby="{{ 'label-' + item.key }}" />
+                <input matInput [formField]="nodeForm.data[item.key]" [aria-labelledby]="`label-${item.key}`" />
               }
             }
             @if (nodeForm.data[item.key]().invalid()) {
@@ -74,7 +74,7 @@
           </mat-form-field>
         </div>
 
-        <button matButton="outlined" color="primary" type="submit" [disabled]="nodeForm().invalid()">
+        <button matButton="outlined" type="submit" [disabled]="nodeForm().invalid()">
           {{ t('update') }}
         </button>
       </form>
@@ -82,7 +82,7 @@
       <form [formRoot]="edgeForm" class="flex flex-col gap-2">
         @for (item of selectedEdge().data | keyvalue: () => 0; track item.key) {
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label id="{{ 'label-' + item.key }}">{{ t(item.key) }}</mat-label>
+            <mat-label [id]="`label-${item.key}`">{{ t(item.key) }}</mat-label>
             @switch (item.key) {
               @case ('color') {
                 <input
@@ -91,10 +91,10 @@
                   [colorPicker]="selectedEdge().data['color']"
                   cpAlphaChannel="disabled"
                   cpPosition="top-left"
-                  cpPresetLabel="{{ t('preset-colors') }}"
+                  [cpPresetLabel]="t('preset-colors')"
                   [cpPresetColors]="['#6f7480', '#3498db', '#2ecc71', '#9b59b6', '#e74c3c', '#f39c12']"
                   (colorPickerChange)="onColorPickerEdgeChange($event)"
-                  aria-labelledby="{{ 'label-' + item.key }}"
+                  [aria-labelledby]="`label-${item.key}`"
                 />
               }
               @case ('width') {
@@ -103,18 +103,18 @@
                   type="number"
                   class="number"
                   [formField]="edgeForm.data[item.key]"
-                  aria-labelledby="{{ 'label-' + item.key }}"
+                  [aria-labelledby]="`label-${item.key}`"
                 />
               }
               @case ('dashArray') {
-                <mat-select [formField]="edgeForm.data[item.key]" aria-labelledby="{{ 'label-' + item.key }}">
+                <mat-select [formField]="edgeForm.data[item.key]" [aria-labelledby]="`label-${item.key}`">
                   @for (line of lines; track line) {
                     <mat-option [value]="line.value">{{ t(line.viewValue) }}</mat-option>
                   }
                 </mat-select>
               }
               @default {
-                <input matInput [formField]="edgeForm.data[item.key]" aria-labelledby="{{ 'label-' + item.key }}" />
+                <input matInput [formField]="edgeForm.data[item.key]" [aria-labelledby]="`label-${item.key}`" />
               }
             }
             @if (edgeForm.data[item.key]().invalid()) {
@@ -123,7 +123,7 @@
           </mat-form-field>
         }
 
-        <button matButton="outlined" color="primary" type="submit" [disabled]="edgeForm().invalid()">
+        <button matButton="outlined" type="submit" [disabled]="edgeForm().invalid()">
           {{ t('update') }}
         </button>
       </form>
