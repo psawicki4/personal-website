@@ -4,6 +4,9 @@
   "skip-to-content": "Przejdź do treści",
   "open-menu": "Otwórz menu",
   "background-credits": "Grafika w tle: kjpargeter / Freepik",
+  "loading": "Ładowanie",
+  "try-again": "Spróbuj ponownie",
+  "rotate-screen": "Przełącz na tryb poziomy",
   "META": {
     "home": {
       "title": "Piotr Sawicki – programista Angular",
@@ -120,7 +123,7 @@
     "languages": "Języki",
     "csv-export": "Eksport do pliku CSV",
     "reset-state": "Reset stanu",
-    "landscape": "Przełącz na tryb poziomy"
+    "error": "Nie udało się pobrać listy krajów."
   },
   "MODEL_3D": {
     "header": "Wizualizacja 3D",
@@ -133,15 +136,12 @@
     "model-animation": "Animacja modelu"
   },
   "MODEL_VIEWER": {
-    "loading": "Ładowanie modelu",
     "error": "Nie udało się załadować modelu.",
-    "retry": "Spróbuj ponownie",
     "unsupported": "Ta przeglądarka nie obsługuje WebGL, więc nie pokaże modelu 3D."
   },
   "DIAGRAM": {
     "header": "Kreator Diagramów",
     "add-note": "Dodaj notatkę",
-    "landscape": "Przełącz na tryb poziomy",
     "component-desc": "Interaktywny kreator diagramów z funkcją przeciągnij i upuść, zbudowany z użyciem biblioteki ngDiagram. Komponent zawiera paletę z elementami diagramu oraz możliwość konfigurowania ich właściwości w panelu bocznym."
   },
   "DIAGRAM_SIDEBAR": {

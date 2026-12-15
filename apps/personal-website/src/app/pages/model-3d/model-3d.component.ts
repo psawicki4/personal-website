@@ -3,7 +3,7 @@ import { MatButton } from '@angular/material/button';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { CardComponent } from 'personal-website-components';
+import { CardComponent, SpinnerComponent } from 'personal-website-components';
 import { ModelViewerComponent } from 'personal-website-components/model-viewer';
 import { mediaQuery } from 'utils';
 import { models } from './models';
@@ -17,6 +17,7 @@ import { models } from './models';
     MatSlider,
     MatSliderThumb,
     ModelViewerComponent,
+    SpinnerComponent,
     TranslocoDirective,
   ],
   templateUrl: './model-3d.component.html',

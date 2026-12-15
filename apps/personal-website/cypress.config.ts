@@ -19,6 +19,7 @@ export default defineConfig({
     defaultCommandTimeout: 10_000,
     viewportWidth: 1600,
     viewportHeight: 900,
+    downloadsFolder: '../../dist/cypress/apps/personal-website/downloads',
     setupNodeEvents(on, config) {
       on('before:browser:launch', ({ family }, options) => {
         if (family === 'chromium') {

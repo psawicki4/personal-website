@@ -4,6 +4,9 @@
   "skip-to-content": "Skip to content",
   "open-menu": "Open the menu",
   "background-credits": "Background image: kjpargeter / Freepik",
+  "loading": "Loading",
+  "try-again": "Try again",
+  "rotate-screen": "Switch to landscape mode",
   "META": {
     "home": {
       "title": "Piotr Sawicki – Angular developer",
@@ -120,7 +123,7 @@
     "languages": "Languages",
     "csv-export": "Export to CSV",
     "reset-state": "Reset state",
-    "landscape": "Switch to landscape mode"
+    "error": "The list of countries could not be loaded."
   },
   "MODEL_3D": {
     "header": "3D Visualization",
@@ -133,15 +136,12 @@
     "model-animation": "Model animation"
   },
   "MODEL_VIEWER": {
-    "loading": "Loading the model",
     "error": "The model could not be loaded.",
-    "retry": "Try again",
     "unsupported": "This browser doesn't support WebGL, so it can't show the 3D model."
   },
   "DIAGRAM": {
     "header": "Diagram Builder",
     "add-note": "Add note",
-    "landscape": "Switch to landscape mode",
     "component-desc": "An interactive diagram builder with drag-and-drop functionality, built using the ngDiagram library. The component includes a palette of diagram elements and the ability to configure their properties in a sidebar."
   },
   "DIAGRAM_SIDEBAR": {

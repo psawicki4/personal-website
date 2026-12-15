@@ -1,0 +1,18 @@
+<div *transloco="let t; prefix: 'GRID'" class="self-end flex gap-4">
+  <button type="button" matButton [disabled]="!api()" (click)="api()?.setState({})">{{ t('reset-state') }}</button>
+  <button type="button" matButton [disabled]="!api()" (click)="api()?.exportDataAsCsv({ fileName: 'countries' })">
+    {{ t('csv-export') }}
+  </button>
+</div>
+<!-- AG Grid cannot change its language, so new options need a new grid. It continues from the saved state. -->
+@for (gridOptions of [options()]; track gridOptions) {
+  <ag-grid-angular
+    class="h-[530px]"
+    [gridOptions]="gridOptions"
+    [modules]="modules"
+    [rowData]="countries()"
+    [loading]="loading()"
+    (gridReady)="api.set($event.api)"
+    (stateUpdated)="saveState($event.state)"
+  />
+}

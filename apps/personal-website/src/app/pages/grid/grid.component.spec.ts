@@ -1,95 +1,96 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { GridApi, GridReadyEvent, StateUpdatedEvent } from 'ag-grid-community';
-import { of } from 'rxjs';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component, input, PLATFORM_ID } from '@angular/core';
+import { ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideIcons } from 'personal-website-components/icons';
 import { provideTranslocoTesting } from 'utils/testing';
-import { describe, expect, it, Mock, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { CountriesTableComponent } from './countries-table.component';
+import { Country } from './country';
 import { GridComponent } from './grid.component';
-import { GridService } from './grid.service';
+
+const POLAND = {
+  name: 'Poland',
+  capital: 'Warsaw',
+  region: 'Europe',
+  population: 37_950_802,
+  area: 312_679,
+  independent: true,
+  languages: [{ name: 'Polish' }],
+};
+
+/** Writes down what the real table would show. */
+@Component({
+  selector: 'psa-countries-table',
+  template: `{{ loading() ? 'loading' : countries()[0]?.name }}`,
+})
+class FakeCountriesTableComponent {
+  readonly countries = input.required<Country[]>();
+  readonly loading = input.required<boolean>();
+}
 
 describe('GridComponent', () => {
-  let component: GridComponent;
   let fixture: ComponentFixture<GridComponent>;
-  let gridServiceSpy: { getCountries: Mock };
 
-  const localStorageMock = {
-    getItem: vi.fn().mockReturnValue(null),
-    setItem: vi.fn(),
-    removeItem: vi.fn(),
-    clear: vi.fn(),
-    length: 0,
-    key: vi.fn(),
-  };
+  const element = () => fixture.nativeElement as HTMLElement;
+  const table = () => element().querySelector('psa-countries-table')?.textContent.trim();
+  const request = () => TestBed.inject(HttpTestingController).expectOne(({ url }) => url.includes('countries.dev'));
 
-  beforeEach(() => {
-    Object.defineProperty(globalThis, 'localStorage', {
-      value: localStorageMock,
-      writable: true,
-      configurable: true,
-    });
-
-    Object.defineProperty(globalThis, 'matchMedia', {
-      writable: true,
-      value: vi.fn().mockImplementation((query) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(), // deprecated
-        removeListener: vi.fn(), // deprecated
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
-    });
-
-    gridServiceSpy = {
-      getCountries: vi.fn().mockReturnValue(of([])),
-    };
-
-    TestBed.configureTestingModule({
-      imports: [GridComponent],
-      providers: [{ provide: GridService, useValue: gridServiceSpy }, provideIcons(), provideTranslocoTesting()],
-    });
-
+  async function createPage() {
     fixture = TestBed.createComponent(GridComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
+    const [deferredTable] = await fixture.getDeferBlocks();
+    await deferredTable?.render(DeferBlockState.Complete);
+  }
+
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      deferBlockBehavior: DeferBlockBehavior.Manual,
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideIcons(), provideTranslocoTesting()],
+    })
+      .overrideComponent(GridComponent, {
+        remove: { imports: [CountriesTableComponent] },
+        add: { imports: [FakeCountriesTableComponent] },
+      })
+      .compileComponents()
+  );
+
+  it('should show countries in the table', async () => {
+    await createPage();
+    expect(table()).toBe('loading');
+
+    request().flush([POLAND]);
+    await fixture.whenStable();
+
+    expect(table()).toBe('Poland');
   });
 
-  it('should fetch countries on init', () => {
-    expect(gridServiceSpy.getCountries).toHaveBeenCalled();
+  it('should let people try again when countries fail to load', async () => {
+    await createPage();
+    request().flush(null, { status: 503, statusText: 'Service Unavailable' });
+    await fixture.whenStable();
+    expect(table()).toBeUndefined();
+
+    element().querySelector<HTMLButtonElement>('lib-load-error button')?.click();
+    fixture.detectChanges();
+    request().flush([POLAND]);
+    await fixture.whenStable();
+
+    expect(element().querySelector('lib-load-error')).toBeNull();
   });
 
-  it('should set API on grid ready', () => {
-    const apiMock = { exportDataAsCsv: vi.fn() } as unknown as GridApi;
-    const event = { api: apiMock } as GridReadyEvent;
+  it('should not trust an answer of an unexpected shape', async () => {
+    await createPage();
+    request().flush([{ ...POLAND, languages: 'Polish' }]);
+    await fixture.whenStable();
 
-    component.onGridReady(event);
-
-    expect(component.gridApi).toBe(apiMock);
+    expect(element().querySelector('lib-load-error')).not.toBeNull();
   });
 
-  it('should export data', () => {
-    const apiMock = { exportDataAsCsv: vi.fn() } as unknown as GridApi;
-    component.gridApi = apiMock;
+  it('should not load countries on the server', async () => {
+    TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+    await createPage();
 
-    component.export();
-
-    expect(apiMock.exportDataAsCsv).toHaveBeenCalled();
-  });
-
-  it('should update state in local storage', () => {
-    const state = { some: 'state' };
-
-    component.updateState({ state } as unknown as StateUpdatedEvent);
-
-    expect(localStorageMock.setItem).toHaveBeenCalledWith('gridState', JSON.stringify(state));
-  });
-
-  it('should reset state', () => {
-    component.resetState();
-
-    expect(localStorageMock.removeItem).toHaveBeenCalledWith('gridState');
-    expect(component.initialState).toEqual({});
+    TestBed.inject(HttpTestingController).verify();
   });
 });

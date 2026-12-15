@@ -75,7 +75,7 @@ export default [
   {
     // Still to be rewritten, then these files follow the same rules as the rest
     files: [
-      '**/pages/{diagram,form,grid,list-page}/**/*.ts',
+      '**/pages/{diagram,form,list-page}/**/*.ts',
       'src/lib/{diagram,list}/**/*.ts',
       'libs/*/src/lib/{diagram,list}/**/*.ts',
       '**/list-item-template.directive.ts',
