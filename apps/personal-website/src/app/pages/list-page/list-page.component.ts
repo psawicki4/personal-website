@@ -28,13 +28,10 @@ import { RoomsStore } from './rooms.store';
 export class ListPageComponent implements OnInit {
   store = inject(RoomsStore);
   skip = 0;
-  allRooms = Array.from(
-    { length: 10000 },
-    (_, index): Room => ({
-      id: index + 1,
-      booked: false,
-    })
-  ).filter((i) => i.id !== 404);
+  allRooms = Array.from({ length: 10000 }, (_, index): Room => ({
+    id: index + 1,
+    booked: false,
+  })).filter((i) => i.id !== 404);
 
   ngOnInit(): void {
     this.getFirstRooms();
