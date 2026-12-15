@@ -1,6 +1,36 @@
 {
   "contact": "Contact",
   "language": "Language",
+  "META": {
+    "home": {
+      "title": "Piotr Sawicki – Angular developer",
+      "description": "Portfolio of an Angular developer with live demos: a dynamic form, a virtual list, a data grid, 3D graphics and a diagram builder. The code is on GitHub."
+    },
+    "model-3d": {
+      "title": "3D visualization in Three.js | Piotr Sawicki",
+      "description": "A 3D model viewer built with Three.js: rotate and zoom, adjust the light, turn on automatic rotation and model animations."
+    },
+    "diagram": {
+      "title": "Diagram builder in ngDiagram | Piotr Sawicki",
+      "description": "A diagram builder made with ngDiagram: drag elements from the palette, connect them and edit labels, colors and line styles."
+    },
+    "form": {
+      "title": "Dynamic form in Angular | Piotr Sawicki",
+      "description": "A form built with Angular Signal Forms: fields that depend on earlier answers, cross-field validation and a live preview of the model."
+    },
+    "grid": {
+      "title": "Data table in AG Grid | Piotr Sawicki",
+      "description": "Countries of the world in AG Grid: filtering, sorting, custom column layout, saved state and CSV export."
+    },
+    "list": {
+      "title": "Virtual list in Angular | Piotr Sawicki",
+      "description": "An infinite list built with Angular CDK: data loads while you scroll and only the visible items stay in the document."
+    },
+    "not-found": {
+      "title": "Page not found | Piotr Sawicki",
+      "description": "There is no page at this address."
+    }
+  },
   "HOME": {
     "hello": "Hi there!",
     "my-name-is": "I'm",
@@ -131,5 +161,10 @@
     "in-out": "In-out",
     "group": "Group",
     "note": "Note"
+  },
+  "NOT_FOUND": {
+    "header": "Page not found",
+    "hint": "There is nothing at this address. Check it for typos or go to the home page.",
+    "go-home": "Home page"
   }
 }

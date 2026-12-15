@@ -20,11 +20,9 @@
         "tsConfig": "apps/personal-website/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
-          "apps/personal-website/src/favicon.ico",
           {
-            "glob": "{fonts,models}/**/*",
-            "input": "apps/personal-website/src/assets",
-            "output": "assets"
+            "glob": "**/*",
+            "input": "apps/personal-website/public"
           }
         ],
         "styles": ["apps/personal-website/src/styles.scss"],
