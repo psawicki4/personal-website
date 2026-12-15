@@ -1,6 +1,36 @@
 {
   "contact": "Kontakt",
   "language": "Język",
+  "META": {
+    "home": {
+      "title": "Piotr Sawicki – programista Angular",
+      "description": "Portfolio programisty Angular z działającymi demo: dynamiczny formularz, wirtualna lista, tabela danych, grafika 3D i kreator diagramów. Kod jest na GitHubie."
+    },
+    "model-3d": {
+      "title": "Wizualizacja 3D w Three.js | Piotr Sawicki",
+      "description": "Przeglądarka modeli 3D w Three.js: obracanie i przybliżanie, regulacja światła, automatyczna rotacja i animacje modeli."
+    },
+    "diagram": {
+      "title": "Kreator diagramów w ngDiagram | Piotr Sawicki",
+      "description": "Kreator diagramów w ngDiagram: elementy przeciągane z palety, połączenia między nimi oraz edycja etykiet, kolorów i stylu linii."
+    },
+    "form": {
+      "title": "Dynamiczny formularz w Angularze | Piotr Sawicki",
+      "description": "Formularz w Angular Signal Forms: pola zależne od wcześniejszych odpowiedzi, walidacja między polami i podgląd modelu na żywo."
+    },
+    "grid": {
+      "title": "Tabela danych w AG Grid | Piotr Sawicki",
+      "description": "Kraje świata w tabeli AG Grid: filtrowanie, sortowanie, zmiana układu kolumn, zapamiętywanie stanu i eksport do CSV."
+    },
+    "list": {
+      "title": "Wirtualna lista w Angularze | Piotr Sawicki",
+      "description": "Nieskończona lista w Angular CDK: dane doczytują się podczas przewijania, a w dokumencie są tylko widoczne elementy."
+    },
+    "not-found": {
+      "title": "Nie znaleziono strony | Piotr Sawicki",
+      "description": "Pod tym adresem nie ma żadnej strony."
+    }
+  },
   "HOME": {
     "hello": "Cześć!",
     "my-name-is": "Nazywam się",
@@ -131,5 +161,10 @@
     "in-out": "Wejście/wyjście",
     "group": "Grupa",
     "note": "Notatka"
+  },
+  "NOT_FOUND": {
+    "header": "Nie znaleziono strony",
+    "hint": "Pod tym adresem nic nie ma. Sprawdź, czy nie zawiera literówki, albo przejdź na stronę główną.",
+    "go-home": "Strona główna"
   }
 }

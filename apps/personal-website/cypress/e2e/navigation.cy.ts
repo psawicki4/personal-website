@@ -32,6 +32,15 @@ describe('Navigation', () => {
     cy.contains('a', 'Wirtualna Lista').should('not.be.visible');
   });
 
+  it('should lead from an unknown address to the home page', () => {
+    cy.visit('/no/such-page', { failOnStatusCode: false });
+    waitForHydration();
+
+    cy.contains('main a', /Strona główna|Home page/).click();
+
+    cy.location('pathname').should('eq', '/');
+  });
+
   it('should show contact details in a dialog', () => {
     visitPage('/');
 
@@ -53,6 +62,7 @@ describe('Language', () => {
     cy.get('main h1').should('have.text', 'Hi there!');
     cy.contains('a:visible', 'Virtual List').should('exist');
     cy.get('html').should('have.attr', 'lang', 'en');
+    cy.title().should('eq', 'Piotr Sawicki – Angular developer');
 
     cy.reload();
     waitForHydration();
