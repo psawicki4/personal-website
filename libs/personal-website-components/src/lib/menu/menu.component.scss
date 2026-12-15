@@ -8,8 +8,7 @@
   background-color: var.$surface-high;
 }
 
-@media (max-width: 992px) {
-  .mdc-list-item:focus::before {
-    background: transparent;
-  }
+// After a tap or a click the active page is highlighted, a second highlight is only for the keyboard
+.mdc-list-item:focus:not(:focus-visible)::before {
+  background: transparent;
 }

@@ -1,10 +1,10 @@
 <ng-container *transloco="let t; prefix: 'FORM'">
   <lib-card>
     <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
-    <p class="mb-8 md:hidden">{{ t('component-desc-mobile') }}</p>
-    <p class="mb-8 max-md:hidden">{{ t('component-desc-desktop') }}</p>
-    <div class="w-full flex flex-col md:flex-row gap-8">
-      <div class="flex flex-col items-center md:w-1/2">
+    <p class="mb-8 @3xl:hidden">{{ t('component-desc-mobile') }}</p>
+    <p class="mb-8 @max-3xl:hidden">{{ t('component-desc-desktop') }}</p>
+    <div class="w-full flex flex-col @3xl:flex-row gap-8">
+      <div class="flex flex-col items-center @3xl:w-1/2">
         <form class="flex flex-col gap-4 items-center">
           <p>{{ t('dog-or-cat') }}</p>
           <mat-radio-group [formField]="petForm.petType" data-testid="petType">
@@ -111,8 +111,8 @@
                 @for (toy of toys(); track toy) {
                   <mat-chip-row (removed)="removeToy(toy)">
                     {{ toy }}
-                    <button type="button" matChipRemove>
-                      <mat-icon fontIcon="cancel" />
+                    <button type="button" matChipRemove [aria-label]="t('remove-toy', { toy })">
+                      <mat-icon svgIcon="cancel" />
                     </button>
                   </mat-chip-row>
                 }
@@ -159,9 +159,9 @@
           }
         </form>
       </div>
-      <div class="divider max-md:hidden"></div>
-      <div class="flex flex-col gap-8 sm:ml-8 md:w-1/2">
-        <p class="text-center md:text-left">{{ t('form-model') }}</p>
+      <div class="divider @max-3xl:hidden"></div>
+      <div class="flex flex-col gap-8 @3xl:ml-8 @3xl:w-1/2">
+        <p class="text-center @3xl:text-left">{{ t('form-model') }}</p>
         <pre class="wrap-anywhere whitespace-pre-wrap">{{ model() | json }}</pre>
       </div>
     </div>

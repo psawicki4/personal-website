@@ -2,21 +2,21 @@ import { Component } from '@angular/core';
 import { MatAnchor, MatButton } from '@angular/material/button';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ReverseMailDirective } from './reverse-mail.directive';
 
 @Component({
   selector: 'lib-contact-dialog',
   imports: [
+    MatAnchor,
+    MatButton,
+    MatDialogActions,
+    MatDialogClose,
     MatDialogContent,
     MatDialogTitle,
     TranslocoDirective,
-    MatDialogActions,
-    MatButton,
-    MatDialogClose,
-    MatAnchor,
-    ReverseMailDirective,
   ],
   templateUrl: './contact-dialog.component.html',
-  styleUrl: './contact-dialog.component.scss',
 })
-export class ContactDialogComponent {}
+export class ContactDialogComponent {
+  /** In two parts, because bots look for addresses also in public repositories. */
+  protected readonly email = ['kontakt', 'psawicki.dev'].join('@');
+}

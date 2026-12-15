@@ -25,18 +25,28 @@ describe('Navigation', () => {
     visitPage('/');
 
     cy.contains('a', 'Wirtualna Lista').should('not.be.visible');
-    cy.get('button[aria-label="menu"]').click();
+    cy.get('button[aria-label="Otwórz menu"]').click();
     cy.contains('a:visible', 'Wirtualna Lista').click();
 
     cy.location('pathname').should('eq', '/list');
     cy.contains('a', 'Wirtualna Lista').should('not.be.visible');
   });
 
-  it('should lead from an unknown address to the home page', () => {
-    cy.visit('/no/such-page', { failOnStatusCode: false });
-    waitForHydration();
+  it('should let keyboard users skip the menu', () => {
+    visitPage('/form');
 
-    cy.contains('main a', /Strona główna|Home page/).click();
+    cy.press(Cypress.Keyboard.Keys.TAB);
+    cy.focused().should('be.visible').and('have.text', 'Przejdź do treści');
+    cy.press(Cypress.Keyboard.Keys.ENTER);
+
+    cy.focused().should('match', 'main');
+    cy.location('pathname').should('eq', '/form');
+  });
+
+  it('should lead from an unknown address to the home page', () => {
+    visitPage('/no/such-page');
+
+    cy.contains('main a', 'Strona główna').click();
 
     cy.location('pathname').should('eq', '/');
   });
@@ -46,6 +56,9 @@ describe('Navigation', () => {
 
     cy.contains('button', 'Kontakt').click();
     cy.get('[role="dialog"]').should('be.visible').and('contain', 'LinkedIn').and('contain', 'GitHub');
+    cy.contains('[role="dialog"] a', 'kontakt@')
+      .should('have.attr', 'href')
+      .and('match', /^mailto:kontakt@/);
 
     cy.contains('[role="dialog"] button', 'Zamknij').click();
     cy.get('[role="dialog"]').should('not.exist');

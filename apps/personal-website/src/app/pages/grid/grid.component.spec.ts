@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GridApi, GridReadyEvent, StateUpdatedEvent } from 'ag-grid-community';
 import { of } from 'rxjs';
+import { provideIcons } from 'personal-website-components/icons';
 import { provideTranslocoTesting } from 'utils/testing';
 import { describe, expect, it, Mock, vi } from 'vitest';
 import { GridComponent } from './grid.component';
@@ -47,7 +48,7 @@ describe('GridComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [GridComponent],
-      providers: [{ provide: GridService, useValue: gridServiceSpy }, provideTranslocoTesting()],
+      providers: [{ provide: GridService, useValue: gridServiceSpy }, provideIcons(), provideTranslocoTesting()],
     });
 
     fixture = TestBed.createComponent(GridComponent);

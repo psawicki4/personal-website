@@ -5,6 +5,7 @@ import { MatButtonHarness } from '@angular/material/button/testing';
 import { MatDialogHarness } from '@angular/material/dialog/testing';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { provideIcons } from '../icons/icons';
 import { HeaderComponent } from './header.component';
 
 describe('HeaderComponent', () => {
@@ -13,7 +14,12 @@ describe('HeaderComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslocoTesting({ pl: { contact: 'Kontakt', CONTACT: { contact: 'Napisz do mnie' } } })],
+      providers: [
+        provideIcons(),
+        provideTranslocoTesting({
+          pl: { contact: 'Kontakt', 'open-menu': 'Otwórz menu', CONTACT: { contact: 'Napisz do mnie' } },
+        }),
+      ],
     });
     fixture = TestBed.createComponent(HeaderComponent);
     loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
@@ -23,7 +29,7 @@ describe('HeaderComponent', () => {
     const openMenu = vi.fn();
     fixture.componentInstance.open.subscribe(openMenu);
 
-    const button = await loader.getHarness(MatButtonHarness.with({ selector: '[aria-label="menu"]' }));
+    const button = await loader.getHarness(MatButtonHarness.with({ selector: '[aria-label="Otwórz menu"]' }));
     await button.click();
 
     expect(openMenu).toHaveBeenCalledOnce();

@@ -1,8 +1,8 @@
-<ng-container *transloco="let t; prefix: 'MODEL_3D'">
-  <lib-card class="h-full">
+<lib-card *transloco="let t; prefix: 'MODEL_3D'" class="h-full">
+  <div class="h-full flex flex-col">
     <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
     <p class="mb-4">{{ t('component-desc') }}</p>
-    <div class="flex flex-col md:flex-row gap-8 md:gap-32 justify-center items-center">
+    <div class="flex flex-wrap gap-x-24 gap-y-8 justify-center items-center">
       <div class="flex flex-row gap-4 items-center">
         <button type="button" matButton="outlined" class="text-nowrap" (click)="loadModel('stylized_ww1_plane')">
           {{ t('stylized_ww1_plane') }}
@@ -14,7 +14,7 @@
           {{ t('sea_turtle') }}
         </button>
       </div>
-      <div class="flex flex-col md:flex-row md:gap-8 gap-4 items-center">
+      <div class="flex flex-wrap gap-x-8 gap-y-4 justify-center items-center text-nowrap">
         <mat-slide-toggle checked="true" labelPosition="before" (change)="toggleRotation($event)"
           >{{ t('rotation') }}
         </mat-slide-toggle>
@@ -32,5 +32,5 @@
     <div #canvas class="canvas relative grab">
       <p class="absolute bottom-0 w-full text-center text-xs italic text-gray-400">{{ credits() }}</p>
     </div>
-  </lib-card>
-</ng-container>
+  </div>
+</lib-card>

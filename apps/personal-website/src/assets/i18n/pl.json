@@ -1,6 +1,9 @@
 {
   "contact": "Kontakt",
   "language": "Język",
+  "skip-to-content": "Przejdź do treści",
+  "open-menu": "Otwórz menu",
+  "background-credits": "Grafika w tle: kjpargeter / Freepik",
   "META": {
     "home": {
       "title": "Piotr Sawicki – programista Angular",
@@ -38,13 +41,14 @@
     "philosophy": "Niniejsza strona służy mi do implementacji i prezentacji najnowszych rozwiązań technologicznych, które łączę z dbałością o architekturę oraz maksymalną wydajność kodu.",
     "repository": "Kod źródłowy znajdziesz tutaj:",
     "tools": "Stack technologiczny tej aplikacji:",
-    "including": "w tym Signals, Standalone, SSR i Zone-less",
+    "including": "w tym Signals, Standalone, SSR i Zoneless",
     "grid": "Analiza danych",
     "date-time": "Obsługa czasu",
     "state": "Zarządzanie stanem",
     "tests": "Testy"
   },
   "MENU": {
+    "label": "Główne menu",
     "home": "Start",
     "form": "Dynamiczny Formularz",
     "list": "Wirtualna Lista",
@@ -73,11 +77,11 @@
     "invalid-date-format": "Błędny format daty (YYYY-MM-DD)",
     "description": "Opis",
     "birthday": "Data urodzin (jeśli znana)",
-    "sterilized": "Wysterylizowany",
     "purebred": "Rasowy",
     "breed": "Rasa",
     "favourite-toys": "Ulubione zabawki",
     "new-toy": "Nowa zabawka...",
+    "remove-toy": "Usuń zabawkę: {{toy}}",
     "toys-hint": "Zatwierdzaj enterem",
     "beauty": "Piękno",
     "beauty-error": "Piękno kota nie może wynosić poniżej 5",
@@ -88,12 +92,12 @@
     "choose-cat": "Lepiej wybierz kota",
     "choose-cat__btn": "No dobrze...",
     "valid-form": "Gotowe, {{value}} chce się pobawić!",
-    "ok": "ok",
+    "ok": "OK",
     "invalid-form": "Formularz zawiera błędy. Popraw dane, aby kontynuować."
   },
   "LIST": {
     "header": "Nieskończona wirtualna lista",
-    "component-desc": "Implementacja listy, która łączy w sobie dwa rozwiązania: \"nieskończoność\", czyli ciągłe dokładanie kolejnych elementów do źródła danych listy oraz \"wirtualność\", czyli dynamiczne dodawanie i usuwanie elementów listy z struktury dokumentu. Dzięki temu nawet największe listy szybko się ładują i pozostają responsywne.",
+    "component-desc": "Implementacja listy, która łączy w sobie dwa rozwiązania: \"nieskończoność\", czyli ciągłe dokładanie kolejnych elementów do źródła danych listy oraz \"wirtualność\", czyli dynamiczne dodawanie i usuwanie elementów listy ze struktury dokumentu. Dzięki temu nawet największe listy szybko się ładują i pozostają responsywne.",
     "hello": "Witamy w nieskończonym hotelu. Prosimy wybrać pokój:",
     "room-number": "Pokój numer",
     "room-nr": "Pokój nr",
@@ -106,14 +110,14 @@
   },
   "GRID": {
     "header": "Zaawansowana Tabela",
-    "component-desc": "Kompleksowa implementacja tabeli danych klasy Enterprise oparta na AG Grid. Zawiera mechanizmy zarządzania stanem widoku (filtrowanie, sortowanie, układ i rozmiar kolumn), obsługę dużych zbiorów danych, automatyczne zapamiętywanie stanu grida oraz eksport raportów do CSV.",
+    "component-desc": "Rozbudowana tabela danych oparta na AG Grid Community. Zawiera mechanizmy zarządzania stanem widoku (filtrowanie, sortowanie, układ i rozmiar kolumn), obsługę dużych zbiorów danych, automatyczne zapamiętywanie stanu grida oraz eksport raportów do CSV.",
     "name": "Nazwa",
     "capital": "Stolica",
     "population": "Populacja",
-    "region": "Obszar",
+    "region": "Region",
     "area": "Powierzchnia",
     "independent": "Niepodległy",
-    "languages": "Język",
+    "languages": "Języki",
     "csv-export": "Eksport do pliku CSV",
     "reset-state": "Reset stanu",
     "landscape": "Przełącz na tryb poziomy"
@@ -122,11 +126,11 @@
     "header": "Wizualizacja 3D",
     "component-desc": "Interaktywna przeglądarka modeli 3D zbudowana z użyciem biblioteki Three.js. Funkcje obejmują ładowanie różnych modeli GLB, automatyczną rotację modelu, regulowaną intensywność oświetlenia, sterowanie kamerą (orbit controls) oraz obsługę animacji modeli.",
     "hover_bike": "Sci-fi",
-    "hover_bike__credits": "\"Hover bike - \"The Rocket\"\" (https://skfb.ly/6RvML) by TuppsM is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).",
+    "hover_bike__credits": "\"Hover bike - \"The Rocket\"\" (https://skfb.ly/6RvML) by TuppsM is licensed under Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).",
     "stylized_ww1_plane": "Samolot",
-    "stylized_ww1_plane__credits": "\"Stylized WW1 Plane\" (https://skfb.ly/6ZFnM) by AntijnvanderGun is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).",
+    "stylized_ww1_plane__credits": "\"Stylized WW1 Plane\" (https://skfb.ly/6ZFnM) by AntijnvanderGun is licensed under Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).",
     "sea_turtle": "Żółw",
-    "sea_turtle__credits": "\"Model 72B - Juvenile Green Sea Turtle\" (https://skfb.ly/6UPIR) by DigitalLife3D is licensed under Creative Commons Attribution-NonCommercial (http://creativecommons.org/licenses/by-nc/4.0/).",
+    "sea_turtle__credits": "\"Model 72B - Juvenile Green Sea Turtle\" (https://skfb.ly/6UPIR) by DigitalLife3D is licensed under Creative Commons Attribution-NonCommercial (https://creativecommons.org/licenses/by-nc/4.0/).",
     "rotation": "Rotacja",
     "lighting": "Oświetlenie",
     "model-animation": "Animacja modelu"
@@ -135,11 +139,10 @@
     "header": "Kreator Diagramów",
     "add-note": "Dodaj notatkę",
     "landscape": "Przełącz na tryb poziomy",
-    "component-desc": "Interaktywny kreator diagramów z funkcją przeciągnij i upuść, zbudowany z użyciem  biblioteki ngDiagram. Komponent zawiera paletę z elementami diagramu oraz możliwość konfigurowania ich właściwości w panelu bocznym."
+    "component-desc": "Interaktywny kreator diagramów z funkcją przeciągnij i upuść, zbudowany z użyciem biblioteki ngDiagram. Komponent zawiera paletę z elementami diagramu oraz możliwość konfigurowania ich właściwości w panelu bocznym."
   },
   "DIAGRAM_SIDEBAR": {
     "properties": "Właściwości",
-    "no-selection": "Brak zaznaczenia",
     "label": "Etykieta",
     "note": "Notatka",
     "required-field": "Wymagane",

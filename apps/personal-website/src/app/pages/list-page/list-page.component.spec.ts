@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideIcons } from 'personal-website-components/icons';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ListPageComponent } from './list-page.component';
@@ -12,7 +13,7 @@ describe('ListPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [ListPageComponent],
-      providers: [provideTranslocoTesting()],
+      providers: [provideIcons(), provideTranslocoTesting()],
     });
 
     const fixture = TestBed.createComponent(ListPageComponent);

@@ -6,6 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import dayjs from 'dayjs';
 import { Subject } from 'rxjs';
 import { LangService } from 'utils';
+import { provideIcons } from 'personal-website-components/icons';
 import { provideTranslocoTesting } from 'utils/testing';
 import { Mock, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DogDialog, FormComponent } from './form.component';
@@ -32,6 +33,7 @@ describe('FormComponent (Signal Forms)', () => {
       providers: [
         { provide: MatDialog, useValue: dialogSpy },
         { provide: MatSnackBar, useValue: snackBarSpy },
+        provideIcons(),
         provideTranslocoTesting(),
         { provide: LangService, useValue: langServiceMock },
       ],

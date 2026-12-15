@@ -1,6 +1,8 @@
 /** Opens a page in the given language, as if the user had chosen it during an earlier visit. */
 export function visitPage(path: string, lang: 'pl' | 'en' = 'pl') {
   cy.visit(path, {
+    // The "not found" page has status 404
+    failOnStatusCode: false,
     onBeforeLoad: (win) => win.localStorage.setItem('langCode', lang),
   });
   waitForHydration();
