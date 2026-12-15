@@ -1,14 +1,30 @@
 @use 'variables' as var;
 
-.menu-list {
-  min-width: 215px;
-}
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 24px;
+  letter-spacing: var(--mat-sys-body-large-tracking);
+  outline-offset: -2px;
 
-.active {
-  background-color: var.$surface-high;
-}
+  &.active {
+    background-color: var.$surface-high;
+  }
 
-// After a tap or a click the active page is highlighted, a second highlight is only for the keyboard
-.mdc-list-item:focus:not(:focus-visible)::before {
-  background: transparent;
+  // The same highlight as in components of Angular Material
+  &:hover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: var(--mat-sys-hover-state-layer-opacity);
+  }
+
+  &:active::before {
+    opacity: var(--mat-sys-pressed-state-layer-opacity);
+  }
 }

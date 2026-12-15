@@ -1,11 +1,11 @@
 import { Component, output } from '@angular/core';
-import { MatListItem, MatNavList } from '@angular/material/list';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+/** Plain links, because `MatNavList` would bring Angular forms to every page. */
 @Component({
   selector: 'lib-menu',
-  imports: [MatNavList, MatListItem, RouterLink, RouterLinkActive, TranslocoDirective],
+  imports: [RouterLink, RouterLinkActive, TranslocoDirective],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
 })

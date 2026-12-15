@@ -2,7 +2,8 @@ import { Component, inject, viewChild } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { CardComponent, ListComponent, ListItemTemplateDirective } from 'personal-website-components';
+import { CardComponent } from 'personal-website-components';
+import { ListComponent, ListItemTemplateDirective } from 'personal-website-components/list';
 import { Room } from './room';
 import { RoomsStore } from './rooms.store';
 

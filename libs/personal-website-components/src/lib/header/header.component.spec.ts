@@ -38,6 +38,7 @@ describe('HeaderComponent', () => {
   it('should show contact details in a dialog', async () => {
     const button = await loader.getHarness(MatButtonHarness.with({ text: 'Kontakt' }));
     await button.click();
+    await vi.dynamicImportSettled();
 
     const dialog = await loader.getHarness(MatDialogHarness);
     expect(await dialog.getTitleText()).toBe('Napisz do mnie');
