@@ -6,6 +6,7 @@
   "close-menu": "Close the menu",
   "background-credits": "Background image: kjpargeter / Freepik",
   "loading": "Loading",
+  "load-error": "This part of the page failed to load.",
   "try-again": "Try again",
   "rotate-screen": "Switch to landscape mode",
   "META": {

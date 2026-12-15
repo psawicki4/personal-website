@@ -4,6 +4,7 @@ import { Component, inject, PLATFORM_ID } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import {
   CardComponent,
+  DeferErrorComponent,
   LandscapeOnlyComponent,
   LoadErrorComponent,
   SpinnerComponent,
@@ -19,6 +20,7 @@ const COUNTRIES_URL =
   imports: [
     CardComponent,
     CountriesTableComponent,
+    DeferErrorComponent,
     LandscapeOnlyComponent,
     LoadErrorComponent,
     SpinnerComponent,
