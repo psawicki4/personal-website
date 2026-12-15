@@ -16,9 +16,14 @@ const angularApp = new AngularNodeAppEngine({
 
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
     index: false,
     redirect: false,
+    setHeaders: (res, path) => {
+      // A hash in the name means that the content never changes, other files are checked on every visit
+      if (/-[\w-]{8}\.\w+$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
   })
 );
 
