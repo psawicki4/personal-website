@@ -102,6 +102,7 @@
     "header": "Nieskończona wirtualna lista",
     "component-desc": "Implementacja listy, która łączy w sobie dwa rozwiązania: \"nieskończoność\", czyli ciągłe dokładanie kolejnych elementów do źródła danych listy oraz \"wirtualność\", czyli dynamiczne dodawanie i usuwanie elementów listy ze struktury dokumentu. Dzięki temu nawet największe listy szybko się ładują i pozostają responsywne.",
     "hello": "Witamy w nieskończonym hotelu. Prosimy wybrać pokój:",
+    "rooms": "Pokoje",
     "room-number": "Pokój numer",
     "room-nr": "Pokój nr",
     "reservation": "rezerwacja",
