@@ -28,10 +28,11 @@ Angular 22 portfolio site with SSR, in an Nx monorepo. Package manager: pnpm.
 
 ## Structure
 
-- `apps/personal-website` – the app. Pages live in `src/app/pages/<page>` (home, diagram, form, grid, list-page, model-3d). SSR entry: `src/server.ts`, `src/main.server.ts`.
-- `libs/personal-website-components` – shared UI components (header, menu, card, diagram nodes, three.js scene, ...).
-- `libs/utils` – shared helpers.
-- Translations: `apps/personal-website/src/assets/i18n/{pl,en}.json` (Transloco, default `pl`).
+- `apps/personal-website` – the app. Pages live in `src/app/pages/<page>` (home, diagram, form, grid, list-page, model-3d, not-found). SSR entry: `src/server.ts`, `src/main.server.ts`.
+- `apps/personal-website/public` – files copied to the website as they are (fonts, 3D models, `sitemap.xml`, ...).
+- `libs/personal-website-components` – shared UI components (header, menu, card, list, 3D model viewer, ...). It has several entry points, see "Bundles and loading".
+- `libs/utils` – shared helpers without UI. `utils/testing` is only for tests.
+- Translations: `apps/personal-website/src/assets/i18n/{pl,en}.json` (Transloco, default `pl`). Both languages share one address, and the server always renders Polish.
 
 ## Stack
 
@@ -45,11 +46,14 @@ Angular 22 portfolio site with SSR, in an Nx monorepo. Package manager: pnpm.
 Run through Nx, never the underlying tools directly:
 
 - `pnpm nx lint <project>` – projects: `personal-website`, `personal-website-components`, `utils`
+- `pnpm nx typecheck <project>` – types, also in tests
 - `pnpm nx test <project>` – Vitest
 - `pnpm nx build personal-website` – also catches SSR build errors
-- `pnpm nx e2e personal-website` – Cypress; slower, run after larger changes
+- `pnpm nx e2e personal-website` – builds the app and runs Cypress against the production server; slower, run after larger changes, port 4200 must be free
 
-After a batch of fixes, run lint + test for affected projects (`pnpm nx affected -t lint test`) and a build before committing.
+After a batch of fixes, run `pnpm nx affected -t lint typecheck test` and a build before committing. CI runs only for pull requests and `main`, so a pushed branch alone is not checked.
+
+The production server keeps pages in memory: restart it after every build.
 
 ## Conventions (Angular best practices)
 
@@ -58,17 +62,41 @@ After a batch of fixes, run lint + test for affected projects (`pnpm nx affected
 - Signal APIs: `input()`, `output()`, `model()`, `viewChild()`, `computed()`, `linkedSignal()`, `resource()`/`httpResource()`. No `@Input`/`@Output` decorators in new code.
 - Built-in control flow (`@if`, `@for` with `track`, `@switch`), not `*ngIf`/`*ngFor`.
 - No `changeDetection` in components: OnPush is the default since Angular 22. The app is zoneless, so state that drives the view must be a signal (or an observable read via `async`/`toSignal`).
+- A writable signal is never public (except `model()`): expose it read-only and change it through methods. Derived values are `computed()`, not getters. `effect()` only synchronises with code outside Angular, it never copies state.
 - Prefer signals over RxJS for component state; use RxJS for event streams. Clean up subscriptions with `takeUntilDestroyed()`.
+- `protected` for members that only the template or `host` uses, `private` for internal ones, `readonly` wherever possible. Public are only inputs, outputs and what other classes use.
+- Strict typing: no `any`; prefer `unknown` plus narrowing. Data from an API or `localStorage` is `unknown` until it is checked.
+- A failed request or file is always visible to the user, with a way to try again. No floating promises.
 - SSR safety: no direct `window`, `document`, `localStorage` or browser-only APIs during render. Use `afterNextRender`/`afterRenderEffect`, `isPlatformBrowser`, or `DOCUMENT` injection. Heavy browser-only libs (three.js, ag-grid, ng-diagram) must not run on the server.
 - Every user-visible string goes through Transloco, with keys in both `pl.json` and `en.json`.
 - Lazy-load pages via `loadComponent` in routes.
-- Strict typing: no `any`; prefer `unknown` plus narrowing.
 - Accessibility: semantic HTML, labels on form controls and icon buttons, keyboard support, sufficient contrast.
+- Layout: pages use container queries (`@3xl:`, not `lg:`), because the menu takes a part of the window. `layout.cy.ts` checks that nothing sticks out from 320 px up.
 - Formatting is Prettier (`printWidth: 120`, single quotes) and runs via lint-staged on commit – do not hand-format against it.
 - Shared, reusable UI goes in `libs/personal-website-components`; page-specific code stays in the page folder.
+
+## Bundles and loading
+
+- The bundler splits code by whole files, so everything exported from the main entry of `personal-website-components` is downloaded on every page. A part that is heavy or used by one page needs its own entry, like `/list` or `/model-viewer`: a file in `src` and a path in `tsconfig.base.json`.
+- Code that runs at startup (`app.config.ts`, `app.component.ts`, `menu-drawer.component.ts`) may use the main entry only inside `@defer`.
+- `loading.cy.ts` checks which heavy libraries every page downloads, and budgets in `project.json` guard the size.
+- After a deployment the server has only the newest files, so a page opened earlier can't load the rest of its own. The router handles it (`open-from-server.ts`). A `@defer` block that would leave an empty place needs `@error { <lib-defer-error /> }`, and a service from `injectAsync()` needs `reloadPage()` when it doesn't load.
+
+## Deployment (Vercel)
+
+- The CDN serves prerendered pages from `dist/apps/personal-website/browser`. `api/index.js` runs the server only for addresses without a file, which today means the "not found" page.
+- `src/1index1.html` must keep its name. With `index.html` Angular adds an empty `index.csr.html` to the public folder, and Vercel could serve it as the home page.
+- Files in `public/assets` have no hash in their names and stay in the browser cache for a week: when the content changes, change the name too.
+
+## Tests
+
+- Unit tests use a component through the DOM, by roles and labels, with texts from `provideTranslocoTesting()`. They don't call its methods.
+- Every bug fix comes with a test that fails without it.
+- E2e tests open pages with `visitPage()`, which waits for hydration. An error in the browser console fails the test.
+- `vi.mock` works only in the libraries. In the app use `vi.stubGlobal` or a provider.
 
 ## Code review guidelines
 
 - Rank findings: bug/security > SSR/hydration issue > performance > accessibility > convention/style.
-- Record review findings in `review-findings.md` (file, line, severity, fix) so they survive context compaction; tick them off as they are fixed.
+- Record review findings in `review-findings.md` (file, line, severity, fix) so they survive context compaction; tick them off as they are fixed. The file stays local, don't commit it.
 - Fix in small batches, verify (see above), commit each batch separately.
