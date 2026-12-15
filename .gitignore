@@ -57,6 +57,3 @@ vitest.config.*.timestamp*
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
-
-# Notes that stay on this computer
-/docs
