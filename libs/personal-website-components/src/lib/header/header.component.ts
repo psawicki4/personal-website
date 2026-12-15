@@ -13,14 +13,11 @@ import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
   templateUrl: './header.component.html',
 })
 export class HeaderComponent {
+  private readonly dialog = inject(MatDialog);
+
   readonly open = output();
-  dialog = inject(MatDialog);
 
-  onClick() {
-    this.open.emit();
-  }
-
-  openContactDialog() {
+  protected openContactDialog() {
     this.dialog.open(ContactDialogComponent, { autoFocus: false });
   }
 }

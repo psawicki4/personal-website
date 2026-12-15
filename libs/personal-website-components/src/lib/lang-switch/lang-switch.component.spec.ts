@@ -1,32 +1,27 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LangCode, LangService } from 'utils';
+import { HarnessLoader } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { TestBed } from '@angular/core/testing';
+import { MatButtonHarness } from '@angular/material/button/testing';
+import { LangService } from 'utils';
 import { provideTranslocoTesting } from 'utils/testing';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LangSwitchComponent } from './lang-switch.component';
 
 describe('LangSwitchComponent', () => {
-  let component: LangSwitchComponent;
-  let fixture: ComponentFixture<LangSwitchComponent>;
-  let langService: LangService;
+  let loader: HarnessLoader;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      imports: [LangSwitchComponent],
-      providers: [provideTranslocoTesting()],
-    });
-
-    fixture = TestBed.createComponent(LangSwitchComponent);
-    component = fixture.componentInstance;
-    langService = TestBed.inject(LangService);
-    fixture.detectChanges();
+    TestBed.configureTestingModule({ providers: [provideTranslocoTesting()] });
+    loader = TestbedHarnessEnvironment.loader(TestBed.createComponent(LangSwitchComponent));
   });
 
-  it('should change language', () => {
-    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
+  afterEach(() => localStorage.clear());
 
-    component.changeLanguage(LangCode.EN);
+  it('should change the language and remember the choice', async () => {
+    const button = await loader.getHarness(MatButtonHarness.with({ text: 'EN' }));
+    await button.click();
 
-    expect(setItemSpy).toHaveBeenCalledWith('langCode', 'en');
-    expect(langService.lang()).toBe('en');
+    expect(TestBed.inject(LangService).lang()).toBe('en');
+    expect(localStorage.getItem('langCode')).toBe('en');
   });
 });

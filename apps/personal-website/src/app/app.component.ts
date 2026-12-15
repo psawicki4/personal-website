@@ -13,8 +13,9 @@ import { LangService } from 'utils';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  date = new Date();
-  langService = inject(LangService);
+  private readonly langService = inject(LangService);
+
+  protected readonly year = new Date().getFullYear();
 
   constructor() {
     afterNextRender(() => {

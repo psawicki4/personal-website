@@ -74,9 +74,10 @@ export class HomeThreeComponent implements AfterViewInit, OnDestroy {
       this.model.position.y = 0;
       this.scene.add(this.model);
 
-      if (gltf.animations?.length) {
+      const [animation] = gltf.animations;
+      if (animation) {
         this.mixer = new THREE.AnimationMixer(this.model);
-        this.mixer.clipAction(gltf.animations[0]).play();
+        this.mixer.clipAction(animation).play();
       }
 
       this.threeRenderer.render(this.scene, this.camera);

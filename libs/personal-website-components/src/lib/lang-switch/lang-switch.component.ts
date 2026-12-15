@@ -1,20 +1,20 @@
+import { UpperCasePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { TranslocoService } from '@jsverse/transloco';
-import { LangCode, LangService } from 'utils';
+import { LANG_CODES, LangCode, LangService } from 'utils';
 
 @Component({
   selector: 'lib-lang-switch',
-  imports: [MatButton],
+  imports: [MatButton, UpperCasePipe],
   templateUrl: './lang-switch.component.html',
   styleUrl: './lang-switch.component.scss',
 })
 export class LangSwitchComponent {
-  transloco = inject(TranslocoService);
-  langService = inject(LangService);
-  LangCode = LangCode;
+  private readonly langService = inject(LangService);
 
-  changeLanguage(langCode: LangCode) {
-    this.langService.setLanguage(langCode);
+  protected readonly langCodes = LANG_CODES;
+
+  protected changeLanguage(lang: LangCode) {
+    this.langService.setLanguage(lang);
   }
 }

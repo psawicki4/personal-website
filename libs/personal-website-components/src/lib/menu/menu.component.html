@@ -5,7 +5,7 @@
       routerLink="/"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="onClick()"
+      (click)="navigate.emit()"
       >{{ t('home') }}</a
     >
     <a
@@ -13,7 +13,7 @@
       routerLink="/model-3d"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="onClick()"
+      (click)="navigate.emit()"
       >{{ t('model-3d') }}</a
     >
     <a
@@ -22,7 +22,7 @@
       routerLink="/diagram"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="onClick()"
+      (click)="navigate.emit()"
       >{{ t('diagram') }}</a
     >
     <a
@@ -30,7 +30,7 @@
       routerLink="/form"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="onClick()"
+      (click)="navigate.emit()"
       >{{ t('form') }}</a
     >
     <a
@@ -38,7 +38,7 @@
       routerLink="/grid"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="onClick()"
+      (click)="navigate.emit()"
       >{{ t('grid') }}</a
     >
     <a
@@ -46,7 +46,7 @@
       routerLink="/list"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="onClick()"
+      (click)="navigate.emit()"
       >{{ t('list') }}</a
     >
   </mat-nav-list>

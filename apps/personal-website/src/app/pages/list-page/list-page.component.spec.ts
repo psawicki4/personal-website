@@ -93,7 +93,7 @@ describe('ListPageComponent', () => {
     component.book();
 
     expect(spyPatchRoom).toHaveBeenCalledWith(roomToBook.id, true);
-    expect(store.entities()[0].booked).toBe(true);
+    expect(store.entities()[0]?.booked).toBe(true);
     expect(spyPatchSelected).toHaveBeenCalledWith(null);
   });
 
@@ -109,7 +109,7 @@ describe('ListPageComponent', () => {
     component.deleteReservation(roomToUnbook);
 
     expect(spyPatchRoom).toHaveBeenCalledWith(roomToUnbook.id, false);
-    expect(store.entities()[0].booked).toBe(false);
+    expect(store.entities()[0]?.booked).toBe(false);
     expect(spyPatchSelected).toHaveBeenCalledWith(null);
   });
 });

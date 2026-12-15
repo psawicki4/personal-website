@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { translateSignal, TranslocoDirective } from '@jsverse/transloco';
 import {
   GroupNode,
@@ -7,13 +7,14 @@ import {
   NgDiagramPaletteItemPreviewComponent,
   type Node,
 } from 'ng-diagram';
-import { LangService } from 'utils';
 import { CardComponent } from '../../card/card.component';
 import { DecisionNodeComponent } from '../nodes/decision-node/decision-node.component';
 import { GroupComponent } from '../nodes/group/group.component';
 import { InOutNodeComponent } from '../nodes/in-out-node/in-out-node.component';
 import { NoteNodeComponent } from '../nodes/note-node/note-node.component';
 import { ProcessNodeComponent } from '../nodes/process-node/process-node.component';
+
+type PaletteItem = NgDiagramPaletteItem<{ label: string; note?: string; color?: string }>;
 
 @Component({
   selector: 'lib-diagram-palette',
@@ -32,7 +33,6 @@ import { ProcessNodeComponent } from '../nodes/process-node/process-node.compone
   styleUrl: './diagram-palette.component.scss',
 })
 export class DiagramPaletteComponent {
-  lang = inject(LangService);
   processLabel = translateSignal('DIAGRAM_PALETTE.process');
   decisionLabel = translateSignal('DIAGRAM_PALETTE.decision');
   groupNodeLabel = translateSignal('DIAGRAM_PALETTE.group');
@@ -40,7 +40,7 @@ export class DiagramPaletteComponent {
   addNoteLabel = translateSignal('DIAGRAM.add-note');
   inOutNodeLabel = translateSignal('DIAGRAM_PALETTE.in-out');
 
-  paletteModel: NgDiagramPaletteItem<{ label: string; note?: string; color?: string }>[] = [
+  paletteModel: [PaletteItem, PaletteItem, PaletteItem, PaletteItem, PaletteItem] = [
     {
       type: 'process',
       data: { label: this.processLabel(), color: '#27282b' },
