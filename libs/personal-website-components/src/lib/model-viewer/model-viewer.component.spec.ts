@@ -14,6 +14,7 @@ import { ModelViewerComponent } from './model-viewer.component';
 const graphics = vi.hoisted(() => ({
   supported: true,
   disposed: false,
+  compiled: Promise.resolve(),
   drawFrame: null as (() => void) | null,
   scene: undefined as Object3D | undefined,
   camera: undefined as Camera | undefined,
@@ -37,6 +38,10 @@ vi.mock('three', async (importOriginal) => ({
 
     render(scene: Object3D, camera: Camera) {
       Object.assign(graphics, { scene, camera });
+    }
+
+    compileAsync() {
+      return graphics.compiled;
     }
 
     dispose() {
@@ -97,7 +102,7 @@ describe('ModelViewerComponent', () => {
   }
 
   beforeEach(() => {
-    Object.assign(graphics, { supported: true, disposed: false, drawFrame: null });
+    Object.assign(graphics, { supported: true, disposed: false, compiled: Promise.resolve(), drawFrame: null });
     vi.mocked(loadModel).mockReset();
     vi.stubGlobal(
       'IntersectionObserver',
@@ -150,7 +155,40 @@ describe('ModelViewerComponent', () => {
 
     fixture.destroy();
     plane.expectDisposed();
-    expect(graphics.disposed).toBe(true);
+    await vi.waitFor(() => expect(graphics.disposed).toBe(true));
+  });
+
+  it('should show the model when it can be drawn without blocking the page', async () => {
+    const rock = createGltf();
+    const compiled = new Subject<void>();
+    graphics.compiled = firstValueFrom(compiled);
+    vi.mocked(loadModel).mockResolvedValue(rock.gltf);
+
+    fixture.componentRef.setInput('model', ROCK);
+    await vi.waitFor(() => expect(loadModel).toHaveResolved());
+    expect(shownModels()).toEqual([]);
+    expect(element().querySelector('mat-spinner')).not.toBeNull();
+
+    compiled.next();
+    await fixture.whenStable();
+    expect(shownModels()).toEqual([rock.scene]);
+    expect(element().querySelector('mat-spinner')).toBeNull();
+  });
+
+  it('should keep the renderer until its shaders are compiled, because three.js needs it', async () => {
+    const compiled = new Subject<void>();
+    graphics.compiled = firstValueFrom(compiled);
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+    fixture.componentRef.setInput('model', ROCK);
+    await vi.waitFor(() => expect(loadModel).toHaveResolved());
+
+    fixture.destroy();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(graphics.drawFrame).toBeNull();
+    expect(graphics.disposed).toBe(false);
+
+    compiled.next();
+    await vi.waitFor(() => expect(graphics.disposed).toBe(true));
   });
 
   it('should show the model chosen last, even if another one loads later', async () => {
