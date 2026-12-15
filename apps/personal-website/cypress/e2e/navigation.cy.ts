@@ -32,6 +32,18 @@ describe('Navigation', () => {
     cy.contains('a', 'Wirtualna Lista').should('not.be.visible');
   });
 
+  it('should close the menu on a phone also without opening a page', () => {
+    cy.viewport(390, 844);
+    visitPage('/');
+
+    cy.get('button[aria-label="Otwórz menu"]').click();
+    cy.contains('a', 'Start').should('be.focused');
+    cy.get('button[aria-label="Zamknij menu"]').click();
+
+    cy.contains('a', 'Start').should('not.be.visible');
+    cy.get('button[aria-label="Otwórz menu"]').should('be.focused');
+  });
+
   it('should let keyboard users skip the menu', () => {
     visitPage('/form');
 

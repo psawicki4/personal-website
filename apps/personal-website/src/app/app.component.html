@@ -1,32 +1,24 @@
 <a *transloco="let t" class="skip-link" [routerLink]="[]" fragment="main">{{ t('skip-to-content') }}</a>
-<mat-sidenav-container>
-  <mat-sidenav #sidenav>
+<psa-menu-drawer #drawer />
+<div class="min-h-dvh flex flex-col gap-4">
+  @defer (hydrate on idle) {
+    <lib-header class="mt-4" (open)="drawer.open()" />
+  } @placeholder {
+    <div class="min-h-14"></div>
+  }
+  <div class="grow mx-2 lg:flex lg:flex-row lg:gap-8 lg:mx-8 xl:mx-16">
     @defer (hydrate on idle) {
-      <lib-menu (navigate)="sidenav.close()" />
+      <lib-menu class="max-lg:hidden" />
+    } @placeholder {
+      <div class="min-w-[215px]"></div>
     }
-  </mat-sidenav>
-  <mat-sidenav-content>
-    <div class="min-h-dvh flex flex-col gap-4">
-      @defer (hydrate on idle) {
-        <lib-header class="mt-4" (open)="sidenav.open()" />
-      } @placeholder {
-        <div class="min-h-14"></div>
-      }
-      <div class="grow mx-2 lg:flex lg:flex-row lg:gap-8 lg:mx-8 xl:mx-16">
-        @defer (hydrate on idle) {
-          <lib-menu class="max-lg:hidden" />
-        } @placeholder {
-          <div class="min-w-[215px]"></div>
-        }
-        <div class="divider max-lg:hidden"></div>
-        <main id="main" tabindex="-1" class="@container w-full min-w-0 outline-none">
-          <router-outlet />
-        </main>
-      </div>
-      <footer *transloco="let t" class="pb-1 text-center text-xs">
-        <p>&copy; {{ year }} Piotr Sawicki</p>
-        <a class="hover:underline" href="https://www.freepik.com">{{ t('background-credits') }}</a>
-      </footer>
-    </div>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+    <div class="divider max-lg:hidden"></div>
+    <main id="main" tabindex="-1" class="@container w-full min-w-0 outline-none">
+      <router-outlet />
+    </main>
+  </div>
+  <footer *transloco="let t" class="pb-1 text-center text-xs">
+    <p>&copy; {{ year }} Piotr Sawicki</p>
+    <a class="hover:underline" href="https://www.freepik.com">{{ t('background-credits') }}</a>
+  </footer>
+</div>

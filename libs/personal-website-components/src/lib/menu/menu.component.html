@@ -1,14 +1,17 @@
-<mat-nav-list *transloco="let t; prefix: 'MENU'" class="menu-list" [aria-label]="t('label')">
-  @for (link of links; track link) {
-    <a
-      mat-list-item
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
-      [class.max-md:hidden!]="link.hiddenOnPhone"
-      [routerLink]="link.url"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="navigate.emit()"
-      >{{ t(link.label) }}</a
-    >
-  }
-</mat-nav-list>
+<nav *transloco="let t; prefix: 'MENU'" [aria-label]="t('label')">
+  <ul class="min-w-[215px] py-2">
+    @for (link of links; track link) {
+      <li [class.max-md:hidden]="link.hiddenOnPhone">
+        <a
+          class="link"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLink]="link.url"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="navigate.emit()"
+          >{{ t(link.label) }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>

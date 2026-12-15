@@ -1,7 +1,5 @@
-import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatNavListHarness } from '@angular/material/list/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,7 +10,7 @@ class PageComponent {}
 
 describe('MenuComponent', () => {
   let fixture: ComponentFixture<MenuComponent>;
-  let menu: MatNavListHarness;
+  let links: HTMLAnchorElement[];
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
@@ -22,30 +20,34 @@ describe('MenuComponent', () => {
       ],
     });
     fixture = TestBed.createComponent(MenuComponent);
-    menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatNavListHarness);
+    await fixture.whenStable();
+    links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('nav a'));
   });
 
-  it('should link to the pages', async () => {
-    const items = await menu.getItems();
-    const links = await Promise.all(items.map((item) => item.getHref()));
-
-    expect(links).toEqual(['/', '/model-3d', '/diagram', '/form', '/grid', '/list']);
+  it('should link to the pages', () => {
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/',
+      '/model-3d',
+      '/diagram',
+      '/form',
+      '/grid',
+      '/list',
+    ]);
   });
 
   it('should mark only the open page', async () => {
     await TestBed.inject(Router).navigateByUrl('/form');
     await fixture.whenStable();
 
-    const current = (fixture.nativeElement as HTMLElement).querySelectorAll('[aria-current="page"]');
-    expect(Array.from(current, (link) => link.textContent.trim())).toEqual(['Formularz']);
+    const current = links.filter((link) => link.getAttribute('aria-current') === 'page');
+    expect(current.map((link) => link.textContent)).toEqual(['Formularz']);
   });
 
-  it('should tell the parent that a page was chosen', async () => {
+  it('should tell the parent that a page was chosen', () => {
     const navigate = vi.fn();
     fixture.componentInstance.navigate.subscribe(navigate);
 
-    const [home] = await menu.getItems({ fullText: 'Start' });
-    await home?.click();
+    links.find((link) => link.textContent === 'Start')?.click();
 
     expect(navigate).toHaveBeenCalledOnce();
   });

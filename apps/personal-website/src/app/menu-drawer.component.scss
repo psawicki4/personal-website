@@ -1,0 +1,59 @@
+.drawer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  color: inherit;
+  background: none;
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--mat-sys-neutral-variant20) 40%, transparent);
+  }
+}
+
+.panel {
+  width: 215px;
+  overflow-y: auto;
+  border-radius: 0 var(--mat-sys-corner-large) var(--mat-sys-corner-large) 0;
+  background-color: var(--mat-sys-surface);
+}
+
+.rest-of-screen {
+  flex: 1;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer,
+  .drawer::backdrop {
+    transition: 400ms cubic-bezier(0.25, 0.8, 0.25, 1) allow-discrete;
+    transition-property: background-color, display, overlay;
+  }
+
+  .panel {
+    transition: transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .drawer:not([open]) .panel {
+    transform: translateX(-100%);
+  }
+
+  .drawer:not([open])::backdrop {
+    background-color: transparent;
+  }
+
+  // Without it there is nothing to animate from, because a closed dialog isn't displayed at all
+  @starting-style {
+    .drawer[open] .panel {
+      transform: translateX(-100%);
+    }
+
+    .drawer[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+}

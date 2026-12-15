@@ -1,10 +1,8 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, injectAsync, output } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ContactDialogComponent } from '../contact-dialog/contact-dialog.component';
 import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
 
 @Component({
@@ -13,11 +11,14 @@ import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
   templateUrl: './header.component.html',
 })
 export class HeaderComponent {
-  private readonly dialog = inject(MatDialog);
+  private readonly contactDialog = injectAsync(() =>
+    import('../contact-dialog/contact-dialog.service').then((file) => file.ContactDialogService)
+  );
 
   readonly open = output();
 
-  protected openContactDialog() {
-    this.dialog.open(ContactDialogComponent, { autoFocus: false });
+  protected async openContactDialog() {
+    const contactDialog = await this.contactDialog();
+    contactDialog.open();
   }
 }
