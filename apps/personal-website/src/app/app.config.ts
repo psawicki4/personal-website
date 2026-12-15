@@ -2,8 +2,9 @@ import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
+import { LANG_CODES } from 'utils';
 import { routes } from './app.routes';
-import { TranslocoHttpLoader } from './transloco-loader';
+import { TranslationLoader } from './translation-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -11,16 +12,13 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideTransloco({
       config: {
-        availableLangs: ['pl', 'en'],
+        availableLangs: [...LANG_CODES],
         defaultLang: 'pl',
         fallbackLang: 'pl',
-        missingHandler: {
-          useFallbackTranslation: true,
-        },
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
       },
-      loader: TranslocoHttpLoader,
+      loader: TranslationLoader,
     }),
     provideClientHydration(),
   ],

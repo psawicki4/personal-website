@@ -102,7 +102,6 @@
   },
   "DIAGRAM": {
     "header": "Diagram Builder",
-    "default-label": "Header",
     "add-note": "Add note",
     "landscape": "Switch to landscape mode",
     "component-desc": "An interactive diagram builder with drag-and-drop functionality, built using the ngDiagram library. The component includes a palette of diagram elements and the ability to configure their properties in a sidebar."

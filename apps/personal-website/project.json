@@ -19,7 +19,14 @@
         "browser": "apps/personal-website/src/main.ts",
         "tsConfig": "apps/personal-website/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
-        "assets": ["apps/personal-website/src/favicon.ico", "apps/personal-website/src/assets"],
+        "assets": [
+          "apps/personal-website/src/favicon.ico",
+          {
+            "glob": "{fonts,models}/**/*",
+            "input": "apps/personal-website/src/assets",
+            "output": "assets"
+          }
+        ],
         "styles": ["apps/personal-website/src/styles.scss"],
         "stylePreprocessorOptions": {
           "includePaths": ["apps/personal-website/src/styles"]
@@ -53,13 +60,7 @@
         "development": {
           "optimization": false,
           "extractLicenses": false,
-          "sourceMap": true,
-          "fileReplacements": [
-            {
-              "replace": "apps/personal-website/src/environments/environment.ts",
-              "with": "apps/personal-website/src/environments/environment.development.ts"
-            }
-          ]
+          "sourceMap": true
         }
       }
     },
