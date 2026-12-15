@@ -74,7 +74,7 @@ export default [
   },
   {
     // Still to be rewritten, then these files follow the same rules as the rest
-    files: ['**/pages/{diagram,form}/**/*.ts', 'src/lib/diagram/**/*.ts', 'libs/*/src/lib/diagram/**/*.ts'],
+    files: ['**/pages/diagram/**/*.ts', 'src/lib/diagram/**/*.ts', 'libs/*/src/lib/diagram/**/*.ts'],
     rules: Object.fromEntries(
       typeChecked
         .flatMap(({ rules }) => Object.entries(rules ?? {}))

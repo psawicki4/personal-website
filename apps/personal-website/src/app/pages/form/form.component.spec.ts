@@ -1,208 +1,192 @@
-import { signal } from '@angular/core';
+import { HarnessLoader, TestKey } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatChipInputEvent } from '@angular/material/chips';
-import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import dayjs from 'dayjs';
-import { Subject } from 'rxjs';
-import { LangService } from 'utils';
-import { provideIcons } from 'personal-website-components/icons';
+import { MatAutocompleteHarness } from '@angular/material/autocomplete/testing';
+import { MatButtonHarness } from '@angular/material/button/testing';
+import { MatCheckboxHarness } from '@angular/material/checkbox/testing';
+import { MatChipInputHarness, MatChipRowHarness } from '@angular/material/chips/testing';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
+import { MatDatepickerInputHarness } from '@angular/material/datepicker/testing';
+import { MatDialogHarness } from '@angular/material/dialog/testing';
+import { MatFormFieldHarness } from '@angular/material/form-field/testing';
+import { MatIconRegistry } from '@angular/material/icon';
+import { FakeMatIconRegistry } from '@angular/material/icon/testing';
+import { MatInputHarness } from '@angular/material/input/testing';
+import { MatRadioButtonHarness } from '@angular/material/radio/testing';
+import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
+import { TranslocoService } from '@jsverse/transloco';
 import { provideTranslocoTesting } from 'utils/testing';
-import { Mock, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DogDialog, FormComponent } from './form.component';
+import { beforeEach, describe, expect, it } from 'vitest';
+import en from '../../../assets/i18n/en.json';
+import pl from '../../../assets/i18n/pl.json';
+import { FormComponent } from './form.component';
+import { Pet } from './pet';
 
-describe('FormComponent (Signal Forms)', () => {
-  let component: FormComponent;
+describe('FormComponent', () => {
   let fixture: ComponentFixture<FormComponent>;
-  let dialogSpy: { open: Mock; afterAllClosed: Subject<void> };
-  let snackBarSpy: { open: Mock };
-
-  const langServiceMock = {
-    lang: signal('pl'),
-  };
+  let page: HTMLElement;
+  let loader: HarnessLoader;
+  /** Dialogs, messages and options are rendered outside of the component. */
+  let rootLoader: HarnessLoader;
 
   beforeEach(() => {
-    dialogSpy = {
-      open: vi.fn(),
-      afterAllClosed: new Subject<void>(),
-    };
-    snackBarSpy = { open: vi.fn() };
-
     TestBed.configureTestingModule({
-      imports: [FormComponent],
       providers: [
-        { provide: MatDialog, useValue: dialogSpy },
-        { provide: MatSnackBar, useValue: snackBarSpy },
-        provideIcons(),
-        provideTranslocoTesting(),
-        { provide: LangService, useValue: langServiceMock },
+        provideTranslocoTesting({ pl, en }),
+        { provide: MatIconRegistry, useClass: FakeMatIconRegistry },
+        { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
       ],
     });
-
     fixture = TestBed.createComponent(FormComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    page = fixture.nativeElement as HTMLElement;
+    document.body.append(page);
+    loader = TestbedHarnessEnvironment.loader(fixture);
+    rootLoader = TestbedHarnessEnvironment.documentRootLoader(fixture);
   });
 
-  it('should initially have cat form hidden', () => {
-    expect(component.petForm.cat().hidden()).toBe(true);
+  const choose = async (petType: string) =>
+    (await loader.getHarness(MatRadioButtonHarness.with({ label: petType }))).check();
+  const click = async (name: string) => (await rootLoader.getHarness(MatButtonHarness.with({ text: name }))).click();
+  const field = (label: string) => loader.getHarness(MatFormFieldHarness.with({ floatingLabelText: label }));
+  const input = (label: string) => loader.getHarness(MatInputHarness.with({ label }));
+  const errors = async (label: string) => (await field(label)).getTextErrors();
+  const setBirthday = async (date: string) => (await loader.getHarness(MatDatepickerInputHarness)).setValue(date);
+  const message = async () => (await rootLoader.getHarness(MatSnackBarHarness)).getMessage();
+  const model = () => JSON.parse(page.querySelector('pre')?.textContent ?? '') as Pet;
+
+  /** The first of January has already passed in every time zone. */
+  const newYear = (yearsAgo: number) => `${new Date().getFullYear() - yearsAgo}-01-01`;
+
+  it('should show the fields of a cat after a cat is chosen', async () => {
+    expect(await loader.getAllHarnesses(MatFormFieldHarness)).toHaveLength(0);
+
+    await choose('kot');
+
+    expect(await loader.getAllHarnesses(MatFormFieldHarness)).not.toHaveLength(0);
+    expect(model().petType).toBe('cat');
   });
 
-  it('should open dog dialog when dog is selected and return to cat after dialog closes', () => {
-    component.petForm.petType().value.set('dog');
-    fixture.detectChanges();
+  it('should talk the visitor out of a dog', async () => {
+    await choose('pies');
+    const dialog = await rootLoader.getHarness(MatDialogHarness);
+    expect(await dialog.getContentText()).toBe('Lepiej wybierz kota');
 
-    expect(dialogSpy.open).toHaveBeenCalledWith(DogDialog);
+    await click('No dobrze...');
 
-    dialogSpy.afterAllClosed.next();
-    fixture.detectChanges();
-
-    expect(component.petForm.petType().value()).toBe('cat');
+    expect(await rootLoader.getAllHarnesses(MatDialogHarness)).toHaveLength(0);
+    expect(await (await loader.getHarness(MatRadioButtonHarness.with({ label: 'kot' }))).isChecked()).toBe(true);
   });
 
-  it('should show cat form when cat is selected', () => {
-    component.selectCat();
-    fixture.detectChanges();
+  it('should count the age from the birthday', async () => {
+    await choose('kot');
 
-    expect(component.petForm.cat().hidden()).toBe(false);
+    await setBirthday(newYear(3));
+
+    expect(await (await input('Wiek')).getValue()).toBe('3');
+    expect(await errors('Data urodzin (jeśli znana)')).toEqual([]);
   });
 
-  it('should hide cat form when switched away from cat', () => {
-    component.selectCat();
-    fixture.detectChanges();
-    expect(component.petForm.cat().hidden()).toBe(false);
+  it('should point at the birthday when it does not match the age', async () => {
+    await choose('kot');
+    await setBirthday(newYear(3));
+    await (await loader.getHarness(MatDatepickerInputHarness)).blur();
 
-    component.petForm.petType().value.set('');
-    fixture.detectChanges();
-    expect(component.petForm.cat().hidden()).toBe(true);
+    await (await input('Wiek')).setValue('10');
+
+    expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Data urodzin nie zgadza się z podanym wiekiem']);
   });
 
-  it('should toggle bred visibility when purebred checkbox changes', () => {
-    component.selectCat();
-    fixture.detectChanges();
+  it('should not count the age from a wrong date', async () => {
+    await choose('kot');
+    const birthday = await loader.getHarness(MatDatepickerInputHarness);
 
-    // By default purebred is false, bred should be hidden
-    expect(component.petForm.cat.bred().hidden()).toBe(true);
+    await birthday.setValue(newYear(-2));
+    await birthday.blur();
+    expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Data urodzin nie może być z przyszłości']);
 
-    // Set purebred to true
-    component.petForm.cat.purebred().value.set(true);
-    fixture.detectChanges();
-    expect(component.petForm.cat.bred().hidden()).toBe(false);
-
-    // Set purebred to false
-    component.petForm.cat.purebred().value.set(false);
-    fixture.detectChanges();
-    expect(component.petForm.cat.bred().hidden()).toBe(true);
+    await birthday.setValue('wczoraj');
+    expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Błędny format daty (YYYY-MM-DD)']);
+    expect(model().cat.age).toBeNull();
   });
 
-  it('should add and remove toys directly in model', () => {
-    component.selectCat();
+  it('should find breeds by their names in the language of the page', async () => {
+    await choose('kot');
+    const purebred = await loader.getHarness(MatCheckboxHarness.with({ label: 'Rasowy' }));
+    await purebred.check();
+    const breed = await loader.getHarness(MatAutocompleteHarness);
 
-    // Add first toy
-    component.addToy({ value: 'Mouse', chipInput: { clear: vi.fn() } } as unknown as MatChipInputEvent);
-    expect(component.toys()).toContain('Mouse');
-    expect(component.petForm.cat.toys().value()).toContain('Mouse');
+    await breed.enterText('LEŚ');
+    const options = await breed.getOptions();
+    expect(await Promise.all(options.map((option) => option.getText()))).toEqual(['Kot Norweski Leśny']);
 
-    // Add second toy
-    component.addToy({ value: 'Ball', chipInput: { clear: vi.fn() } } as unknown as MatChipInputEvent);
-    expect(component.toys()).toEqual(['Mouse', 'Ball']);
+    await options[0]?.click();
+    expect(model().cat.breed).toBe('norwegian-forest');
 
-    // Remove first toy
-    component.removeToy('Mouse');
-    expect(component.toys()).toEqual(['Ball']);
-    expect(component.toys()).not.toContain('Mouse');
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    expect(await breed.getValue()).toBe('Norwegian Forest Cat');
+
+    await purebred.uncheck();
+    expect(model().cat.breed).toBeNull();
   });
 
-  it('should auto-calculate age when birthday is updated', () => {
-    component.selectCat();
-    const threeYearsAgo = dayjs().subtract(3, 'year').toDate();
+  it('should keep a list of toys without repetitions', async () => {
+    await choose('kot');
+    const newToy = await loader.getHarness(MatChipInputHarness);
+    for (const toy of ['Wędka', ' Kłębek ', 'Wędka', ' ']) {
+      await newToy.setValue(toy);
+      await newToy.sendSeparatorKey(TestKey.ENTER);
+    }
+    expect(model().cat.toys).toEqual(['Wędka', 'Kłębek']);
 
-    component.petForm.cat.birthday().value.set(threeYearsAgo);
-    fixture.detectChanges();
+    page.querySelector<HTMLElement>('button[aria-label="Usuń zabawkę: Wędka"]')?.click();
 
-    expect(component.petForm.cat.age().value()).toBe(3);
+    expect(await loader.getAllHarnesses(MatChipRowHarness)).toHaveLength(1);
+    expect(model().cat.toys).toEqual(['Kłębek']);
   });
 
-  it('should validate age and birthday match via ageBirthdayValidator', () => {
-    component.selectCat();
-    const fourYearsAgo = dayjs().subtract(4, 'year').toDate();
+  it('should lead to the first wrong field when the form is not ready', async () => {
+    await choose('kot');
+    await (await input('Imię')).setValue('Mruczek');
 
-    // Correct matching age
-    component.petForm.cat.birthday().value.set(fourYearsAgo);
-    component.petForm.cat.age().value.set(4);
-    fixture.detectChanges();
-    expect(component.petForm.cat().getError('invalidAge')).toBeUndefined();
+    await click('Sprawdź');
 
-    // Mismatched age
-    component.petForm.cat.age().value.set(10);
-    fixture.detectChanges();
-    expect(component.petForm.cat().getError('invalidAge')).toBeTruthy();
+    expect(await message()).toBe('Formularz zawiera błędy. Popraw dane, aby kontynuować.');
+    expect(await errors('Wiek')).toEqual(['Pole wymagane']);
+    expect(await (await input('Wiek')).isFocused()).toBe(true);
   });
 
-  it('should validate min and max limits for age and beauty', () => {
-    component.selectCat();
+  it('should confirm that the form is ready', async () => {
+    await choose('kot');
+    await (await input('Imię')).setValue('Mruczek');
+    await (await input('Wiek')).setValue('3');
 
-    // Age invalid (> 99)
-    component.petForm.cat.age().value.set(150);
-    fixture.detectChanges();
-    expect(component.petForm.cat.age().getError('max')).toBeTruthy();
+    await click('Sprawdź');
 
-    // Age valid
-    component.petForm.cat.age().value.set(5);
-    fixture.detectChanges();
-    expect(component.petForm.cat.age().getError('max')).toBeUndefined();
-
-    // Beauty invalid (< 5)
-    component.petForm.cat.beauty().value.set(2);
-    fixture.detectChanges();
-    expect(component.petForm.cat.beauty().getError('min')).toBeTruthy();
-
-    // Beauty valid (>= 5)
-    component.petForm.cat.beauty().value.set(7);
-    fixture.detectChanges();
-    expect(component.petForm.cat.beauty().getError('min')).toBeUndefined();
+    expect(await message()).toBe('Gotowe, Mruczek chce się pobawić!');
   });
 
-  it('should reset form and model to initial values', () => {
-    component.selectCat();
-    component.petForm.cat.name().value.set('Filemon');
-    component.addToy({ value: 'Feather', chipInput: { clear: vi.fn() } } as unknown as MatChipInputEvent);
-    fixture.detectChanges();
+  it('should start from the beginning after a reset', async () => {
+    await choose('kot');
+    await (await input('Imię')).setValue('Mruczek');
+    await click('Sprawdź');
 
-    component.reset();
-    fixture.detectChanges();
+    await click('Resetuj');
+    expect(await loader.getAllHarnesses(MatFormFieldHarness)).toHaveLength(0);
+    expect(model().petType).toBe('');
 
-    expect(component.petForm.petType().value()).toBe('');
-    expect(component.petForm.cat().hidden()).toBe(true);
-    expect(component.petForm.cat.name().value()).toBe('');
-    expect(component.toys()).toEqual([]);
+    await choose('kot');
+    expect(await (await input('Imię')).getValue()).toBe('');
+    expect(await errors('Wiek')).toEqual([]);
   });
 
-  it('should show error snackbar when checking an invalid form', () => {
-    component.selectCat();
-    fixture.detectChanges();
+  it('should translate the calendar', async () => {
+    await choose('kot');
+    const calendarButton = page.querySelector('mat-datepicker-toggle button');
+    expect(calendarButton?.ariaLabel).toBe('Otwórz kalendarz');
 
-    component.check();
-    expect(snackBarSpy.open).toHaveBeenCalledWith(
-      'FORM.invalid-form',
-      'FORM.ok',
-      expect.objectContaining({ panelClass: 'error-snackbar' })
-    );
-  });
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    await fixture.whenStable();
 
-  it('should show success snackbar when checking a fully valid form', () => {
-    component.selectCat();
-    component.petForm.cat.name().value.set('Mruczek');
-    component.petForm.cat.age().value.set(3);
-    component.petForm.cat.beauty().value.set(8);
-    component.petForm.cat.purebred().value.set(false);
-    fixture.detectChanges();
-
-    component.check();
-    expect(snackBarSpy.open).toHaveBeenCalledWith(
-      'FORM.valid-form',
-      'FORM.ok',
-      expect.objectContaining({ panelClass: 'success-snackbar' })
-    );
+    expect(calendarButton?.ariaLabel).toBe('Open calendar');
   });
 });
