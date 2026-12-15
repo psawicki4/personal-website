@@ -1,8 +1,16 @@
-<span class="flex flex-row justify-end items-center">
+<div *transloco="let t" class="flex flex-row justify-end items-center" role="group" [aria-label]="t('language')">
   @for (lang of langCodes; track lang) {
     @if (!$first) {
-      <p class="mb-1">|</p>
+      <span class="mb-1" aria-hidden="true">|</span>
     }
-    <button type="button" matButton class="lang-button" (click)="changeLanguage(lang)">{{ lang | uppercase }}</button>
+    <button
+      type="button"
+      matButton
+      class="lang-button"
+      [aria-pressed]="langService.lang() === lang"
+      (click)="langService.setLanguage(lang)"
+    >
+      {{ lang | uppercase }}
+    </button>
   }
-</span>
+</div>

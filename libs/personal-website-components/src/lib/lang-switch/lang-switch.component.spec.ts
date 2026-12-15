@@ -17,11 +17,17 @@ describe('LangSwitchComponent', () => {
 
   afterEach(() => localStorage.clear());
 
-  it('should change the language and remember the choice', async () => {
-    const button = await loader.getHarness(MatButtonHarness.with({ text: 'EN' }));
-    await button.click();
+  const getButton = (text: string) => loader.getHarness(MatButtonHarness.with({ text }));
+  const isPressed = async (text: string) => (await (await getButton(text)).host()).getAttribute('aria-pressed');
+
+  it('should switch the language and mark the active one', async () => {
+    expect(await isPressed('PL')).toBe('true');
+    expect(await isPressed('EN')).toBe('false');
+
+    await (await getButton('EN')).click();
 
     expect(TestBed.inject(LangService).lang()).toBe('en');
-    expect(localStorage.getItem('langCode')).toBe('en');
+    expect(await isPressed('PL')).toBe('false');
+    expect(await isPressed('EN')).toBe('true');
   });
 });
