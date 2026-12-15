@@ -1,0 +1,16 @@
+<psa-diagram-palette />
+<div *transloco="let t; prefix: 'DIAGRAM'" class="relative grow flex">
+  <ng-diagram
+    class="canvas"
+    role="application"
+    [aria-label]="t('canvas')"
+    [model]="model"
+    [config]="config"
+    [nodeTemplateMap]="nodeTemplates"
+    [edgeTemplateMap]="edgeTemplates"
+    (selectionGestureEnded)="uncoverSelection($event)"
+  >
+    <ng-diagram-background />
+  </ng-diagram>
+  <psa-diagram-properties class="absolute top-4 right-4" />
+</div>

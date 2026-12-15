@@ -1,0 +1,34 @@
+<form *transloco="let t; prefix: 'DIAGRAM.properties'" class="flex flex-col gap-4" [formRoot]="nodeForm">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t('label') }}</mat-label>
+    <input matInput [formField]="nodeForm.label" />
+    @if (nodeForm.label().errors()[0]; as error) {
+      <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+    }
+  </mat-form-field>
+
+  @if (!nodeForm.color().hidden()) {
+    <psa-color-field [field]="nodeForm.color" [presets]="colors" />
+  }
+
+  @if (!nodeForm.note().hidden()) {
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t('note') }}</mat-label>
+      <textarea matInput rows="2" cdkTextareaAutosize cdkAutosizeMaxRows="6" [formField]="nodeForm.note"></textarea>
+    </mat-form-field>
+  }
+
+  <div class="flex gap-2">
+    @for (axis of axes; track axis) {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ axis.toUpperCase() }}</mat-label>
+        <input matInput type="number" class="number" [formField]="nodeForm[axis]" />
+        @if (nodeForm[axis]().errors()[0]; as error) {
+          <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+        }
+      </mat-form-field>
+    }
+  </div>
+
+  <button type="submit" matButton="outlined">{{ t('update') }}</button>
+</form>

@@ -20,6 +20,9 @@
       "inputs": ["production", "^production"],
       "cache": true
     },
+    "lint": {
+      "options": { "max-warnings": 0 }
+    },
     "test": {
       "inputs": ["default", "^production"],
       "cache": true

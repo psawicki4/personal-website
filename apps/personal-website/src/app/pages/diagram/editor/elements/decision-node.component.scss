@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.diamond {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 16px 24px;
+  text-align: center;
+  background-color: var(--ngd-node-bg-primary-default);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}

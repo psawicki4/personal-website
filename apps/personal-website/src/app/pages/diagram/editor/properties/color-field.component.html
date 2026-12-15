@@ -1,0 +1,23 @@
+<mat-form-field
+  *transloco="let t; prefix: 'DIAGRAM.properties'"
+  appearance="outline"
+  subscriptSizing="dynamic"
+  class="w-full"
+>
+  <mat-label>{{ t('color') }}</mat-label>
+  <input
+    #picker="ngxColorPicker"
+    matInput
+    cpAlphaChannel="disabled"
+    cpPosition="top-left"
+    [cpPresetLabel]="t('preset-colors')"
+    [cpPresetColors]="presets()"
+    [colorPicker]="field()().value()"
+    [formField]="field()"
+    (colorPickerChange)="field()().value.set($event)"
+    (keydown.tab)="picker.closeDialog()"
+  />
+  @if (field()().errors()[0]; as error) {
+    <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+  }
+</mat-form-field>

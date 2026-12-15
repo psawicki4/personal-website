@@ -1,0 +1,11 @@
+@use 'variables' as var;
+
+.item {
+  padding: 0.5rem;
+  text-align: center;
+  white-space: nowrap;
+  background-color: var.$surface-variant;
+  border: var(--ngd-node-border-size) solid var(--ngd-node-border-color);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}

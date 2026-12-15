@@ -1,0 +1,21 @@
+<div *transloco="let t; prefix: 'DIAGRAM.palette'" role="group" class="flex gap-2" [aria-label]="t('add')">
+  @for (entry of entries; track entry.type) {
+    <ng-diagram-palette-item
+      role="button"
+      tabindex="0"
+      class="flex-1 rounded-xl"
+      [item]="entry.item"
+      (click)="add(entry.item)"
+      (keydown.enter)="add(entry.item)"
+      (keydown.space)="add(entry.item); $event.preventDefault()"
+      (touchend)="onTouchEnd($event, entry.item)"
+    >
+      <div class="item">{{ t(entry.type) }}</div>
+      <ng-diagram-palette-item-preview aria-hidden="true">
+        <div [style.width.px]="entry.item.size?.width" [style.height.px]="entry.item.size?.height">
+          <ng-container *ngComponentOutlet="entry.preview.component; inputs: entry.preview.inputs" />
+        </div>
+      </ng-diagram-palette-item-preview>
+    </ng-diagram-palette-item>
+  }
+</div>

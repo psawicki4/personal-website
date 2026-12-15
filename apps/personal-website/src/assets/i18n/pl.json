@@ -174,32 +174,55 @@
   },
   "DIAGRAM": {
     "header": "Kreator Diagramów",
-    "add-note": "Dodaj notatkę",
-    "component-desc": "Interaktywny kreator diagramów z funkcją przeciągnij i upuść, zbudowany z użyciem biblioteki ngDiagram. Komponent zawiera paletę z elementami diagramu oraz możliwość konfigurowania ich właściwości w panelu bocznym."
-  },
-  "DIAGRAM_SIDEBAR": {
-    "properties": "Właściwości",
-    "label": "Etykieta",
-    "note": "Notatka",
-    "required-field": "Wymagane",
-    "update": "Aktualizuj",
-    "select-node-hint": "Zaznacz element na diagramie, aby edytować jego właściwości.",
-    "color": "Kolor",
-    "preset-colors": "Predefiniowane kolory",
-    "invalid-color-format": "Nieprawidłowy format koloru",
-    "width": "Szerokość linii",
-    "dashArray": "Styl kreskowania",
-    "min-1": "Minimalna wartość to 1",
-    "solid": "Ciągła",
-    "dashed": "Kreskowana",
-    "dotted": "Kropkowana"
-  },
-  "DIAGRAM_PALETTE": {
-    "process": "Proces",
-    "decision": "Decyzja",
-    "in-out": "Wejście/wyjście",
-    "group": "Grupa",
-    "note": "Notatka"
+    "component-desc": "Interaktywny kreator diagramów z funkcją przeciągnij i upuść, zbudowany z użyciem biblioteki ngDiagram. Komponent zawiera paletę z elementami diagramu oraz możliwość konfigurowania ich właściwości w panelu bocznym.",
+    "canvas": "Diagram",
+    "palette": {
+      "add": "Dodaj element",
+      "process": "Proces",
+      "decision": "Decyzja",
+      "in-out": "Wejście/wyjście",
+      "group": "Grupa",
+      "note": "Notatka",
+      "note-text": "Dodaj notatkę"
+    },
+    "properties": {
+      "header": "Właściwości",
+      "hint": "Zaznacz element na diagramie, aby edytować jego właściwości.",
+      "label": "Etykieta",
+      "note": "Notatka",
+      "color": "Kolor",
+      "preset-colors": "Predefiniowane kolory",
+      "width": "Szerokość linii",
+      "line-style": "Styl linii",
+      "line-styles": {
+        "solid": "Ciągła",
+        "dashed": "Kreskowana",
+        "dotted": "Kropkowana"
+      },
+      "update": "Aktualizuj",
+      "errors": {
+        "required": "Wymagane",
+        "pattern": "Nieprawidłowy format koloru",
+        "min": "Minimalna wartość to 1"
+      }
+    },
+    "sample": {
+      "start": "Zgłoszenie Reklamacji",
+      "verification": "Weryfikacja Formalna",
+      "is-valid": "Czy zasadna?",
+      "rejection": "Odrzucenie zgłoszenia",
+      "analysis": "Analiza Merytoryczna",
+      "expert-opinion": "Opinia Rzeczoznawcy",
+      "note": "Ważne:",
+      "note-text": "Wymagane zdjęcia uszkodzenia w wysokiej jakości.",
+      "final-decision": "Decyzja Końcowa",
+      "submitted": "Złożono",
+      "checked": "Sprawdzono",
+      "yes": "TAK",
+      "no": "NIE",
+      "completed": "Zakończono",
+      "closed": "Zamknięto"
+    }
   },
   "NOT_FOUND": {
     "header": "Nie znaleziono strony",

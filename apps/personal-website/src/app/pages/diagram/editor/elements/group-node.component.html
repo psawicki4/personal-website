@@ -1,0 +1,11 @@
+<ng-diagram-node-resize-adornment>
+  <div
+    class="group"
+    ngDiagramGroupHighlighted
+    ngDiagramNodeSelected
+    [node]="node()"
+    [style.background-color]="node().data.color"
+  >
+    <div class="label">{{ label() }}</div>
+  </div>
+</ng-diagram-node-resize-adornment>

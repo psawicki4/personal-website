@@ -1,0 +1,29 @@
+<form *transloco="let t; prefix: 'DIAGRAM.properties'" class="flex flex-col gap-4" [formRoot]="edgeForm">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t('label') }}</mat-label>
+    <input matInput [formField]="edgeForm.label" />
+  </mat-form-field>
+
+  <psa-color-field [field]="edgeForm.color" [presets]="colors" />
+
+  <div class="flex gap-2">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t('width') }}</mat-label>
+      <input matInput type="number" class="number" [formField]="edgeForm.width" />
+      @if (edgeForm.width().errors()[0]; as error) {
+        <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t('line-style') }}</mat-label>
+      <mat-select [formField]="edgeForm.dashArray">
+        @for (style of lineStyles; track style.name) {
+          <mat-option [value]="style.dashArray">{{ t(`line-styles.${style.name}`) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <button type="submit" matButton="outlined">{{ t('update') }}</button>
+</form>

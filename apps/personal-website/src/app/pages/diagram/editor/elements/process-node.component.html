@@ -1,0 +1,6 @@
+<ng-diagram-node-rotate-adornment />
+<ng-diagram-node-resize-adornment>
+  <div class="process" [style.background-color]="node().data.color">{{ label() }}</div>
+  <ng-diagram-port side="left" type="both" [id]="'port-left'" />
+  <ng-diagram-port side="right" type="both" [id]="'port-right'" />
+</ng-diagram-node-resize-adornment>

@@ -1,0 +1,12 @@
+<ng-diagram-base-edge
+  [edge]="edge()"
+  [stroke]="edge().data.color"
+  [strokeWidth]="edge().data.width"
+  [strokeDasharray]="edge().data.dashArray"
+>
+  @if (label(); as text) {
+    <ng-diagram-base-edge-label [id]="'label'" [positionOnEdge]="0.5">
+      <div class="label">{{ text }}</div>
+    </ng-diagram-base-edge-label>
+  }
+</ng-diagram-base-edge>

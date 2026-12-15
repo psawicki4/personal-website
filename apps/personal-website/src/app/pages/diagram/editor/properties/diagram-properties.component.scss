@@ -1,0 +1,8 @@
+@use 'variables' as var;
+
+// More solid than other cards, because elements of the diagram can be right under it
+.panel {
+  width: 18rem;
+  padding: 16px;
+  background-color: var.$surface;
+}
