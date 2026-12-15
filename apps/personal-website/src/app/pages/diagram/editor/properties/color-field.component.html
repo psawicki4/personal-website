@@ -5,11 +5,13 @@
   class="w-full"
 >
   <mat-label>{{ t('color') }}</mat-label>
+  <!-- The picker has a text field too, but without a label, and this one is enough -->
   <input
     #picker="ngxColorPicker"
     matInput
     cpAlphaChannel="disabled"
     cpPosition="top-left"
+    [cpDisableInput]="true"
     [cpPresetLabel]="t('preset-colors')"
     [cpPresetColors]="presets()"
     [colorPicker]="field()().value()"

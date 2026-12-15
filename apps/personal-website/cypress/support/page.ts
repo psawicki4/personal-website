@@ -1,3 +1,14 @@
+/** Every page with the part of it that appears last, when everything that loads later is already there. */
+export const pages = [
+  { path: '/', lastContent: 'main canvas' },
+  { path: '/model-3d', lastContent: 'main canvas' },
+  { path: '/diagram', lastContent: 'ng-diagram [data-node-id]' },
+  { path: '/form', lastContent: 'mat-radio-button' },
+  { path: '/grid', lastContent: '[role=row][row-index]' },
+  { path: '/list', lastContent: '[role=option]' },
+  { path: '/no/such-page', lastContent: 'main a' },
+];
+
 /** Opens a page in the given language, as if the user had chosen it during an earlier visit. */
 export function visitPage(path: string, lang: 'pl' | 'en' = 'pl') {
   cy.visit(path, {
