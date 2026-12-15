@@ -54,7 +54,11 @@ export class ModelViewerComponent {
   protected readonly licenseUrl = computed(() => LICENSES[this.model().license]);
   protected readonly gltf = resource({
     params: () => this.scene() && this.model(),
-    loader: ({ params, abortSignal }) => loadModel(params, abortSignal),
+    loader: async ({ params, abortSignal }) => {
+      const gltf = await loadModel(params, abortSignal);
+      await this.scene()?.prepare(gltf);
+      return gltf;
+    },
   });
 
   constructor() {
@@ -67,7 +71,7 @@ export class ModelViewerComponent {
           target: this.target(),
           zoom: this.zoom(),
         });
-        destroyRef.onDestroy(() => scene.dispose());
+        destroyRef.onDestroy(() => void scene.dispose());
         this.scene.set(scene);
       } catch {
         this.unsupported.set(true);

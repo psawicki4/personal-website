@@ -49,6 +49,7 @@ export class ModelScene {
   private animated = true;
   private model: Object3D | undefined;
   private mixer: AnimationMixer | undefined;
+  private compiling: Promise<unknown> | undefined;
 
   /** Throws an error when the browser doesn't support WebGL. */
   constructor(canvas: HTMLCanvasElement, { camera, target, zoom }: SceneOptions) {
@@ -84,6 +85,13 @@ export class ModelScene {
     this.controls.rotateUp(y * KEYBOARD_STEP);
   }
 
+  /** Compiles the shaders of a model in the background. On first use it would block the whole page. */
+  async prepare({ scene }: GLTF) {
+    const compiled = this.renderer.compileAsync(scene, this.camera, this.scene);
+    this.compiling = Promise.all([this.compiling, compiled]);
+    await compiled;
+  }
+
   /** Replaces the model. */
   show({ scene, animations: [animation] }: GLTF) {
     this.clear();
@@ -105,11 +113,14 @@ export class ModelScene {
     }
   }
 
-  dispose() {
+  async dispose() {
     this.sizeObserver.disconnect();
     this.visibilityObserver.disconnect();
+    this.renderer.setAnimationLoop(null);
     this.controls.dispose();
     this.clear();
+    // Three.js can't stop compiling, and without the renderer it would end with an error
+    await this.compiling;
     this.renderer.dispose();
     // Browsers limit the number of contexts, and an unused one waits for the garbage collector
     this.renderer.forceContextLoss();
