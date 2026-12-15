@@ -1,3 +1,9 @@
 .lang-button {
   min-width: 0;
+
+  &[aria-pressed='true'] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }

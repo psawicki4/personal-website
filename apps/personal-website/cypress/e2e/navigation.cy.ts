@@ -47,16 +47,27 @@ describe('Language', () => {
   it('should switch the language and remember the choice', () => {
     visitPage('/');
     cy.get('main h1').should('have.text', 'Cześć!');
+    cy.get('html').should('have.attr', 'lang', 'pl');
 
     cy.contains('button', 'EN').click();
     cy.get('main h1').should('have.text', 'Hi there!');
     cy.contains('a:visible', 'Virtual List').should('exist');
+    cy.get('html').should('have.attr', 'lang', 'en');
 
     cy.reload();
     waitForHydration();
     cy.get('main h1').should('have.text', 'Hi there!');
+    cy.contains('button', 'EN').should('have.attr', 'aria-pressed', 'true');
 
     cy.contains('button', 'PL').click();
     cy.get('main h1').should('have.text', 'Cześć!');
+  });
+
+  it('should greet a visitor whose language is not supported in English', () => {
+    cy.visit('/', {
+      onBeforeLoad: (win) => Object.defineProperty(win.navigator, 'languages', { value: ['de-DE', 'de'] }),
+    });
+
+    cy.get('main h1').should('have.text', 'Hi there!');
   });
 });
