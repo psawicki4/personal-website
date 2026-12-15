@@ -5,7 +5,7 @@
     <p class="mb-8 @max-3xl:hidden">{{ t('component-desc-desktop') }}</p>
     <div class="w-full flex flex-col @3xl:flex-row gap-8">
       <div class="flex flex-col items-center @3xl:w-1/2">
-        <form class="flex flex-col gap-4 items-center" [formRoot]="petForm">
+        <form class="flex flex-col gap-4 items-center w-80 max-w-full" [formRoot]="petForm">
           <p id="pet-type">{{ t('dog-or-cat') }}</p>
           <mat-radio-group
             aria-labelledby="pet-type"
@@ -16,14 +16,14 @@
             <mat-radio-button class="ml-8" value="dog">{{ t('dog') }}</mat-radio-button>
           </mat-radio-group>
           @if (!petForm.cat().hidden()) {
-            <mat-form-field class="w-80">
+            <mat-form-field class="w-full">
               <mat-label>{{ t('name') }}</mat-label>
               <input matInput [formField]="petForm.cat.name" />
               @if (petForm.cat.name().errors()[0]; as error) {
                 <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
               }
             </mat-form-field>
-            <mat-form-field class="w-80">
+            <mat-form-field class="w-full">
               <mat-label>{{ t('birthday') }}</mat-label>
               <input
                 matInput
@@ -39,7 +39,7 @@
                 <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
               }
             </mat-form-field>
-            <mat-form-field class="w-80 mb-4">
+            <mat-form-field class="w-full mb-4">
               <mat-label>{{ t('age') }}</mat-label>
               <input matInput type="number" class="number" psaOnlyDigits [formField]="petForm.cat.age" />
               <mat-hint>{{ t('age-hint') }}</mat-hint>
@@ -47,7 +47,7 @@
                 <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
               }
             </mat-form-field>
-            <mat-form-field class="w-80">
+            <mat-form-field class="w-full">
               <mat-label>{{ t('description') }}</mat-label>
               <textarea
                 matInput
@@ -66,7 +66,7 @@
               >{{ t('purebred') }}</mat-checkbox
             >
             @if (!petForm.cat.breed().hidden()) {
-              <mat-form-field class="w-80">
+              <mat-form-field class="w-full">
                 <mat-label>{{ t('breed') }}</mat-label>
                 <input
                   #breed
@@ -86,7 +86,7 @@
                 }
               </mat-form-field>
             }
-            <mat-form-field class="w-80">
+            <mat-form-field class="w-full">
               <mat-label>{{ t('favourite-toys') }}</mat-label>
               <mat-chip-grid #toys [formField]="petForm.cat.toys">
                 @for (toy of petForm.cat.toys().value(); track toy) {
@@ -106,7 +106,7 @@
               />
               <mat-hint>{{ t('toys-hint') }}</mat-hint>
             </mat-form-field>
-            <div class="flex flex-col gap-4 w-80 relative">
+            <div class="flex flex-col gap-4 w-full relative">
               <label for="cat-beauty">{{ t('beauty') }}</label>
               <mat-slider min="0" max="10" step="1" discrete>
                 <input
@@ -122,7 +122,7 @@
                 }
               </div>
             </div>
-            <div class="flex flex-col gap-4 w-80">
+            <div class="flex flex-col gap-4 w-full">
               <label for="cat-malice">{{ t('malice') }}</label>
               <mat-slider min="0" max="10" step="1" discrete [displayWith]="maliceLabel">
                 <input id="cat-malice" matSliderThumb [formField]="petForm.cat.malice" />

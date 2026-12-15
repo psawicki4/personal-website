@@ -1,6 +1,7 @@
 import { pages, visitPage } from '../support/page';
 
-const widths = [375, 768, 1024, 1280, 1600];
+// 320 px is also what remains of a laptop screen when somebody enlarges the page 4 times
+const widths = [320, 375, 768, 1024, 1280, 1600];
 
 const hidesOverflow = (element: Element) => getComputedStyle(element).overflowX !== 'visible';
 
@@ -28,7 +29,7 @@ function checkEveryWidth() {
 }
 
 describe('Layout', () => {
-  beforeEach(() => cy.viewport(375, 900));
+  beforeEach(() => cy.viewport(320, 900));
 
   for (const { path } of pages) {
     it(`should fit ${path} on screens of every width`, () => {
@@ -36,6 +37,25 @@ describe('Layout', () => {
       checkEveryWidth();
     });
   }
+
+  it('should leave enough space for the name of a booked room', () => {
+    cy.viewport(1100, 900);
+    visitPage('/list');
+    cy.contains('[role=option]', 'Pokój numer 1').click();
+    cy.contains('button', 'Rezerwuj').click();
+
+    cy.contains('[role=option]', 'rezerwacja').contains('span', 'Pokój numer 1').as('name');
+    cy.get('@name').invoke('height').should('equal', 24);
+  });
+
+  it('should fit the contact details', () => {
+    visitPage('/no/such-page');
+    cy.contains('button', 'Kontakt').click();
+
+    cy.get('a[href^="mailto:"]').should(([address]) => {
+      expect(address?.scrollWidth).to.equal(address?.clientWidth);
+    });
+  });
 
   it('should fit the whole form', () => {
     visitPage('/form');

@@ -3,7 +3,7 @@
     <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
     <p class="mb-4">{{ t('component-desc') }}</p>
     <div class="flex flex-wrap gap-x-24 gap-y-8 justify-center items-center">
-      <div class="flex flex-row gap-4 items-center">
+      <div class="flex flex-wrap gap-4 justify-center items-center">
         @for (model of models; track model.name) {
           <button
             type="button"
@@ -16,7 +16,7 @@
           </button>
         }
       </div>
-      <div class="flex flex-wrap gap-x-8 gap-y-4 justify-center items-center text-nowrap">
+      <div class="flex flex-wrap gap-x-8 gap-y-4 justify-center items-center max-w-full text-nowrap">
         <mat-slide-toggle labelPosition="before" [checked]="rotation()" (change)="rotation.set($event.checked)">
           {{ t('rotation') }}
         </mat-slide-toggle>
