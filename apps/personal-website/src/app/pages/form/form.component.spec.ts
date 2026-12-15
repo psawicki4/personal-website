@@ -16,7 +16,7 @@ import { MatRadioButtonHarness } from '@angular/material/radio/testing';
 import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { provideTranslocoTesting } from 'utils/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import en from '../../../assets/i18n/en.json';
 import pl from '../../../assets/i18n/pl.json';
 import { FormComponent } from './form.component';
@@ -43,6 +43,8 @@ describe('FormComponent', () => {
     loader = TestbedHarnessEnvironment.loader(fixture);
     rootLoader = TestbedHarnessEnvironment.documentRootLoader(fixture);
   });
+
+  afterEach(() => vi.useRealTimers());
 
   const choose = async (petType: string) =>
     (await loader.getHarness(MatRadioButtonHarness.with({ label: petType }))).check();
@@ -97,15 +99,19 @@ describe('FormComponent', () => {
   });
 
   it('should not count the age from a wrong date', async () => {
+    // "20" typed as the beginning of a year is also an hour that has already passed
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 5, 1, 21) });
     await choose('kot');
     const birthday = await loader.getHarness(MatDatepickerInputHarness);
 
-    await birthday.setValue(newYear(-2));
+    await birthday.setValue('2028-01-01');
     await birthday.blur();
     expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Data urodzin nie może być z przyszłości']);
 
-    await birthday.setValue('wczoraj');
-    expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Błędny format daty (YYYY-MM-DD)']);
+    for (const text of ['wczoraj', '20', '20:30', '2020', '2020-13-01']) {
+      await birthday.setValue(text);
+      expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Błędny format daty (YYYY-MM-DD)']);
+    }
     expect(model().cat.age).toBeNull();
   });
 
