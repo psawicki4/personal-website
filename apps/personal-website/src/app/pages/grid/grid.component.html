@@ -11,11 +11,11 @@
         <div class="flex flex-col gap-4">
           <p>{{ t('component-desc') }}</p>
           <span class="self-end flex flex-row gap-4">
-            <button matButton (click)="resetState()">{{ t('reset-state') }}</button>
-            <button matButton (click)="export()">{{ t('csv-export') }}</button>
+            <button type="button" matButton (click)="resetState()">{{ t('reset-state') }}</button>
+            <button type="button" matButton (click)="export()">{{ t('csv-export') }}</button>
           </span>
           @defer (on immediate) {
-            <ng-container #outlet> </ng-container>
+            <ng-container #outlet />
           }
         </div>
       }

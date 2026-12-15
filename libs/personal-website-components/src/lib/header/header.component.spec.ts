@@ -1,8 +1,6 @@
-import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslocoService } from '@jsverse/transloco';
-import { createTranslocoMock } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { Mock, describe, expect, it, vi } from 'vitest';
 import { ContactDialogComponent } from '../contact-dialog/contact-dialog.component';
 import { HeaderComponent } from './header.component';
@@ -12,18 +10,12 @@ describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
   let dialogSpy: { open: Mock };
 
-  const translocoMock = createTranslocoMock();
-
   beforeEach(() => {
     dialogSpy = { open: vi.fn() };
 
     TestBed.configureTestingModule({
       imports: [HeaderComponent],
-      providers: [
-        provideZonelessChangeDetection(),
-        { provide: MatDialog, useValue: dialogSpy },
-        { provide: TranslocoService, useValue: translocoMock },
-      ],
+      providers: [{ provide: MatDialog, useValue: dialogSpy }, provideTranslocoTesting()],
     });
 
     fixture = TestBed.createComponent(HeaderComponent);

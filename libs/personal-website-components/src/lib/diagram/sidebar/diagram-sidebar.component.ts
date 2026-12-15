@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, linkedSignal, WritableSignal } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import { KeyValuePipe } from '@angular/common';
+import { Component, inject, linkedSignal, WritableSignal } from '@angular/core';
 import { form, FormField, FormRoot, min, pattern, required } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -14,10 +13,8 @@ import { CardComponent } from '../../card/card.component';
 
 @Component({
   selector: 'lib-diagram-sidebar',
-  standalone: true,
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
+    KeyValuePipe,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
@@ -31,15 +28,14 @@ import { CardComponent } from '../../card/card.component';
   ],
   templateUrl: './diagram-sidebar.component.html',
   styleUrl: './diagram-sidebar.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DiagramSidebarComponent {
   private readonly selectionService = inject(NgDiagramSelectionService);
   private readonly modelService = inject(NgDiagramModelService);
-  selectedNode: WritableSignal<Node<{ [key: string]: any }>> = linkedSignal(
+  readonly selectedNode: WritableSignal<Node<{ [key: string]: any }>> = linkedSignal(
     () => this.selectionService.selection().nodes[0] ?? null
   );
-  selectedEdge: WritableSignal<Edge<{ [key: string]: any }>> = linkedSignal(
+  readonly selectedEdge: WritableSignal<Edge<{ [key: string]: any }>> = linkedSignal(
     () => this.selectionService.selection().edges[0] ?? null
   );
 

@@ -1,13 +1,4 @@
-import {
-  afterNextRender,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  inject,
-  OnDestroy,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { afterNextRender, Component, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatSlideToggle, MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { MatSliderModule } from '@angular/material/slider';
@@ -23,11 +14,10 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
   imports: [CardComponent, TranslocoDirective, MatButton, MatSlideToggle, MatSliderModule],
   templateUrl: './model-3d.component.html',
   styleUrl: './model-3d.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Model3DComponent implements OnDestroy {
   transloco = inject(TranslocoService);
-  canvas = viewChild<ElementRef>('canvas');
+  readonly canvas = viewChild<ElementRef>('canvas');
 
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
@@ -48,7 +38,7 @@ export class Model3DComponent implements OnDestroy {
   loading = false;
   rotationSpeed = 0.5;
   modelAnimationEnabled = true;
-  credits = signal('');
+  readonly credits = signal('');
 
   constructor() {
     afterNextRender(() => {

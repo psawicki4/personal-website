@@ -1,25 +1,25 @@
 <mat-sidenav-container>
   <mat-sidenav #sidenav>
     @defer (hydrate on idle) {
-      <lib-menu (navigate)="sidenav.close()"></lib-menu>
+      <lib-menu (navigate)="sidenav.close()" />
     }
   </mat-sidenav>
   <mat-sidenav-content>
     <div class="min-h-dvh flex flex-col gap-4">
       @defer (hydrate on idle) {
-        <lib-header class="mt-4" (open)="sidenav.open()"></lib-header>
+        <lib-header class="mt-4" (open)="sidenav.open()" />
       } @placeholder {
         <div class="min-h-14"></div>
       }
       <div class="grow mx-2 md:flex md:flex-row md:gap-8 md:mx-16">
         @defer (hydrate on idle) {
-          <lib-menu class="max-md:hidden"></lib-menu>
+          <lib-menu class="max-md:hidden" />
         } @placeholder {
           <div class="min-w-[215px]"></div>
         }
         <div class="divider max-md:hidden"></div>
         <main class="w-full" aria-label="Main content">
-          <router-outlet></router-outlet>
+          <router-outlet />
         </main>
       </div>
       <div class="footer">

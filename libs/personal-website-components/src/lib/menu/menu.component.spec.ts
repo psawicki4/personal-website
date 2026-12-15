@@ -1,8 +1,6 @@
-import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
-import { createTranslocoMock } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { MenuComponent } from './menu.component';
 
@@ -10,16 +8,10 @@ describe('MenuComponent', () => {
   let component: MenuComponent;
   let fixture: ComponentFixture<MenuComponent>;
 
-  const translocoMock = createTranslocoMock();
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [MenuComponent],
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter([]),
-        { provide: TranslocoService, useValue: translocoMock },
-      ],
+      providers: [provideRouter([]), provideTranslocoTesting()],
     });
 
     fixture = TestBed.createComponent(MenuComponent);

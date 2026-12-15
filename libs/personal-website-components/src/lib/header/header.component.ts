@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
@@ -11,10 +11,9 @@ import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
   selector: 'lib-header',
   imports: [LangSwitchComponent, MatButton, MatIcon, MatIconButton, MatToolbar, TranslocoDirective],
   templateUrl: './header.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
-  open = output();
+  readonly open = output();
   dialog = inject(MatDialog);
 
   onClick() {

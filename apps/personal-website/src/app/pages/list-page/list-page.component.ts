@@ -1,5 +1,4 @@
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -15,7 +14,6 @@ import { RoomsStore } from './rooms.store';
     ListComponent,
     ListItemTemplateDirective,
     TranslocoDirective,
-    NgClass,
     MatButton,
     MatIconButton,
     MatIcon,
@@ -23,7 +21,6 @@ import { RoomsStore } from './rooms.store';
   providers: [RoomsStore],
   templateUrl: './list-page.component.html',
   styleUrl: './list-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListPageComponent implements OnInit {
   store = inject(RoomsStore);

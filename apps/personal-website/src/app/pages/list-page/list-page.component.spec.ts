@@ -1,7 +1,5 @@
-import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslocoService } from '@jsverse/transloco';
-import { createTranslocoMock } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ListPageComponent } from './list-page.component';
 import { Room } from './room.type';
@@ -11,12 +9,10 @@ describe('ListPageComponent', () => {
   let component: ListPageComponent;
   let store: InstanceType<typeof RoomsStore>;
 
-  const translocoMock = createTranslocoMock();
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [ListPageComponent],
-      providers: [provideZonelessChangeDetection(), { provide: TranslocoService, useValue: translocoMock }],
+      providers: [provideTranslocoTesting()],
     });
 
     const fixture = TestBed.createComponent(ListPageComponent);

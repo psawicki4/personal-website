@@ -35,7 +35,7 @@ Angular 22 portfolio site with SSR, in an Nx monorepo. Package manager: pnpm.
 
 ## Stack
 
-- Zoneless change detection (`provideZonelessChangeDetection`), client hydration, standalone components.
+- Zoneless change detection (the Angular default, no provider needed), client hydration, standalone components.
 - State: Angular signals and `@ngrx/signals`.
 - UI: Angular Material + CDK, Tailwind CSS 4, SCSS (`src/styles`).
 - Notable libs: ag-grid, ng-diagram, three.js, luxon/dayjs.
@@ -57,7 +57,7 @@ After a batch of fixes, run lint + test for affected projects (`pnpm nx affected
 - `inject()` instead of constructor injection.
 - Signal APIs: `input()`, `output()`, `model()`, `viewChild()`, `computed()`, `linkedSignal()`, `resource()`/`httpResource()`. No `@Input`/`@Output` decorators in new code.
 - Built-in control flow (`@if`, `@for` with `track`, `@switch`), not `*ngIf`/`*ngFor`.
-- `ChangeDetectionStrategy.OnPush` on components; the app is zoneless, so state that drives the view must be a signal (or an observable read via `async`/`toSignal`).
+- No `changeDetection` in components: OnPush is the default since Angular 22. The app is zoneless, so state that drives the view must be a signal (or an observable read via `async`/`toSignal`).
 - Prefer signals over RxJS for component state; use RxJS for event streams. Clean up subscriptions with `takeUntilDestroyed()`.
 - SSR safety: no direct `window`, `document`, `localStorage` or browser-only APIs during render. Use `afterNextRender`/`afterRenderEffect`, `isPlatformBrowser`, or `DOCUMENT` injection. Heavy browser-only libs (three.js, ag-grid, ng-diagram) must not run on the server.
 - Every user-visible string goes through Transloco, with keys in both `pl.json` and `en.json`.

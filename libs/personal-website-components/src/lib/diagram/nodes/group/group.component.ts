@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import {
   GroupNode,
   NgDiagramGroupHighlightedDirective,
@@ -10,18 +9,12 @@ import {
 
 @Component({
   selector: 'lib-group-node',
-  imports: [
-    NgDiagramNodeResizeAdornmentComponent,
-    NgDiagramGroupHighlightedDirective,
-    NgDiagramNodeSelectedDirective,
-    CommonModule,
-  ],
+  imports: [NgDiagramNodeResizeAdornmentComponent, NgDiagramGroupHighlightedDirective, NgDiagramNodeSelectedDirective],
   templateUrl: './group.component.html',
   styleUrl: './group.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GroupComponent implements NgDiagramGroupNodeTemplate {
-  node = input.required<GroupNode<{ label?: string; color?: string }>>();
+  readonly node = input.required<GroupNode<{ label?: string; color?: string }>>();
 
   get label(): string {
     return this.node().data.label || '';

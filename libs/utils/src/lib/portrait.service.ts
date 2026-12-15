@@ -1,8 +1,6 @@
-import { afterNextRender, Injectable, signal } from '@angular/core';
+import { afterNextRender, Service, signal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class PortraitService {
   private readonly _portrait = signal(false);
   readonly portrait = this._portrait.asReadonly();

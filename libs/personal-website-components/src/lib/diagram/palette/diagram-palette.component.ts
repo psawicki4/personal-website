@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { translateSignal, TranslocoDirective } from '@jsverse/transloco';
 import {
   GroupNode,
@@ -17,7 +17,6 @@ import { ProcessNodeComponent } from '../nodes/process-node/process-node.compone
 
 @Component({
   selector: 'lib-diagram-palette',
-  standalone: true,
   imports: [
     NgDiagramPaletteItemComponent,
     CardComponent,
@@ -31,7 +30,6 @@ import { ProcessNodeComponent } from '../nodes/process-node/process-node.compone
   ],
   templateUrl: './diagram-palette.component.html',
   styleUrl: './diagram-palette.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DiagramPaletteComponent {
   lang = inject(LangService);

@@ -1,12 +1,12 @@
-import { provideZonelessChangeDetection, signal } from '@angular/core';
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { TranslocoService } from '@jsverse/transloco';
 import dayjs from 'dayjs';
 import { Subject } from 'rxjs';
-import { LangService, createTranslocoMock } from 'utils';
+import { LangService } from 'utils';
+import { provideTranslocoTesting } from 'utils/testing';
 import { Mock, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DogDialog, FormComponent } from './form.component';
 
@@ -15,8 +15,6 @@ describe('FormComponent (Signal Forms)', () => {
   let fixture: ComponentFixture<FormComponent>;
   let dialogSpy: { open: Mock; afterAllClosed: Subject<void> };
   let snackBarSpy: { open: Mock };
-
-  const translocoMock = createTranslocoMock();
 
   const langServiceMock = {
     lang: signal('pl'),
@@ -32,10 +30,9 @@ describe('FormComponent (Signal Forms)', () => {
     TestBed.configureTestingModule({
       imports: [FormComponent],
       providers: [
-        provideZonelessChangeDetection(),
         { provide: MatDialog, useValue: dialogSpy },
         { provide: MatSnackBar, useValue: snackBarSpy },
-        { provide: TranslocoService, useValue: translocoMock },
+        provideTranslocoTesting(),
         { provide: LangService, useValue: langServiceMock },
       ],
     });
@@ -185,8 +182,8 @@ describe('FormComponent (Signal Forms)', () => {
 
     component.check();
     expect(snackBarSpy.open).toHaveBeenCalledWith(
-      translocoMock.translate('FORM.invalid-form'),
-      translocoMock.translate('FORM.ok'),
+      'FORM.invalid-form',
+      'FORM.ok',
       expect.objectContaining({ panelClass: 'error-snackbar' })
     );
   });

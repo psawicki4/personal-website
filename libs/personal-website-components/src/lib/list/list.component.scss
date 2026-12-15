@@ -19,7 +19,6 @@
   cursor: pointer;
 
   &__selected {
-    @extend .card;
     background-color: var.$surface-variant;
   }
 }

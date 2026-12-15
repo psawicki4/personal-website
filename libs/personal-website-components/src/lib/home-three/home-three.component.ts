@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, viewChild } from '@angular/core';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -6,13 +6,11 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 @Component({
   selector: 'lib-home-three',
-  imports: [],
   templateUrl: './home-three.component.html',
   styleUrl: './home-three.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeThreeComponent implements AfterViewInit, OnDestroy {
-  canvas = viewChild<ElementRef>('canvas');
+  readonly canvas = viewChild<ElementRef>('canvas');
 
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);

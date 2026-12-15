@@ -1,5 +1,4 @@
-import { NgStyle } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import {
   NgDiagramNodeResizeAdornmentComponent,
   NgDiagramNodeSelectedDirective,
@@ -9,8 +8,7 @@ import {
 
 @Component({
   selector: 'lib-note-node',
-  standalone: true,
-  imports: [NgDiagramNodeResizeAdornmentComponent, NgStyle],
+  imports: [NgDiagramNodeResizeAdornmentComponent],
   hostDirectives: [
     {
       directive: NgDiagramNodeSelectedDirective,
@@ -19,10 +17,9 @@ import {
   ],
   templateUrl: './note-node.component.html',
   styleUrl: './note-node.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NoteNodeComponent implements NgDiagramNodeTemplate {
-  node = input.required<Node<{ note?: string; label?: string }>>();
+  readonly node = input.required<Node<{ note?: string; label?: string }>>();
 
   get note(): string {
     return this.node().data.note || '';

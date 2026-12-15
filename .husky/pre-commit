@@ -1,1 +1,2 @@
-pnpm exec lint-staged --no-hide-partially-staged
+# Windows limits a command to 8191 characters, so a large commit is checked in parts
+pnpm exec lint-staged --no-hide-partially-staged --max-arg-length 4000

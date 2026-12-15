@@ -14,7 +14,7 @@
           >
             <ng-template libListItemTemplate let-dataItem>
               <span class="flex flex-row justify-between items-center">
-                <p [ngClass]="dataItem.id === 666 ? 'hell' : ''">{{ t('room-number') }} {{ dataItem.id }}</p>
+                <p [class.hell]="dataItem.id === 666">{{ t('room-number') }} {{ dataItem.id }}</p>
                 @if (dataItem.booked) {
                   <p class="booked">{{ t('reservation') }}</p>
                 }
@@ -29,11 +29,11 @@
               <p class="mb-4">{{ t('room-nr') }} {{ selected.id }}</p>
               <span class="flex flex-row gap-4">
                 @if (!selected.booked) {
-                  <button matButton (click)="cancel()">{{ t('cancel') }}</button>
-                  <button matButton (click)="book()">{{ t('reserve') }}</button>
+                  <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
+                  <button type="button" matButton (click)="book()">{{ t('reserve') }}</button>
                 } @else {
-                  <button matButton (click)="cancel()">{{ t('cancel') }}</button>
-                  <button matButton (click)="deleteReservation(selected)">
+                  <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
+                  <button type="button" matButton (click)="deleteReservation(selected)">
                     {{ t('delete-reservation') }}
                   </button>
                 }
@@ -48,7 +48,7 @@
               @for (room of store.bookedRooms(); track room.id) {
                 <div class="flex flex-row items-center">
                   <p class="text-base w-28">{{ t('room-nr') }} {{ room.id }}</p>
-                  <button matIconButton aria-label="Delete reservation" (click)="deleteReservation(room)">
+                  <button type="button" matIconButton aria-label="Delete reservation" (click)="deleteReservation(room)">
                     <mat-icon class="pb-1">delete_outline</mat-icon>
                   </button>
                 </div>

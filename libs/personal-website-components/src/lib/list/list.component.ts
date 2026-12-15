@@ -1,36 +1,26 @@
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  contentChild,
-  input,
-  OnDestroy,
-  output,
-  viewChild,
-} from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { AfterViewInit, Component, contentChild, input, OnDestroy, output, viewChild } from '@angular/core';
 import { MatRipple } from '@angular/material/core';
 import { auditTime, filter, map, pairwise, Subscription } from 'rxjs';
 import { ListItemTemplateDirective } from 'utils';
 
 @Component({
   selector: 'lib-list',
-  imports: [CdkVirtualScrollViewport, CdkFixedSizeVirtualScroll, CdkVirtualForOf, NgClass, NgTemplateOutlet, MatRipple],
+  imports: [CdkVirtualScrollViewport, CdkFixedSizeVirtualScroll, CdkVirtualForOf, NgTemplateOutlet, MatRipple],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListComponent<T> implements AfterViewInit, OnDestroy {
   subscription: Subscription | undefined;
   selectedItem: T | undefined;
   focusableIndex = 0;
-  data = input<T[]>([]);
-  itemHeight = input(0);
-  fetchMore = output();
-  selected = output<T>();
-  listItemTemplateRef = contentChild<ListItemTemplateDirective<T>>(ListItemTemplateDirective);
-  viewport = viewChild.required<CdkVirtualScrollViewport>('viewport');
+  readonly data = input<T[]>([]);
+  readonly itemHeight = input(0);
+  readonly fetchMore = output();
+  readonly selected = output<T>();
+  readonly listItemTemplateRef = contentChild<ListItemTemplateDirective<T>>(ListItemTemplateDirective);
+  readonly viewport = viewChild.required<CdkVirtualScrollViewport>('viewport');
 
   ngAfterViewInit() {
     this.subscription = this.viewport()
