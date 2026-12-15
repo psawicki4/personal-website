@@ -12,7 +12,7 @@
     "watch": "nx build personal-website --watch --configuration development",
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
-    "test": "nx run-many -t test",
+    "test": "nx run-many -t test --watch=false",
     "cy:open": "nx open-cypress personal-website",
     "server": "node dist/apps/personal-website/server/server.mjs",
     "e2e:prod": "nx build personal-website && start-server-and-test server http://localhost:4200 \"pnpm exec cypress run --project apps/personal-website\"",

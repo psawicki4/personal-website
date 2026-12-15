@@ -1,6 +1,5 @@
-import { visitPage } from '../support/page';
+import { pages, visitPage } from '../support/page';
 
-const paths = ['/', '/model-3d', '/diagram', '/form', '/grid', '/list', '/no/such-page'];
 const widths = [375, 768, 1024, 1280, 1600];
 
 const hidesOverflow = (element: Element) => getComputedStyle(element).overflowX !== 'visible';
@@ -31,7 +30,7 @@ function checkEveryWidth() {
 describe('Layout', () => {
   beforeEach(() => cy.viewport(375, 900));
 
-  for (const path of paths) {
+  for (const { path } of pages) {
     it(`should fit ${path} on screens of every width`, () => {
       visitPage(path);
       checkEveryWidth();
