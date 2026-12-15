@@ -11,7 +11,7 @@ Przegląd objął cały kod, konfigurację, build, wdrożenie i działającą st
 
 ## Wyniki
 
-Na wolnym telefonie (Slow 4G, procesor 4 razy wolniejszy, pusty cache) strona główna pokazuje treść po 1,1 s zamiast po 6,3 s (LCP). Pozostałe podstrony robią to nadal po ok. 1,1 s. Układ nie przeskakuje podczas ładowania (CLS strony głównej spadł z 0,022 do 0).
+Na wolnym telefonie (Slow 4G, procesor 4 razy wolniejszy, pusty cache) strona główna pokazuje treść po 1,1 s zamiast po 6,3 s (LCP). Pozostałe podstrony robią to nadal po ok. 1,1 s. Podgląd na Vercelu potwierdza różnicę: strona główna ma tam 1,4 s, a produkcja przed zmianami miała 6,5 s. Układ nie przeskakuje podczas ładowania (CLS strony głównej spadł z 0,022 do 0).
 
 | Podstrona         | JavaScript po kompresji | Lighthouse: wydajność | Lighthouse: dostępność |
 | ----------------- | ----------------------- | --------------------- | ---------------------- |
