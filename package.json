@@ -14,8 +14,8 @@
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test --watch=false",
     "cy:open": "nx open-cypress personal-website",
-    "server": "node dist/apps/personal-website/server/server.mjs",
-    "e2e:prod": "nx build personal-website && start-server-and-test server http://localhost:4200 \"pnpm exec cypress run --project apps/personal-website\"",
+    "server": "nx server personal-website",
+    "e2e:prod": "nx e2e personal-website",
     "prepare": "husky"
   },
   "private": true,
@@ -87,7 +87,6 @@
     "nx": "24.0.3",
     "postcss": "^8.5.26",
     "prettier": "~3.9.6",
-    "start-server-and-test": "^3.0.13",
     "tailwindcss": "^4.3.3",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.75.0",

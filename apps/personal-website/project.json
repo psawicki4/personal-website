@@ -72,10 +72,18 @@
         "development": {
           "buildTarget": "personal-website:build:development"
         }
-      },
-      "readyWhen": {
-        "signal": true
       }
+    },
+    "server": {
+      "dependsOn": ["build"],
+      "continuous": true,
+      "command": "node dist/apps/personal-website/server/server.mjs",
+      "readyWhen": {
+        "url": "http://localhost:4200"
+      }
+    },
+    "e2e": {
+      "cache": false
     },
     "test": {
       "executor": "@angular/build:unit-test",
