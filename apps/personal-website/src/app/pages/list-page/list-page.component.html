@@ -3,9 +3,9 @@
   <div class="flex flex-col gap-4 items-center">
     <p class="mb-4">{{ t('component-desc') }}</p>
     <p class="text-lg">{{ t('hello') }}</p>
-    <div class="flex flex-col @2xl:flex-row gap-16">
+    <div class="flex flex-col @2xl:flex-row gap-16 @2xl:gap-8 @3xl:gap-16 max-w-full">
       <lib-list
-        class="h-[515px] w-[300px]"
+        class="h-[515px] w-[300px] max-w-full shrink-0"
         [label]="t('rooms')"
         [items]="store.entities()"
         [itemHeight]="80"
@@ -23,7 +23,7 @@
           </span>
         </ng-template>
       </lib-list>
-      <div class="flex flex-wrap content-start gap-x-16 gap-y-8">
+      <div class="flex flex-wrap content-start gap-x-16 gap-y-8 min-w-0">
         <section class="flex flex-col gap-4 w-72">
           <h2>{{ t('selected-room') }}</h2>
           @if (store.selectedRoom(); as room) {
