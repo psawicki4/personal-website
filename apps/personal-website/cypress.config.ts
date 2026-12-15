@@ -5,10 +5,8 @@ import { fileURLToPath } from 'node:url';
 const nxConfig = nxE2EPreset(fileURLToPath(import.meta.url), {
   cypressDir: 'cypress',
   bundler: 'vite',
-  webServerCommands: {
-    default: 'pnpm exec nx serve personal-website',
-    production: 'pnpm exec nx serve personal-website --configuration=production',
-  },
+  // The tests check the website that people get, so they need the production build and its server
+  webServerCommands: { default: 'pnpm exec nx server personal-website' },
 }) as Cypress.EndToEndConfigOptions;
 
 export default defineConfig({

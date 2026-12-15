@@ -50,11 +50,8 @@ jobs:
 
       - uses: nrwl/nx-set-shas@v5
       - run: pnpm exec nx affected -t lint typecheck test build
-
-      - name: E2E on the production server
-        # Without a build there is nothing to test, because the change doesn't affect the app
-        if: hashFiles('dist/apps/personal-website/server/server.mjs') != ''
-        run: pnpm exec start-server-and-test server http://localhost:4200 'pnpm exec cypress run --project apps/personal-website'
+      # On its own, because other tasks would slow the browser down
+      - run: pnpm exec nx affected -t e2e
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
