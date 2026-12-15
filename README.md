@@ -2,7 +2,7 @@
 
 The source code of [psawicki.dev](https://www.psawicki.dev), my portfolio with a set of interactive demos. It is my playground for modern front-end techniques: Angular 22, server-side rendering and signals, in Polish and English.
 
-![Four pages of the website: the home page, the 3D viewer, the diagram builder and the data grid](docs/screenshot.webp)
+![Four pages of the website: the home page, the 3D viewer, the diagram builder and the data grid](.github/screenshot.webp)
 
 ![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
 ![Nx](https://img.shields.io/badge/Nx-24-00384C?logo=nx&logoColor=white)
@@ -74,7 +74,3 @@ libs/utils                         language of the page and small helpers
 Vercel builds the website from `main`. Its CDN serves the prerendered pages, and the function in `api/index.js` answers addresses that have no file.
 
 The template of the page is called `1index1.html` on purpose. With `index.html` Angular would add an empty `index.csr.html` to the public folder, and Vercel could serve it as the home page.
-
-## More
-
-[docs/refactor-2026-12.md](docs/refactor-2026-12.md) (in Polish) sums up a review of the whole project: what was wrong, what has changed and why.
