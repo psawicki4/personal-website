@@ -1,0 +1,166 @@
+[
+  {
+    "name": "Afghanistan",
+    "capital": "Kabul",
+    "population": 40218234,
+    "region": "Asia",
+    "area": 652230,
+    "independent": true,
+    "languages": [
+      {
+        "name": "Pashto"
+      },
+      {
+        "name": "Uzbek"
+      },
+      {
+        "name": "Turkmen"
+      }
+    ]
+  },
+  {
+    "name": "Åland Islands",
+    "capital": "Mariehamn",
+    "population": 28875,
+    "region": "Europe",
+    "area": 1580,
+    "independent": false,
+    "languages": [
+      {
+        "name": "Swedish"
+      }
+    ]
+  },
+  {
+    "name": "Albania",
+    "capital": "Tirana",
+    "population": 2837743,
+    "region": "Europe",
+    "area": 28748,
+    "independent": true,
+    "languages": [
+      {
+        "name": "Albanian"
+      }
+    ]
+  },
+  {
+    "name": "Antarctica",
+    "population": 1000,
+    "region": "Polar",
+    "area": 14000000,
+    "independent": false,
+    "languages": [
+      {
+        "name": "English"
+      },
+      {
+        "name": "Russian"
+      }
+    ]
+  },
+  {
+    "name": "Bouvet Island",
+    "population": 0,
+    "region": "Antarctic Ocean",
+    "area": 49,
+    "independent": false,
+    "languages": [
+      {
+        "name": "Norwegian"
+      },
+      {
+        "name": "Norwegian Bokmål"
+      },
+      {
+        "name": "Norwegian Nynorsk"
+      }
+    ]
+  },
+  {
+    "name": "Brazil",
+    "capital": "Brasília",
+    "population": 212559409,
+    "region": "Americas",
+    "area": 8515767,
+    "independent": true,
+    "languages": [
+      {
+        "name": "Portuguese"
+      }
+    ]
+  },
+  {
+    "name": "Germany",
+    "capital": "Berlin",
+    "population": 83240525,
+    "region": "Europe",
+    "area": 357114,
+    "independent": true,
+    "languages": [
+      {
+        "name": "German"
+      }
+    ]
+  },
+  {
+    "name": "Palestine, State of",
+    "capital": "Ramallah",
+    "population": 4803269,
+    "region": "Asia",
+    "independent": true,
+    "languages": [
+      {
+        "name": "Arabic"
+      }
+    ]
+  },
+  {
+    "name": "Poland",
+    "capital": "Warsaw",
+    "population": 37950802,
+    "region": "Europe",
+    "area": 312679,
+    "independent": true,
+    "languages": [
+      {
+        "name": "Polish"
+      }
+    ]
+  },
+  {
+    "name": "Switzerland",
+    "capital": "Bern",
+    "population": 8636896,
+    "region": "Europe",
+    "area": 41284,
+    "independent": true,
+    "languages": [
+      {
+        "name": "German"
+      },
+      {
+        "name": "French"
+      },
+      {
+        "name": "Italian"
+      },
+      {
+        "name": "Romansh"
+      }
+    ]
+  },
+  {
+    "name": "Zambia",
+    "capital": "Lusaka",
+    "population": 18383956,
+    "region": "Africa",
+    "area": 752618,
+    "independent": true,
+    "languages": [
+      {
+        "name": "English"
+      }
+    ]
+  }
+]

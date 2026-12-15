@@ -11,6 +11,8 @@ Cypress.on('window:before:load', (win) => {
 
 beforeEach(() => {
   consoleErrors = [];
+  // The tests must not depend on a service that belongs to somebody else
+  cy.intercept('https://countries.dev/**', { fixture: 'countries.json' });
 });
 
 afterEach(() => {

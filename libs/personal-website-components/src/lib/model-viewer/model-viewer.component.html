@@ -11,12 +11,9 @@
     @if (unsupported()) {
       <p class="relative" role="alert">{{ t('unsupported') }}</p>
     } @else if (gltf.status() === 'error') {
-      <div class="relative text-center" role="alert">
-        <p class="mb-4">{{ t('error') }}</p>
-        <button type="button" matButton="outlined" (click)="gltf.reload()">{{ t('retry') }}</button>
-      </div>
+      <lib-load-error class="relative" (retry)="gltf.reload()">{{ t('error') }}</lib-load-error>
     } @else if (!gltf.hasValue()) {
-      <mat-spinner diameter="40" [aria-label]="t('loading')" />
+      <lib-spinner />
     }
   </ng-container>
 </div>

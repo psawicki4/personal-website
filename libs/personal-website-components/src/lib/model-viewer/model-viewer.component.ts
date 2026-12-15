@@ -11,10 +11,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { TranslocoDirective } from '@jsverse/transloco';
 import type { Vector3Tuple } from 'three';
+import { LoadErrorComponent } from '../load-error/load-error.component';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { loadModel } from './load-model';
 import { LICENSES, Model } from './model';
 import { ModelScene } from './model-scene';
@@ -30,7 +30,7 @@ const ARROWS: Partial<Record<string, [x: number, y: number]>> = {
 /** Shows a 3D model. It brings three.js along, so use it only in `@defer` blocks. */
 @Component({
   selector: 'lib-model-viewer',
-  imports: [MatButton, MatProgressSpinner, TranslocoDirective],
+  imports: [LoadErrorComponent, SpinnerComponent, TranslocoDirective],
   templateUrl: './model-viewer.component.html',
   host: { class: 'flex flex-col' },
 })

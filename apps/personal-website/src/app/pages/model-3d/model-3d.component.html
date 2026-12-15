@@ -40,6 +40,8 @@
           [animated]="animation()"
           [lightIntensity]="lightIntensity()"
         />
+      } @loading (after 200ms) {
+        <lib-spinner />
       }
     </div>
   </div>

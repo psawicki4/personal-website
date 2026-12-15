@@ -115,7 +115,7 @@ describe('ModelViewerComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         provideTranslocoTesting({
-          pl: { MODEL_VIEWER: { error: 'Błąd', retry: 'Ponów', unsupported: 'Brak WebGL' } },
+          pl: { 'try-again': 'Ponów', MODEL_VIEWER: { error: 'Błąd', unsupported: 'Brak WebGL' } },
         }),
       ],
     });

@@ -1,0 +1,7 @@
+<div *transloco="let t" class="hidden portrait:max-md:flex flex-col gap-4 items-center">
+  <mat-icon class="size-12!" svgIcon="screen-rotation" />
+  <p class="text-xl">{{ t('rotate-screen') }}</p>
+</div>
+<div class="grow flex flex-col portrait:max-md:hidden">
+  <ng-content />
+</div>

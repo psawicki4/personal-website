@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Component } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import {
   Edge,
@@ -15,16 +14,16 @@ import {
   DIAGRAM_NODE_TEMPLATES,
   DiagramPaletteComponent,
   DiagramSidebarComponent,
+  LandscapeOnlyComponent,
 } from 'personal-website-components';
-import { PortraitService } from 'utils';
 import { DEFAULT_DIAGRAM_EDGES, DEFAULT_DIAGRAM_NODES } from './diagram.model';
 
 @Component({
   selector: 'psa-diagram',
   imports: [
     NgDiagramComponent,
-    MatIcon,
     CardComponent,
+    LandscapeOnlyComponent,
     TranslocoDirective,
     DiagramPaletteComponent,
     DiagramSidebarComponent,
@@ -35,8 +34,6 @@ import { DEFAULT_DIAGRAM_EDGES, DEFAULT_DIAGRAM_NODES } from './diagram.model';
   styleUrl: './diagram.component.scss',
 })
 export class DiagramComponent {
-  portraitService = inject(PortraitService);
-
   config: NgDiagramConfig = {
     hideWatermark: true,
     snapping: {
@@ -48,7 +45,7 @@ export class DiagramComponent {
       defaultResizeSnap: { width: 1, height: 1 },
     },
     linking: {
-      finalEdgeDataBuilder: (edge: Edge<{ [key: string]: any }>) => ({
+      finalEdgeDataBuilder: (edge: Edge<Record<string, any>>) => ({
         id: edge.id,
         source: edge.source,
         target: edge.target,
@@ -67,8 +64,4 @@ export class DiagramComponent {
     nodes: DEFAULT_DIAGRAM_NODES,
     edges: DEFAULT_DIAGRAM_EDGES,
   });
-
-  get portrait() {
-    return this.portraitService.portrait;
-  }
 }

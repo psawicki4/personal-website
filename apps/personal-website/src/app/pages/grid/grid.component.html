@@ -1,41 +1,17 @@
-<ng-container *transloco="let t; prefix: 'GRID'">
-  <lib-card>
-    <div class="h-full">
-      <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
-      @if (portrait()) {
-        <div class="flex flex-col gap-4 items-center">
-          <mat-icon class="screenRotationSize" svgIcon="screen-rotation" />
-          <p class="text-xl">{{ t('landscape') }}</p>
-        </div>
+<lib-card *transloco="let t; prefix: 'GRID'">
+  <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
+  <p class="mb-4">{{ t('component-desc') }}</p>
+  <lib-landscape-only>
+    <div #table class="flex flex-col min-h-[586px]">
+      @if (countries.status() === 'error') {
+        <lib-load-error (retry)="countries.reload()">{{ t('error') }}</lib-load-error>
       } @else {
-        <div class="flex flex-col gap-4">
-          <p>{{ t('component-desc') }}</p>
-          <span class="self-end flex flex-row gap-4">
-            <button type="button" matButton (click)="resetState()">{{ t('reset-state') }}</button>
-            <button type="button" matButton (click)="export()">{{ t('csv-export') }}</button>
-          </span>
-          @defer (on immediate) {
-            <ng-container #outlet />
-          }
-        </div>
+        @defer (on viewport(table)) {
+          <psa-countries-table [countries]="countries.value()" [loading]="countries.isLoading()" />
+        } @loading (after 200ms) {
+          <lib-spinner />
+        }
       }
     </div>
-  </lib-card>
-</ng-container>
-
-<ng-template #content>
-  <ag-grid-angular
-    [rowData]="store.countries()"
-    [loading]="loading"
-    [columnDefs]="colDefs"
-    [pagination]="true"
-    [paginationPageSize]="paginationPageSize"
-    [initialState]="initialState"
-    [paginationPageSizeSelector]="paginationPageSizeSelector"
-    [localeText]="localeText"
-    [theme]="theme"
-    style="height: 513px"
-    (gridReady)="onGridReady($event)"
-    (stateUpdated)="updateState($event)"
-  />
-</ng-template>
+  </lib-landscape-only>
+</lib-card>
