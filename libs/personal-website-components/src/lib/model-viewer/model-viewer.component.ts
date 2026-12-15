@@ -1,0 +1,102 @@
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  resource,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { TranslocoDirective } from '@jsverse/transloco';
+import type { Vector3Tuple } from 'three';
+import { loadModel } from './load-model';
+import { LICENSES, Model } from './model';
+import { ModelScene } from './model-scene';
+
+/** Directions on the screen: to the right and down. */
+const ARROWS: Partial<Record<string, [x: number, y: number]>> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+/** Shows a 3D model. It brings three.js along, so use it only in `@defer` blocks. */
+@Component({
+  selector: 'lib-model-viewer',
+  imports: [MatButton, MatProgressSpinner, TranslocoDirective],
+  templateUrl: './model-viewer.component.html',
+  host: { class: 'flex flex-col' },
+})
+export class ModelViewerComponent {
+  readonly model = input.required<Model>();
+  /** In radians per second. */
+  readonly rotationSpeed = input(0);
+  /** Plays the animation saved in the model. */
+  readonly animated = input(true);
+  readonly lightIntensity = input(5);
+
+  // The camera belongs to the user after the start, so these are only the initial values
+  readonly camera = input<Vector3Tuple>([2, 2, 4]);
+  readonly target = input<Vector3Tuple>([0, 0, 0]);
+  readonly zoom = input(true);
+
+  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly scene = signal<ModelScene | undefined>(undefined);
+
+  protected readonly unsupported = signal(false);
+  protected readonly licenseUrl = computed(() => LICENSES[this.model().license]);
+  protected readonly gltf = resource({
+    params: () => this.scene() && this.model(),
+    loader: ({ params, abortSignal }) => loadModel(params, abortSignal),
+  });
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
+    afterNextRender(() => {
+      try {
+        const scene = new ModelScene(this.canvas().nativeElement, {
+          camera: this.camera(),
+          target: this.target(),
+          zoom: this.zoom(),
+        });
+        destroyRef.onDestroy(() => scene.dispose());
+        this.scene.set(scene);
+      } catch {
+        this.unsupported.set(true);
+      }
+    });
+
+    effect(() =>
+      this.scene()?.update({
+        rotationSpeed: this.rotationSpeed(),
+        animated: this.animated(),
+        lightIntensity: this.lightIntensity(),
+      })
+    );
+
+    effect(() => {
+      if (this.gltf.hasValue()) {
+        this.scene()?.show(this.gltf.value());
+      } else {
+        this.scene()?.clear();
+      }
+    });
+  }
+
+  protected turn(event: KeyboardEvent) {
+    const direction = ARROWS[event.key];
+    if (direction) {
+      // The arrows would also scroll the page
+      event.preventDefault();
+      this.scene()?.turn(...direction);
+    }
+  }
+}

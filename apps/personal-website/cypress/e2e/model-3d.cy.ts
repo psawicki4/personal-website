@@ -1,14 +1,24 @@
 import { visitPage } from '../support/page';
 
 describe('3D viewer', () => {
-  beforeEach(() => visitPage('/model-3d'));
-
   it('should show a model with credits and switch to another one', () => {
+    visitPage('/model-3d');
     cy.get('main canvas').should('be.visible');
     cy.get('main').should('contain', 'Stylized WW1 Plane');
 
     cy.contains('button', 'Żółw').click();
 
     cy.get('main').should('contain', 'Juvenile Green Sea Turtle').and('not.contain', 'Stylized WW1 Plane');
+  });
+
+  it('should let the visitor try again when a model fails to load', () => {
+    cy.intercept({ url: '**/stylized_ww1_plane.glb', times: 1 }, { statusCode: 503 });
+    visitPage('/model-3d');
+    cy.contains('[role=alert]', 'Nie udało się załadować modelu').should('be.visible');
+
+    cy.contains('button', 'Spróbuj ponownie').click();
+
+    cy.get('[role=alert]').should('not.exist');
+    cy.get('mat-spinner').should('not.exist');
   });
 });

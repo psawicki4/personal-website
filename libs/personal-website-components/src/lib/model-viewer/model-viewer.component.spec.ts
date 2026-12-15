@@ -1,0 +1,222 @@
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatButtonHarness } from '@angular/material/button/testing';
+import { firstValueFrom, Subject } from 'rxjs';
+import { BoxGeometry, Camera, Group, Mesh, MeshBasicMaterial, Object3D, Texture } from 'three';
+import { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { provideTranslocoTesting } from 'utils/testing';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { loadModel } from './load-model';
+import { Model } from './model';
+import { ModelViewerComponent } from './model-viewer.component';
+
+/** Stands in for the graphics card, which is not available in unit tests. */
+const graphics = vi.hoisted(() => ({
+  supported: true,
+  disposed: false,
+  drawFrame: null as (() => void) | null,
+  scene: undefined as Object3D | undefined,
+  camera: undefined as Camera | undefined,
+}));
+
+vi.mock('three', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('three')>()),
+  WebGLRenderer: class {
+    readonly domElement: HTMLCanvasElement;
+
+    constructor({ canvas }: { canvas: HTMLCanvasElement }) {
+      if (!graphics.supported) {
+        throw new Error('Error creating WebGL context.');
+      }
+      this.domElement = canvas;
+    }
+
+    setAnimationLoop(callback: (() => void) | null) {
+      graphics.drawFrame = callback;
+    }
+
+    render(scene: Object3D, camera: Camera) {
+      Object.assign(graphics, { scene, camera });
+    }
+
+    dispose() {
+      graphics.disposed = true;
+    }
+
+    setDrawingBufferSize = vi.fn();
+    forceContextLoss = vi.fn();
+  },
+}));
+vi.mock('./load-model');
+
+const ROCK: Model = {
+  url: 'rock.glb',
+  scale: 1,
+  title: 'Rock',
+  author: 'Someone',
+  source: 'https://example.com/rock',
+  license: 'CC BY-NC 4.0',
+};
+const PLANE: Model = { ...ROCK, url: 'plane.glb', title: 'Plane' };
+
+function createGltf() {
+  const picture = { close: vi.fn() };
+  const texture = new Texture(picture);
+  const material = new MeshBasicMaterial({ map: texture });
+  const geometry = new BoxGeometry();
+  const scene = new Group().add(new Mesh(geometry, material));
+
+  const disposed: object[] = [];
+  for (const resource of [texture, material, geometry]) {
+    resource.addEventListener('dispose', () => disposed.push(resource));
+  }
+
+  return {
+    gltf: { scene, animations: [] as unknown } as GLTF,
+    scene,
+    expectDisposed: () => {
+      expect(disposed).toEqual(expect.arrayContaining([texture, material, geometry]));
+      expect(picture.close).toHaveBeenCalled();
+    },
+  };
+}
+
+describe('ModelViewerComponent', () => {
+  let fixture: ComponentFixture<ModelViewerComponent>;
+  let scroll: (visible: boolean) => void;
+
+  const element = () => fixture.nativeElement as HTMLElement;
+  const shownModels = () => {
+    graphics.drawFrame?.();
+    return graphics.scene?.children.filter((object) => object instanceof Group);
+  };
+
+  async function show(model: Model) {
+    fixture.componentRef.setInput('model', model);
+    await fixture.whenStable();
+  }
+
+  beforeEach(() => {
+    Object.assign(graphics, { supported: true, disposed: false, drawFrame: null });
+    vi.mocked(loadModel).mockReset();
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+          scroll = (isIntersecting) => callback([{ isIntersecting }]);
+        }
+        observe() {
+          scroll(true);
+        }
+        disconnect = vi.fn();
+      }
+    );
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslocoTesting({
+          pl: { MODEL_VIEWER: { error: 'Błąd', retry: 'Ponów', unsupported: 'Brak WebGL' } },
+        }),
+      ],
+    });
+    fixture = TestBed.createComponent(ModelViewerComponent);
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('should show the model with links to its source and license', async () => {
+    const rock = createGltf();
+    vi.mocked(loadModel).mockResolvedValue(rock.gltf);
+
+    await show(ROCK);
+
+    expect(shownModels()).toEqual([rock.scene]);
+    expect(element().textContent).toContain('Rock (Someone, CC BY-NC 4.0)');
+    expect([...element().querySelectorAll('a')].map(({ href }) => href)).toEqual([
+      'https://example.com/rock',
+      'https://creativecommons.org/licenses/by-nc/4.0/',
+    ]);
+  });
+
+  it('should free the memory of models that are no longer shown', async () => {
+    const rock = createGltf();
+    const plane = createGltf();
+    vi.mocked(loadModel).mockResolvedValueOnce(rock.gltf).mockResolvedValueOnce(plane.gltf);
+
+    await show(ROCK);
+    await show(PLANE);
+    expect(shownModels()).toEqual([plane.scene]);
+    rock.expectDisposed();
+
+    fixture.destroy();
+    plane.expectDisposed();
+    expect(graphics.disposed).toBe(true);
+  });
+
+  it('should show the model chosen last, even if another one loads later', async () => {
+    const rock = createGltf();
+    const plane = createGltf();
+    const slowRock = new Subject<GLTF>();
+    vi.mocked(loadModel).mockReturnValueOnce(firstValueFrom(slowRock)).mockResolvedValueOnce(plane.gltf);
+
+    fixture.componentRef.setInput('model', ROCK);
+    await vi.waitFor(() => expect(loadModel).toHaveBeenCalledWith(ROCK, expect.anything()));
+    expect(element().querySelector('mat-spinner')).not.toBeNull();
+
+    await show(PLANE);
+    slowRock.next(rock.gltf);
+    await fixture.whenStable();
+
+    expect(shownModels()).toEqual([plane.scene]);
+    expect(element().querySelector('mat-spinner')).toBeNull();
+  });
+
+  it('should let people try again when the model fails to load', async () => {
+    const rock = createGltf();
+    vi.mocked(loadModel).mockRejectedValueOnce(new Error('Offline')).mockResolvedValueOnce(rock.gltf);
+
+    await show(ROCK);
+    expect(element().querySelector('[role=alert]')?.textContent).toContain('Błąd');
+
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    const retry = await loader.getHarness(MatButtonHarness.with({ text: 'Ponów' }));
+    await retry.click();
+
+    expect(element().querySelector('[role=alert]')).toBeNull();
+    expect(shownModels()).toEqual([rock.scene]);
+  });
+
+  it('should explain that the browser cannot show 3D models', async () => {
+    graphics.supported = false;
+
+    await show(ROCK);
+
+    expect(element().querySelector('[role=alert]')?.textContent).toBe('Brak WebGL');
+  });
+
+  it('should draw only when it is on the screen', async () => {
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+    await show(ROCK);
+    expect(graphics.drawFrame).not.toBeNull();
+
+    scroll(false);
+    expect(graphics.drawFrame).toBeNull();
+
+    scroll(true);
+    expect(graphics.drawFrame).not.toBeNull();
+  });
+
+  it('should turn the model with the arrow keys', async () => {
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+    await show(ROCK);
+    graphics.drawFrame?.();
+    const before = graphics.camera?.position.clone();
+
+    const event = new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true });
+    element().querySelector('canvas')?.dispatchEvent(event);
+    graphics.drawFrame?.();
+
+    expect(graphics.camera?.position.x).toBeLessThan(before?.x ?? 0);
+    expect(event.defaultPrevented).toBe(true);
+  });
+});

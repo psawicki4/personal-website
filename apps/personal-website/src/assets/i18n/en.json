@@ -124,16 +124,19 @@
   },
   "MODEL_3D": {
     "header": "3D Visualization",
-    "component-desc": "Interactive 3D model viewer built with Three.js library. Features include loading different GLB models, automatic model rotation, adjustable lighting intensity, controlling the camera (orbit controls), and support for model animations.",
+    "component-desc": "Interactive 3D model viewer built with Three.js library. Features include loading different GLB models, automatic model rotation, adjustable lighting intensity, controlling the camera (mouse, touch or arrow keys), and support for model animations.",
     "hover_bike": "Sci-fi",
-    "hover_bike__credits": "\"Hover bike - \"The Rocket\"\" (https://skfb.ly/6RvML) by TuppsM is licensed under Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).",
     "stylized_ww1_plane": "Plane",
-    "stylized_ww1_plane__credits": "\"Stylized WW1 Plane\" (https://skfb.ly/6ZFnM) by AntijnvanderGun is licensed under Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).",
     "sea_turtle": "Turtle",
-    "sea_turtle__credits": "\"Model 72B - Juvenile Green Sea Turtle\" (https://skfb.ly/6UPIR) by DigitalLife3D is licensed under Creative Commons Attribution-NonCommercial (https://creativecommons.org/licenses/by-nc/4.0/).",
     "rotation": "Rotation",
     "lighting": "Lighting",
     "model-animation": "Model animation"
+  },
+  "MODEL_VIEWER": {
+    "loading": "Loading the model",
+    "error": "The model could not be loaded.",
+    "retry": "Try again",
+    "unsupported": "This browser doesn't support WebGL, so it can't show the 3D model."
   },
   "DIAGRAM": {
     "header": "Diagram Builder",

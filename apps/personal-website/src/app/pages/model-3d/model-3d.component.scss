@@ -1,18 +1,5 @@
-.canvas {
-  flex-grow: 1;
-  min-height: 20rem;
-}
+@use 'variables' as var;
 
-@media only screen and (max-width: 767px) {
-  .canvas {
-    aspect-ratio: 1 / 1;
-  }
-}
-
-.grab {
-  cursor: grab;
-}
-
-.grab:active {
-  cursor: grabbing;
+button[aria-pressed='true'] {
+  background-color: var.$surface-high;
 }

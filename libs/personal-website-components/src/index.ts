@@ -9,7 +9,6 @@ export * from './lib/diagram/palette/diagram-palette.component';
 export * from './lib/diagram/sidebar/diagram-sidebar.component';
 export * from './lib/diagram/custom-edge/custom-edge.component';
 export * from './lib/header/header.component';
-export * from './lib/home-three/home-three.component';
 export * from './lib/lang-switch/lang-switch.component';
 export * from './lib/list/list.component';
 export * from './lib/menu/menu.component';
