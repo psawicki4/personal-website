@@ -1,6 +1,11 @@
 @use 'styles/custom-theme';
 @use 'styles/variables' as var;
-@use 'tailwindcss';
+
+// By default Tailwind looks for class names in the whole repository, also in tests and documents
+@import 'tailwindcss' source(none);
+@source './**/*.{html,ts}';
+@source '../../../libs/**/*.{html,ts}';
+@source not '../../../**/*.spec.ts';
 
 html {
   line-height: 1.5;
@@ -64,5 +69,4 @@ input.number::-webkit-inner-spin-button {
 
 input.number {
   appearance: textfield;
-  -moz-appearance: textfield;
 }
