@@ -11,8 +11,4 @@ import { TranslocoDirective } from '@jsverse/transloco';
 })
 export class MenuComponent {
   readonly navigate = output();
-
-  onClick() {
-    this.navigate.emit();
-  }
 }

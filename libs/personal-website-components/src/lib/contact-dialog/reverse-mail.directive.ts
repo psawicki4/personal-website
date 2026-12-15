@@ -8,15 +8,15 @@ import { Directive, ElementRef, inject } from '@angular/core';
   },
 })
 export class ReverseMailDirective {
-  el = inject(ElementRef);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  copyMail(e: ClipboardEvent) {
+  protected copyMail(e: ClipboardEvent) {
     e.preventDefault();
     const reversedText = this.revertText(this.el.nativeElement.innerText);
     void navigator.clipboard.writeText(reversedText);
   }
 
-  navigate() {
+  protected navigate() {
     const reversedText = this.revertText(this.el.nativeElement.innerText);
     globalThis.location.href = 'mailto:' + reversedText;
   }

@@ -32,11 +32,11 @@ import { CardComponent } from '../../card/card.component';
 export class DiagramSidebarComponent {
   private readonly selectionService = inject(NgDiagramSelectionService);
   private readonly modelService = inject(NgDiagramModelService);
-  readonly selectedNode: WritableSignal<Node<{ [key: string]: any }>> = linkedSignal(
-    () => this.selectionService.selection().nodes[0] ?? null
+  readonly selectedNode: WritableSignal<Node<Record<string, any>>> = linkedSignal(
+    () => (this.selectionService.selection().nodes[0] ?? null) as Node<Record<string, any>>
   );
-  readonly selectedEdge: WritableSignal<Edge<{ [key: string]: any }>> = linkedSignal(
-    () => this.selectionService.selection().edges[0] ?? null
+  readonly selectedEdge: WritableSignal<Edge<Record<string, any>>> = linkedSignal(
+    () => (this.selectionService.selection().edges[0] ?? null) as Edge<Record<string, any>>
   );
 
   lines = [

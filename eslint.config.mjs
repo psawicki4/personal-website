@@ -1,4 +1,7 @@
 import nx from '@nx/eslint-plugin';
+import tseslint from 'typescript-eslint';
+
+const typeChecked = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked];
 
 /** Selectors of components and directives start with the prefix of their project. */
 export const selectorPrefix = (prefix) => ({
@@ -15,6 +18,7 @@ export default [
   ...nx.configs['flat/javascript'],
   ...nx.configs['flat/angular'],
   ...nx.configs['flat/angular-template'],
+  ...typeChecked.map((config) => ({ ...config, files: ['**/*.ts'] })),
   {
     ignores: ['**/dist', '**/out-tsc', '**/vitest.config.*.timestamp*'],
   },
@@ -54,8 +58,32 @@ export default [
       '@angular-eslint/relative-url-prefix': 'error',
       '@angular-eslint/sort-lifecycle-methods': 'error',
       '@angular-eslint/use-lifecycle-interface': 'error',
+
+      '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'no-public' }],
+      '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
+      '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
+      // Angular Material takes its options as object literals typed with a class
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/prefer-readonly': 'error',
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
+  },
+  {
+    // Still to be rewritten, then these files follow the same rules as the rest
+    files: [
+      '**/pages/{diagram,form,grid,list-page,model-3d}/**/*.ts',
+      'src/lib/{diagram,home-three,list}/**/*.ts',
+      'libs/*/src/lib/{diagram,home-three,list}/**/*.ts',
+      '**/list-item-template.directive.ts',
+    ],
+    rules: Object.fromEntries(
+      typeChecked
+        .flatMap(({ rules }) => Object.entries(rules ?? {}))
+        .filter(([, level]) => level !== 'off')
+        .map(([name]) => [name, 'warn'])
+    ),
   },
   {
     files: ['**/*.html'],
@@ -76,13 +104,6 @@ export default [
       '@angular-eslint/template/prefer-static-string-properties': ['error', { ignore: ['id'] }],
       '@angular-eslint/template/prefer-style-binding': 'error',
       '@angular-eslint/template/prefer-template-literal': 'error',
-    },
-  },
-  {
-    files: ['**/*.spec.ts', '**/*.cy.ts', '**/test-setup.ts'],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-empty-function': 'off',
     },
   },
 ];

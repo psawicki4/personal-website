@@ -1,31 +1,20 @@
 import { Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
+import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { CardComponent } from './card.component';
 
 @Component({
-  template: `
-    <lib-card>
-      <div data-testid="test-content">Test Content</div>
-    </lib-card>
-  `,
   imports: [CardComponent],
+  template: `<lib-card><p>Test content</p></lib-card>`,
 })
 class TestHostComponent {}
 
 describe('CardComponent', () => {
-  let fixture: ComponentFixture<TestHostComponent>;
+  it('should show the projected content', async () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    await fixture.whenStable();
 
-  it('should project content', () => {
-    TestBed.configureTestingModule({
-      imports: [TestHostComponent],
-    });
-    fixture = TestBed.createComponent(TestHostComponent);
-    fixture.detectChanges();
-
-    const content = fixture.debugElement.query(By.css('[data-testid="test-content"]'));
-    expect(content).toBeTruthy();
-    expect(content.nativeElement.textContent).toBe('Test Content');
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('lib-card p')?.textContent).toBe('Test content');
   });
 });

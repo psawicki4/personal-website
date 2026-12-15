@@ -117,9 +117,10 @@ export class Model3DComponent implements OnDestroy {
 
       this.scene.add(this.model);
 
-      if (gltf.animations?.length) {
+      const [animation] = gltf.animations;
+      if (animation) {
         this.mixer = new THREE.AnimationMixer(this.model);
-        this.mixer.clipAction(gltf.animations[0]).play();
+        this.mixer.clipAction(animation).play();
         this.mixer.timeScale = this.modelAnimationEnabled ? 1 : 0;
       }
       this.credits.set(this.transloco.translate(`MODEL_3D.${name}__credits`));
