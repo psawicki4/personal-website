@@ -25,6 +25,21 @@ describe('Accessibility', () => {
     });
   }
 
+  it('should clearly show which button has the focus', () => {
+    visitPage('/no/such-page');
+    const ring = (name: string) =>
+      button(name)
+        .find('.mat-focus-indicator')
+        .then(([element]) => element && getComputedStyle(element, '::before'));
+
+    ring('Kontakt').its('content').should('equal', 'none');
+    cy.press(Cypress.Keyboard.Keys.TAB);
+    cy.press(Cypress.Keyboard.Keys.TAB);
+
+    button('Kontakt').should('be.focused');
+    ring('Kontakt').should('include', { content: '""', display: 'block', borderTopColor: 'rgb(224, 227, 226)' });
+  });
+
   it('should have no known problems in the menu on a phone', () => {
     cy.viewport(390, 844);
     visitPage('/');
