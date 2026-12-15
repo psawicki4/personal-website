@@ -1,4 +1,4 @@
-import { visitPage, waitForHydration } from '../support/page';
+import { removeFile, visitPage, waitForHydration } from '../support/page';
 
 const pages = [
   { path: '/model-3d', link: 'Wizualizacja 3D', heading: 'Wizualizacja 3D' },
@@ -61,6 +61,17 @@ describe('Navigation', () => {
     cy.contains('main a', 'Strona główna').click();
 
     cy.location('pathname').should('eq', '/');
+  });
+
+  it('should open a page also when its files are gone after an update of the website', () => {
+    visitPage('/');
+    removeFile('psa-list-page');
+
+    cy.contains('a:visible', 'Wirtualna Lista').click();
+
+    cy.location('pathname').should('eq', '/list');
+    cy.get('main h1').should('have.text', 'Nieskończona wirtualna lista');
+    cy.get('@reportedError').should('have.been.called');
   });
 
   it('should show contact details in a dialog', () => {

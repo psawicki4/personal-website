@@ -1,4 +1,4 @@
-import { visitPage } from '../support/page';
+import { removeFile, visitPage } from '../support/page';
 
 const rows = () => cy.get('[role=row][row-index]');
 const cell = (country: string, column: string) => cy.contains('[role=row]', country).find(`[col-id=${column}]`);
@@ -49,6 +49,17 @@ describe('Countries table', () => {
     cy.intercept({ url: 'https://countries.dev/**', times: 1 }, { statusCode: 503 });
     visitPage('/grid');
     cy.contains('[role=alert]', 'Nie udało się pobrać listy krajów').should('be.visible');
+
+    cy.contains('button', 'Spróbuj ponownie').click();
+
+    rows().should('contain', 'Poland');
+  });
+
+  it('should let the visitor try again when the table itself fails to load', () => {
+    visitPage('/');
+    removeFile('ag-root-wrapper');
+    cy.contains('a:visible', 'Zaawansowana Tabela').click();
+    cy.contains('[role=alert]', 'Nie udało się załadować tej części strony').should('be.visible');
 
     cy.contains('button', 'Spróbuj ponownie').click();
 

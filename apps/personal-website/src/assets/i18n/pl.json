@@ -6,6 +6,7 @@
   "close-menu": "Zamknij menu",
   "background-credits": "Grafika w tle: kjpargeter / Freepik",
   "loading": "Ładowanie",
+  "load-error": "Nie udało się załadować tej części strony.",
   "try-again": "Spróbuj ponownie",
   "rotate-screen": "Przełącz na tryb poziomy",
   "META": {

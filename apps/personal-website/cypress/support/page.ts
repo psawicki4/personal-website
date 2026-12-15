@@ -20,6 +20,26 @@ export function visitPage(path: string, lang: 'pl' | 'en' = 'pl') {
 }
 
 /**
+ * Answers the next request for a file with the given text as if the file wasn't on the server.
+ * It happens to pages that stay open while a new version of the website is deployed.
+ */
+export function removeFile(content: string) {
+  let removed = false;
+  cy.intercept('**/chunk-*.js', (request) =>
+    request.continue((response) => {
+      if (!removed && String(response.body).includes(content)) {
+        removed = true;
+        response.send(404);
+      }
+    })
+  );
+  // Files from the cache of the browser would not be requested at all
+  cy.wrap(Cypress.automation('remote:debugger:protocol', { command: 'Network.clearBrowserCache' }));
+  // Angular reports the missing file, and every test fails after an unexpected error
+  cy.window().then((win) => cy.stub(win.console, 'error').as('reportedError'));
+}
+
+/**
  * Angular replays clicks made before hydration, but not the simulated ones from Cypress.
  * It removes the `jsaction` attributes once the server-rendered elements are interactive.
  */

@@ -3,7 +3,7 @@ import { MatButton } from '@angular/material/button';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { CardComponent, SpinnerComponent } from 'personal-website-components';
+import { CardComponent, DeferErrorComponent, SpinnerComponent } from 'personal-website-components';
 import { ModelViewerComponent } from 'personal-website-components/model-viewer';
 import { mediaQuery } from 'utils';
 import { models } from './models';
@@ -12,6 +12,7 @@ import { models } from './models';
   selector: 'psa-model-3d',
   imports: [
     CardComponent,
+    DeferErrorComponent,
     MatButton,
     MatSlideToggle,
     MatSlider,

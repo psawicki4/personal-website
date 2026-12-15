@@ -3,6 +3,7 @@ import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { reloadPage } from 'utils';
 import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
 
 @Component({
@@ -18,7 +19,12 @@ export class HeaderComponent {
   readonly open = output();
 
   protected async openContactDialog() {
-    const contactDialog = await this.contactDialog();
-    contactDialog.open();
+    const contactDialog = await this.contactDialog().catch(() => undefined);
+    if (contactDialog) {
+      contactDialog.open();
+    } else {
+      // `injectAsync` remembers the failure, so the button would never work again
+      reloadPage();
+    }
   }
 }

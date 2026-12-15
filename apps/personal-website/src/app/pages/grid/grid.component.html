@@ -10,6 +10,8 @@
           <psa-countries-table [countries]="countries.value()" [loading]="countries.isLoading()" />
         } @loading (after 200ms) {
           <lib-spinner />
+        } @error {
+          <lib-defer-error />
         }
       }
     </div>

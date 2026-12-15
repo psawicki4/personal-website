@@ -8,6 +8,8 @@
           <psa-diagram-editor class="grow" />
         } @loading (after 200ms) {
           <lib-spinner />
+        } @error {
+          <lib-defer-error />
         }
       </div>
     </lib-landscape-only>
