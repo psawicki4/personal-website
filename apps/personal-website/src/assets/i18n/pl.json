@@ -124,16 +124,19 @@
   },
   "MODEL_3D": {
     "header": "Wizualizacja 3D",
-    "component-desc": "Interaktywna przeglądarka modeli 3D zbudowana z użyciem biblioteki Three.js. Funkcje obejmują ładowanie różnych modeli GLB, automatyczną rotację modelu, regulowaną intensywność oświetlenia, sterowanie kamerą (orbit controls) oraz obsługę animacji modeli.",
+    "component-desc": "Interaktywna przeglądarka modeli 3D zbudowana z użyciem biblioteki Three.js. Funkcje obejmują ładowanie różnych modeli GLB, automatyczną rotację modelu, regulowaną intensywność oświetlenia, sterowanie kamerą (mysz, dotyk lub strzałki na klawiaturze) oraz obsługę animacji modeli.",
     "hover_bike": "Sci-fi",
-    "hover_bike__credits": "\"Hover bike - \"The Rocket\"\" (https://skfb.ly/6RvML) by TuppsM is licensed under Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).",
     "stylized_ww1_plane": "Samolot",
-    "stylized_ww1_plane__credits": "\"Stylized WW1 Plane\" (https://skfb.ly/6ZFnM) by AntijnvanderGun is licensed under Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).",
     "sea_turtle": "Żółw",
-    "sea_turtle__credits": "\"Model 72B - Juvenile Green Sea Turtle\" (https://skfb.ly/6UPIR) by DigitalLife3D is licensed under Creative Commons Attribution-NonCommercial (https://creativecommons.org/licenses/by-nc/4.0/).",
     "rotation": "Rotacja",
     "lighting": "Oświetlenie",
     "model-animation": "Animacja modelu"
+  },
+  "MODEL_VIEWER": {
+    "loading": "Ładowanie modelu",
+    "error": "Nie udało się załadować modelu.",
+    "retry": "Spróbuj ponownie",
+    "unsupported": "Ta przeglądarka nie obsługuje WebGL, więc nie pokaże modelu 3D."
   },
   "DIAGRAM": {
     "header": "Kreator Diagramów",

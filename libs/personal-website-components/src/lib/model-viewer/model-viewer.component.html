@@ -1,0 +1,27 @@
+<div class="relative grow grid place-items-center">
+  <canvas
+    #canvas
+    role="img"
+    tabindex="0"
+    class="absolute size-full cursor-grab active:cursor-grabbing"
+    [aria-label]="model().title"
+    (keydown)="turn($event)"
+  ></canvas>
+  <ng-container *transloco="let t; prefix: 'MODEL_VIEWER'">
+    @if (unsupported()) {
+      <p class="relative" role="alert">{{ t('unsupported') }}</p>
+    } @else if (gltf.status() === 'error') {
+      <div class="relative text-center" role="alert">
+        <p class="mb-4">{{ t('error') }}</p>
+        <button type="button" matButton="outlined" (click)="gltf.reload()">{{ t('retry') }}</button>
+      </div>
+    } @else if (!gltf.hasValue()) {
+      <mat-spinner diameter="40" [aria-label]="t('loading')" />
+    }
+  </ng-container>
+</div>
+<p class="text-center text-xs italic text-gray-400">
+  <a class="underline" [href]="model().source">{{ model().title }}</a> ({{ model().author }},
+  <a class="underline" rel="license" [href]="licenseUrl()">{{ model().license }}</a
+  >)
+</p>

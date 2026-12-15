@@ -6,6 +6,8 @@ const typeChecked = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.
 /** Selectors of components and directives start with the prefix of their project. */
 export const selectorPrefix = (prefix) => ({
   files: ['**/*.ts'],
+  // Fakes in tests take the place of components from other projects
+  ignores: ['**/*.spec.ts'],
   rules: {
     '@angular-eslint/component-selector': ['error', { type: 'element', prefix, style: 'kebab-case' }],
     '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix, style: 'camelCase' }],
@@ -73,9 +75,9 @@ export default [
   {
     // Still to be rewritten, then these files follow the same rules as the rest
     files: [
-      '**/pages/{diagram,form,grid,list-page,model-3d}/**/*.ts',
-      'src/lib/{diagram,home-three,list}/**/*.ts',
-      'libs/*/src/lib/{diagram,home-three,list}/**/*.ts',
+      '**/pages/{diagram,form,grid,list-page}/**/*.ts',
+      'src/lib/{diagram,list}/**/*.ts',
+      'libs/*/src/lib/{diagram,list}/**/*.ts',
       '**/list-item-template.directive.ts',
     ],
     rules: Object.fromEntries(
