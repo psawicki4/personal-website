@@ -5,110 +5,91 @@
     <p class="mb-8 @max-3xl:hidden">{{ t('component-desc-desktop') }}</p>
     <div class="w-full flex flex-col @3xl:flex-row gap-8">
       <div class="flex flex-col items-center @3xl:w-1/2">
-        <form class="flex flex-col gap-4 items-center">
-          <p>{{ t('dog-or-cat') }}</p>
-          <mat-radio-group [formField]="petForm.petType" data-testid="petType">
+        <form class="flex flex-col gap-4 items-center" [formRoot]="petForm">
+          <p id="pet-type">{{ t('dog-or-cat') }}</p>
+          <mat-radio-group
+            aria-labelledby="pet-type"
+            [formField]="petForm.petType"
+            (change)="onPetTypeChange($event.value)"
+          >
             <mat-radio-button value="cat">{{ t('cat') }}</mat-radio-button>
             <mat-radio-button class="ml-8" value="dog">{{ t('dog') }}</mat-radio-button>
           </mat-radio-group>
           @if (!petForm.cat().hidden()) {
             <mat-form-field class="w-80">
-              <mat-label id="cat-name">{{ t('name') }}</mat-label>
-              <input matInput [formField]="petForm.cat.name" data-testid="cat-name" aria-labelledby="cat-name" />
-              @if (petForm.cat.name().getError('required')) {
-                <mat-error>{{ t('required-field') }}</mat-error>
-              }
-            </mat-form-field>
-            <div class="relative">
-              <mat-form-field class="w-80">
-                <mat-label id="cat-birthday">{{ t('birthday') }}</mat-label>
-                <input
-                  matInput
-                  [matDatepicker]="picker"
-                  [max]="maxDate"
-                  placeholder="YYYY-MM-DD"
-                  [formField]="petForm.cat.birthday"
-                  data-testid="cat-birthday"
-                  aria-labelledby="cat-birthday"
-                />
-                <mat-datepicker-toggle matIconSuffix [for]="picker" />
-                <mat-datepicker #picker startView="multi-year" />
-                @if (petForm.cat.birthday().getError('matDatepickerParse')) {
-                  <mat-error>{{ t('invalid-date-format') }}</mat-error>
-                }
-              </mat-form-field>
-              @if (petForm.cat().getError('invalidAge')) {
-                <mat-error class="absolute -bottom-1 text-xs">{{ t('invalid-age') }}</mat-error>
-              }
-            </div>
-            <mat-form-field class="w-80 mb-4">
-              <mat-label id="cat-age">{{ t('age') }}</mat-label>
-              <input
-                matInput
-                type="number"
-                class="number"
-                psaOnlyDigits
-                [formField]="petForm.cat.age"
-                data-testid="cat-age"
-                aria-labelledby="cat-age"
-              />
-              <mat-hint>{{ t('age-hint') }}</mat-hint>
-              @if (petForm.cat.age().getError('required')) {
-                <mat-error>{{ t('required-field') }}</mat-error>
-              } @else if (petForm.cat.age().getError('min') || petForm.cat.age().getError('max')) {
-                <mat-error>{{ t('age-error-real') }}</mat-error>
+              <mat-label>{{ t('name') }}</mat-label>
+              <input matInput [formField]="petForm.cat.name" />
+              @if (petForm.cat.name().errors()[0]; as error) {
+                <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
               }
             </mat-form-field>
             <mat-form-field class="w-80">
-              <mat-label id="cat-description">{{ t('description') }}</mat-label>
+              <mat-label>{{ t('birthday') }}</mat-label>
+              <input
+                matInput
+                placeholder="YYYY-MM-DD"
+                [matDatepicker]="picker"
+                [max]="today"
+                [formField]="petForm.cat.birthday"
+                (dateInput)="onBirthdayChange($event.value)"
+              />
+              <mat-datepicker-toggle matIconSuffix [for]="picker" />
+              <mat-datepicker #picker startView="multi-year" />
+              @if (petForm.cat.birthday().errors()[0]; as error) {
+                <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="w-80 mb-4">
+              <mat-label>{{ t('age') }}</mat-label>
+              <input matInput type="number" class="number" psaOnlyDigits [formField]="petForm.cat.age" />
+              <mat-hint>{{ t('age-hint') }}</mat-hint>
+              @if (petForm.cat.age().errors()[0]; as error) {
+                <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="w-80">
+              <mat-label>{{ t('description') }}</mat-label>
               <textarea
                 matInput
-                cdkTextareaAutosize
-                [formField]="petForm.cat.description"
-                data-testid="cat-description"
                 rows="2"
+                cdkTextareaAutosize
                 cdkAutosizeMaxRows="6"
-                aria-labelledby="cat-description"
+                [formField]="petForm.cat.description"
               ></textarea>
-              <mat-hint align="end">{{ descriptionVal.length }}/200</mat-hint>
+              <mat-hint align="end">{{ petForm.cat.description().value().length }}/200</mat-hint>
             </mat-form-field>
             <mat-checkbox
               labelPosition="before"
               class="self-end"
               [formField]="petForm.cat.purebred"
-              data-testid="cat-purebred"
-              >{{ t('purebred') }}
-            </mat-checkbox>
-            @if (!petForm.cat.bred().hidden()) {
+              (change)="onPurebredChange($event.checked)"
+              >{{ t('purebred') }}</mat-checkbox
+            >
+            @if (!petForm.cat.breed().hidden()) {
               <mat-form-field class="w-80">
-                <mat-label id="cat-breed">{{ t('breed') }}</mat-label>
+                <mat-label>{{ t('breed') }}</mat-label>
                 <input
-                  #bred
-                  type="text"
+                  #breed
                   matInput
-                  [formField]="petForm.cat.bred"
-                  data-testid="cat-breed"
-                  [matAutocomplete]="auto"
-                  (input)="filterBred()"
-                  (focus)="filterBred()"
-                  aria-labelledby="cat-breed"
+                  [matAutocomplete]="breeds"
+                  [formField]="petForm.cat.breed"
+                  (focus)="breedQuery.set('')"
+                  (input)="breedQuery.set(breed.value)"
                 />
-                <mat-autocomplete requireSelection #auto="matAutocomplete" [displayWith]="displayFn.bind(this)">
-                  @for (option of filteredOptions; track option) {
-                    <mat-option [value]="option.id">{{
-                      langService.lang() === 'pl' ? option.namePl : option.nameEN
-                    }}</mat-option>
+                <mat-autocomplete #breeds requireSelection [displayWith]="breedName">
+                  @for (breed of matchingBreeds(); track breed.id) {
+                    <mat-option [value]="breed.id">{{ breed.name }}</mat-option>
                   }
                 </mat-autocomplete>
-                @if (petForm.cat.bred().getError('required')) {
-                  <mat-error>{{ t('required-field') }}</mat-error>
+                @if (petForm.cat.breed().errors()[0]; as error) {
+                  <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
                 }
               </mat-form-field>
             }
             <mat-form-field class="w-80">
-              <mat-label id="cat-toys">{{ t('favourite-toys') }}</mat-label>
-              <mat-chip-grid #chipGrid [formField]="petForm.cat.toys" data-testid="cat-toys">
-                @for (toy of toys(); track toy) {
+              <mat-label>{{ t('favourite-toys') }}</mat-label>
+              <mat-chip-grid #toys [formField]="petForm.cat.toys">
+                @for (toy of petForm.cat.toys().value(); track toy) {
                   <mat-chip-row (removed)="removeToy(toy)">
                     {{ toy }}
                     <button type="button" matChipRemove [aria-label]="t('remove-toy', { toy })">
@@ -118,51 +99,46 @@
                 }
               </mat-chip-grid>
               <input
+                matChipInputAddOnBlur
                 [placeholder]="t('new-toy')"
-                [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-                [matChipInputFor]="chipGrid"
+                [matChipInputFor]="toys"
                 (matChipInputTokenEnd)="addToy($event)"
-                [matChipInputAddOnBlur]="true"
-                aria-labelledby="cat-toys"
               />
               <mat-hint>{{ t('toys-hint') }}</mat-hint>
             </mat-form-field>
             <div class="flex flex-col gap-4 w-80 relative">
-              <mat-label id="cat-beauty">{{ t('beauty') }}</mat-label>
+              <label for="cat-beauty">{{ t('beauty') }}</label>
               <mat-slider min="0" max="10" step="1" discrete>
                 <input
+                  id="cat-beauty"
                   matSliderThumb
+                  aria-describedby="cat-beauty-error"
                   [formField]="petForm.cat.beauty"
-                  data-testid="cat-beauty"
-                  aria-labelledby="cat-beauty"
                 />
               </mat-slider>
-              @if (petForm.cat.beauty().getError('min')) {
-                <mat-error class="absolute -bottom-2 text-xs">{{ t('beauty-error') }}</mat-error>
-              }
+              <div id="cat-beauty-error" role="status" class="absolute -bottom-2 text-xs">
+                @if (petForm.cat.beauty().errors()[0]; as error) {
+                  <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
+                }
+              </div>
             </div>
             <div class="flex flex-col gap-4 w-80">
-              <mat-label id="cat-malice">{{ t('malice') }}</mat-label>
-              <mat-slider min="0" max="10" step="1" discrete [displayWith]="formatSliderLabel">
-                <input
-                  matSliderThumb
-                  [formField]="petForm.cat.malice"
-                  data-testid="cat-malice"
-                  aria-labelledby="cat-malice"
-                />
+              <label for="cat-malice">{{ t('malice') }}</label>
+              <mat-slider min="0" max="10" step="1" discrete [displayWith]="maliceLabel">
+                <input id="cat-malice" matSliderThumb [formField]="petForm.cat.malice" />
               </mat-slider>
             </div>
             <span class="w-full flex flex-row justify-end gap-4">
               <button matButton type="button" (click)="reset()">{{ t('reset') }}</button>
-              <button matButton type="button" (click)="check()">{{ t('check') }}</button>
+              <button matButton type="submit">{{ t('check') }}</button>
             </span>
           }
         </form>
       </div>
       <div class="divider @max-3xl:hidden"></div>
       <div class="flex flex-col gap-8 @3xl:ml-8 @3xl:w-1/2">
-        <p class="text-center @3xl:text-left">{{ t('form-model') }}</p>
-        <pre class="wrap-anywhere whitespace-pre-wrap">{{ model() | json }}</pre>
+        <h2 class="text-center @3xl:text-left">{{ t('form-model') }}</h2>
+        <pre class="wrap-anywhere whitespace-pre-wrap">{{ pet() | json }}</pre>
       </div>
     </div>
   </lib-card>
