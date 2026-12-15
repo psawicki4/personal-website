@@ -1,45 +1,68 @@
 name: CI
 
-env:
-  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
-
 on:
   push:
+    branches: [main]
   pull_request:
+
+# A new push to a pull request replaces the run of the previous one. On main every run has to finish,
+# because Nx compares the next change with the last commit that passed.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   actions: read
   contents: read
 
+env:
+  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
+
 jobs:
   main:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           filter: tree:0
           fetch-depth: 0
 
-      # Cache node_modules
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
-          cache: 'pnpm'
-
+          cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm exec cypress install
-      - uses: nrwl/nx-set-shas@v4
 
-      - run: pnpm exec nx affected -t lint test build
-      - name: E2E on Production Server
-        run: |
-          if [ -f "dist/apps/personal-website/server/server.mjs" ]; then
-            pnpm exec start-server-and-test server http://localhost:4200 'pnpm exec cypress run --project apps/personal-website'
-          else
-            echo "Skipping E2E: App was not built (not affected)"
-          fi
+      - name: Find the version of Cypress
+        id: cypress
+        run: echo "version=$(node -p "require('cypress/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ steps.cypress.outputs.version }}
+      - run: pnpm exec cypress install
+
+      # Fails when an update leaves packages in versions that don't fit together, for example one of Angular behind
+      - run: pnpm peers check
+      - run: pnpm exec prettier --check .
+
+      - uses: nrwl/nx-set-shas@v5
+      - run: pnpm exec nx affected -t lint typecheck test build
+
+      - name: E2E on the production server
+        # Without a build there is nothing to test, because the change doesn't affect the app
+        if: hashFiles('dist/apps/personal-website/server/server.mjs') != ''
+        run: pnpm exec start-server-and-test server http://localhost:4200 'pnpm exec cypress run --project apps/personal-website'
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: dist/cypress/apps/personal-website/screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
       # Nx Cloud recommends fixes for failures to help you get CI green faster. Learn more: https://nx.dev/ci/features/self-healing-ci
       - run: pnpm exec nx fix-ci
         if: always()
