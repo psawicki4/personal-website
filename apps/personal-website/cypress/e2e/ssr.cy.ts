@@ -42,6 +42,15 @@ describe('Server rendering', () => {
     });
   });
 
+  it('should have a picture for link previews', () => {
+    requestPage('/').then(({ page }) => {
+      const picture = metaContent(page, 'property="og:image"') ?? '';
+
+      expect(picture).to.match(/^https:\/\/www\.psawicki\.dev\//);
+      cy.request(new URL(picture).pathname).its('headers.content-type').should('equal', 'image/jpeg');
+    });
+  });
+
   it('should answer an unknown address with the "not found" page', () => {
     requestPage('/no/such-page').then(({ page, status }) => {
       expect(status).to.equal(404);
