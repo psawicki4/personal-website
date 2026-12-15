@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgDiagramModelService, NgDiagramSelectionService } from 'ng-diagram';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { provideIcons } from '../../icons/icons';
 import { DiagramSidebarComponent } from './diagram-sidebar.component';
 
 describe('DiagramSidebarComponent', () => {
@@ -25,6 +26,7 @@ describe('DiagramSidebarComponent', () => {
       providers: [
         { provide: NgDiagramSelectionService, useValue: mockSelectionService },
         { provide: NgDiagramModelService, useValue: mockModelService },
+        provideIcons(),
         provideTranslocoTesting(),
       ],
     }).compileComponents();

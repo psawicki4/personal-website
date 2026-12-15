@@ -4,7 +4,7 @@
     <div class="flex flex-col gap-4 items-center">
       <p class="mb-4">{{ t('component-desc') }}</p>
       <p class="text-lg">{{ t('hello') }}</p>
-      <div class="flex flex-col md:flex-row gap-16">
+      <div class="flex flex-col @2xl:flex-row gap-16">
         <div class="psa-list">
           <lib-list
             [data]="store.entities()"
@@ -22,39 +22,46 @@
             </ng-template>
           </lib-list>
         </div>
-        <div class="flex flex-col gap-4 w-72">
-          <p>{{ t('selected-room') }}</p>
-          @if (store.selectedRoom(); as selected) {
-            <lib-card>
-              <p class="mb-4">{{ t('room-nr') }} {{ selected.id }}</p>
-              <span class="flex flex-row gap-4">
-                @if (!selected.booked) {
-                  <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
-                  <button type="button" matButton (click)="book()">{{ t('reserve') }}</button>
-                } @else {
-                  <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
-                  <button type="button" matButton (click)="deleteReservation(selected)">
-                    {{ t('delete-reservation') }}
-                  </button>
+        <div class="flex flex-wrap content-start gap-x-16 gap-y-8">
+          <div class="flex flex-col gap-4 w-72">
+            <p>{{ t('selected-room') }}</p>
+            @if (store.selectedRoom(); as selected) {
+              <lib-card>
+                <p class="mb-4">{{ t('room-nr') }} {{ selected.id }}</p>
+                <span class="flex flex-row gap-4">
+                  @if (!selected.booked) {
+                    <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
+                    <button type="button" matButton (click)="book()">{{ t('reserve') }}</button>
+                  } @else {
+                    <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
+                    <button type="button" matButton (click)="deleteReservation(selected)">
+                      {{ t('delete-reservation') }}
+                    </button>
+                  }
+                </span>
+              </lib-card>
+            }
+          </div>
+          <div class="flex flex-col gap-4 w-56">
+            <p>{{ t('your-reservations') }}</p>
+            @if (store.bookedRooms().length > 0) {
+              <lib-card>
+                @for (room of store.bookedRooms(); track room.id) {
+                  <div class="flex flex-row items-center">
+                    <p class="text-base w-28">{{ t('room-nr') }} {{ room.id }}</p>
+                    <button
+                      type="button"
+                      matIconButton
+                      [aria-label]="t('delete-reservation')"
+                      (click)="deleteReservation(room)"
+                    >
+                      <mat-icon svgIcon="delete" />
+                    </button>
+                  </div>
                 }
-              </span>
-            </lib-card>
-          }
-        </div>
-        <div class="flex flex-col gap-4 w-56">
-          <p>{{ t('your-reservations') }}</p>
-          @if (store.bookedRooms().length > 0) {
-            <lib-card>
-              @for (room of store.bookedRooms(); track room.id) {
-                <div class="flex flex-row items-center">
-                  <p class="text-base w-28">{{ t('room-nr') }} {{ room.id }}</p>
-                  <button type="button" matIconButton aria-label="Delete reservation" (click)="deleteReservation(room)">
-                    <mat-icon class="pb-1">delete_outline</mat-icon>
-                  </button>
-                </div>
-              }
-            </lib-card>
-          }
+              </lib-card>
+            }
+          </div>
         </div>
       </div>
     </div>

@@ -1,15 +1,13 @@
-<ng-container *transloco="let t">
+<header *transloco="let t">
   <mat-toolbar>
-    <span class="flex flex-row w-full md:justify-end md:gap-8 md:px-16">
-      <span class="flex-1 md:hidden">
-        <button type="button" matIconButton (click)="open.emit()" aria-label="menu">
-          <mat-icon>menu</mat-icon>
+    <div class="flex flex-row w-full lg:justify-end lg:gap-8 lg:px-4 xl:px-16">
+      <div class="flex-1 lg:hidden">
+        <button type="button" matIconButton [aria-label]="t('open-menu')" (click)="open.emit()">
+          <mat-icon svgIcon="menu" />
         </button>
-      </span>
+      </div>
       <button type="button" matButton="outlined" (click)="openContactDialog()">{{ t('contact') }}</button>
-      <span class="flex-1 md:flex-0">
-        <lib-lang-switch />
-      </span>
-    </span>
+      <lib-lang-switch class="flex-1 lg:flex-none" />
+    </div>
   </mat-toolbar>
-</ng-container>
+</header>

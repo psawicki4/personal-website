@@ -1,7 +1,8 @@
 import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
-import { provideRouter, TitleStrategy } from '@angular/router';
+import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
+import { provideIcons } from 'personal-website-components/icons';
 import { LANG_CODES } from 'utils';
 import { routes } from './app.routes';
 import { PageMetadata } from './page-metadata';
@@ -9,7 +10,7 @@ import { TranslationLoader } from './translation-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(routes),
+    provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })),
     { provide: TitleStrategy, useExisting: PageMetadata },
     provideBrowserGlobalErrorListeners(),
     provideTransloco({
@@ -22,6 +23,7 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslationLoader,
     }),
+    provideIcons(),
     provideClientHydration(),
   ],
 };

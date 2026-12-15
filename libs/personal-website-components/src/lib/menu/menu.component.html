@@ -1,53 +1,14 @@
-<ng-container *transloco="let t; prefix: 'MENU'">
-  <mat-nav-list class="menu-list">
+<mat-nav-list *transloco="let t; prefix: 'MENU'" class="menu-list" [aria-label]="t('label')">
+  @for (link of links; track link) {
     <a
       mat-list-item
-      routerLink="/"
       routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      [class.max-md:hidden!]="link.hiddenOnPhone"
+      [routerLink]="link.url"
       [routerLinkActiveOptions]="{ exact: true }"
       (click)="navigate.emit()"
-      >{{ t('home') }}</a
+      >{{ t(link.label) }}</a
     >
-    <a
-      mat-list-item
-      routerLink="/model-3d"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="navigate.emit()"
-      >{{ t('model-3d') }}</a
-    >
-    <a
-      class="max-md:hidden!"
-      mat-list-item
-      routerLink="/diagram"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="navigate.emit()"
-      >{{ t('diagram') }}</a
-    >
-    <a
-      mat-list-item
-      routerLink="/form"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="navigate.emit()"
-      >{{ t('form') }}</a
-    >
-    <a
-      mat-list-item
-      routerLink="/grid"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="navigate.emit()"
-      >{{ t('grid') }}</a
-    >
-    <a
-      mat-list-item
-      routerLink="/list"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="navigate.emit()"
-      >{{ t('list') }}</a
-    >
-  </mat-nav-list>
-</ng-container>
+  }
+</mat-nav-list>

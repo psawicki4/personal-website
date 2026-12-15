@@ -20,6 +20,7 @@
     "module": "preserve",
     "paths": {
       "personal-website-components": ["./libs/personal-website-components/src/index.ts"],
+      "personal-website-components/icons": ["./libs/personal-website-components/src/icons.ts"],
       "utils": ["./libs/utils/src/index.ts"],
       "utils/testing": ["./libs/utils/src/testing.ts"]
     }

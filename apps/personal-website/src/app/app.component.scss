@@ -1,26 +1,30 @@
 @use 'variables' as var;
 
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background-color: var.$surface-highest;
+
+  &:not(:focus) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .divider {
   width: 1px;
   min-width: 1px;
   background-color: var.$primary-dark;
 }
 
-.footer {
-  padding-bottom: 4px;
-  text-align: center;
-  font-size: 8px;
-}
-
 mat-sidenav {
   width: 215px;
 }
 
-.mat-drawer-container {
+mat-sidenav-container {
   background-color: transparent;
-}
-
-.mat-toolbar-row,
-.mat-toolbar-single-row {
-  padding: 1rem 2rem 0;
 }

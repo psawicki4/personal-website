@@ -1,55 +1,47 @@
-<ng-container *transloco="let t; prefix: 'HOME'">
-  <lib-card class="h-full">
-    <div class="flex flex-col md:flex-row h-full">
-      <div class="flex flex-col md:w-3xl md:flex-none">
-        <h1 class="text-3xl mb-1">{{ t('hello') }}</h1>
-        <p class="text-base">
-          {{ t('my-name-is') }}&ensp;<br class="md:hidden" /><span class="name">Piotr&nbsp;Sawicki</span>
-        </p>
-        <p class="mb-4">{{ t('my-webpage') }}</p>
-        <p>{{ t('philosophy') }}</p>
-        <div class="h-96 w-3/4 mb-8 self-center md:hidden">
-          @defer {
-            <lib-home-three />
-          }
-        </div>
-        <p class="mb-8">
-          {{ t('repository') }}&ensp;<a
-            matButton
-            class="link"
-            href="https://github.com/psawicki4/personal-website"
-            target="_blank"
-            >Link</a
-          >
-        </p>
-
-        <p>{{ t('tools') }}</p>
-        <ul class="ml-4 my-2 leading-8">
-          <li><b>Framework:&ensp;</b>Angular 22 ({{ t('including') }})</li>
-          <li><b>UI:&ensp;</b>Angular Material, Tailwind CSS 4</li>
-          <li>
-            <b>{{ t('state') }}:&ensp;</b>NgRx Signals
-          </li>
-          <li><b>I18n:&ensp;</b>Transloco</li>
-          <li><b>Monorepo:&ensp;</b>Nx</li>
-          <li>
-            <b>{{ t('tests') }}:&ensp;</b>Cypress, Vitest
-          </li>
-          <li><b>3D:&ensp;</b>three.js</li>
-          <li>
-            <b>{{ t('grid') }}:&ensp;</b>AG Grid
-          </li>
-          <li><b>AI:&ensp;</b>Google Gen AI SDK</li>
-          <li>
-            <b>{{ t('date-time') }}:&ensp;</b>Day.js, Luxon (adapter Material)
-          </li>
-        </ul>
-      </div>
-      <div class="flex-1 max-md:hidden">
-        @defer {
-          <lib-home-three />
-        }
-      </div>
+<lib-card *transloco="let t; prefix: 'HOME'" class="h-full">
+  <div class="h-full @3xl:grid grid-cols-[minmax(0,48rem)_minmax(18rem,1fr)] grid-rows-[auto_1fr]">
+    <div>
+      <h1 class="text-3xl mb-1">{{ t('hello') }}</h1>
+      <p class="text-base">
+        {{ t('my-name-is') }}&ensp;<br class="sm:hidden" /><span class="name">Piotr&nbsp;Sawicki</span>
+      </p>
+      <p class="mb-4">{{ t('my-webpage') }}</p>
+      <p class="mb-4">{{ t('philosophy') }}</p>
     </div>
-  </lib-card>
-</ng-container>
+    <div class="h-96 w-3/4 mb-8 mx-auto @3xl:h-auto @3xl:w-auto @3xl:m-0 @3xl:row-span-2 @3xl:col-start-2">
+      @defer {
+        <lib-home-three />
+      }
+    </div>
+    <div>
+      <p class="mb-8">
+        {{ t('repository') }}&ensp;<a
+          class="repository"
+          href="https://github.com/psawicki4/personal-website"
+          target="_blank"
+          >psawicki4/personal-website</a
+        >
+      </p>
+      <p>{{ t('tools') }}</p>
+      <ul class="ml-4 my-2 leading-8">
+        <li><b>Framework:&ensp;</b>Angular 22 ({{ t('including') }})</li>
+        <li><b>UI:&ensp;</b>Angular Material, Tailwind CSS 4</li>
+        <li>
+          <b>{{ t('state') }}:&ensp;</b>NgRx Signals
+        </li>
+        <li><b>I18n:&ensp;</b>Transloco</li>
+        <li><b>Monorepo:&ensp;</b>Nx</li>
+        <li>
+          <b>{{ t('tests') }}:&ensp;</b>Cypress, Vitest
+        </li>
+        <li><b>3D:&ensp;</b>three.js</li>
+        <li>
+          <b>{{ t('grid') }}:&ensp;</b>AG Grid
+        </li>
+        <li>
+          <b>{{ t('date-time') }}:&ensp;</b>Day.js, Luxon
+        </li>
+      </ul>
+    </div>
+  </div>
+</lib-card>

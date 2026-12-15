@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNgDiagram } from 'ng-diagram';
 import { PortraitService } from 'utils';
+import { provideIcons } from 'personal-website-components/icons';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DiagramComponent } from './diagram.component';
@@ -20,6 +21,7 @@ describe('DiagramComponent', () => {
       imports: [DiagramComponent],
       providers: [
         { provide: PortraitService, useValue: mockPortraitService },
+        provideIcons(),
         provideTranslocoTesting(),
         provideNgDiagram(),
       ],
