@@ -1,7 +1,6 @@
 /// <reference types='vitest' />
 import { defineConfig } from 'vite';
 import angular from '@analogjs/vite-plugin-angular';
-import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 export default defineConfig(() => ({
   resolve: {
@@ -9,21 +8,7 @@ export default defineConfig(() => ({
   },
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/libs/utils',
-  plugins: [
-    angular({ tsconfig: './tsconfig.spec.json' }),
-    viteStaticCopy({
-      targets: [
-        {
-          src: '*.md',
-          dest: '',
-        },
-      ],
-    }),
-  ],
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [],
-  // },
+  plugins: [angular({ tsconfig: './tsconfig.spec.json' })],
   test: {
     name: 'utils',
     watch: false,

@@ -8,19 +8,13 @@ allowBuilds:
   msgpackr-extract: true
   nx: true
   protobufjs: true
-minimumReleaseAgeExclude:
-  - form-data@4.0.6
-  - piscina@5.1.5 || 5.3.2
-  - axios@1.15.1 || 1.15.2 || 1.16.0 || 1.20.0
-  - '@ngrx/signals@22.0.0'
-  - '@typescript-eslint/eslint-plugin@8.68.0'
-  - '@typescript-eslint/parser@8.68.0'
-  - '@typescript-eslint/project-service@8.68.0'
-  - '@typescript-eslint/tsconfig-utils@8.68.0'
-  - '@typescript-eslint/type-utils@8.68.0'
-  - '@typescript-eslint/typescript-estree@8.68.0'
-  - '@typescript-eslint/utils@8.68.0'
-  - eslint@10.9.1
-  - typescript-eslint@8.68.0
-  - body-parser@2.3.0 || 2.4.0
-  - fast-uri@3.1.3 || 3.1.4 || 3.1.5 || 3.1.9
+
+overrides:
+  # Same release line as the Angular CLI. Nx 24.0 cannot load the version from Angular 22.3.
+  '@angular-devkit/architect': ~0.2202.8
+  # Nx 24.0 pins a version with known vulnerabilities, Nx 24.1 already moved to this major.
+  'nx>minimatch': ^11.0.13
+  '@nx/devkit>minimatch': ^11.0.13
+  # Mismatch inside the optional WASM build of oxc-parser, which no supported platform installs.
+  '@napi-rs/wasm-runtime>@emnapi/core:peer': ^1.7.1 || >=2.0.0-alpha.6
+  '@napi-rs/wasm-runtime>@emnapi/runtime:peer': ^1.7.1 || >=2.0.0-alpha.6
