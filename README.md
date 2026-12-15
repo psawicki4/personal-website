@@ -71,7 +71,7 @@ libs/utils                         language of the page and small helpers
 
 ## Deployment
 
-Vercel builds the website from `main`. Its CDN serves the prerendered pages, and the function in `api/index.js` renders addresses that have no file.
+Vercel builds the website from `main`. Its CDN serves the prerendered pages, and the function in `api/index.js` answers addresses that have no file.
 
 The template of the page is called `1index1.html` on purpose. With `index.html` Angular would add an empty `index.csr.html` to the public folder, and Vercel could serve it as the home page.
 
