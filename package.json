@@ -3,12 +3,16 @@
   "version": "0.0.0",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
-    "ng": "ng",
     "start": "nx serve personal-website",
     "build": "nx build personal-website",
     "watch": "nx build personal-website --watch --configuration development",
-    "test": "nx test personal-website",
+    "lint": "nx run-many -t lint",
+    "typecheck": "nx run-many -t typecheck",
+    "test": "nx run-many -t test",
     "cy:open": "nx open-cypress personal-website",
     "server": "node dist/apps/personal-website/server/server.mjs",
     "e2e:prod": "nx build personal-website && start-server-and-test server http://localhost:4200 \"pnpm exec cypress run --project apps/personal-website\"",
@@ -89,10 +93,10 @@
     "vitest": "^4.1.12"
   },
   "lint-staged": {
-    "*.{ts,js,json,md,html,css,scss}": [
+    "*.{ts,mts,js,mjs,json,md,html,css,scss,yml,yaml}": [
       "prettier --write"
     ],
-    "*.{ts,js,html}": [
+    "*.{ts,mts,js,mjs,html}": [
       "eslint --fix"
     ]
   }

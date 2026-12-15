@@ -4,5 +4,14 @@
   "sourceRoot": "libs/utils/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": ["utils"]
+  "tags": ["utils"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "commands": ["ngc -p tsconfig.lib.json --noEmit", "ngc -p tsconfig.spec.json --noEmit"]
+      }
+    }
+  }
 }

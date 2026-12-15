@@ -4,5 +4,14 @@
   "sourceRoot": "libs/personal-website-components/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": ["ui"]
+  "tags": ["ui"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "commands": ["ngc -p tsconfig.lib.json --noEmit", "ngc -p tsconfig.spec.json --noEmit"]
+      }
+    }
+  }
 }

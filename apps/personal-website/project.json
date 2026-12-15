@@ -48,7 +48,6 @@
         "outputPath": "dist/apps/personal-website",
         "index": "apps/personal-website/src/1index1.html",
         "browser": "apps/personal-website/src/main.ts",
-        "polyfills": [],
         "tsConfig": "apps/personal-website/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": ["apps/personal-website/src/favicon.ico", "apps/personal-website/src/assets"],
@@ -56,7 +55,6 @@
         "stylePreprocessorOptions": {
           "includePaths": ["apps/personal-website/src/styles"]
         },
-        "scripts": [],
         "allowedCommonJsDependencies": ["dayjs"],
         "server": "apps/personal-website/src/main.server.ts",
         "outputMode": "server",
@@ -111,18 +109,23 @@
         "signal": true
       }
     },
-    "extract-i18n": {
-      "executor": "@angular/build:extract-i18n",
-      "options": {
-        "buildTarget": "personal-website:build"
-      }
-    },
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
         "tsConfig": "apps/personal-website/tsconfig.spec.json",
         "runner": "vitest",
         "buildTarget": "::development"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "commands": [
+          "ngc -p tsconfig.app.json --noEmit",
+          "ngc -p tsconfig.spec.json --noEmit",
+          "tsc -p cypress/tsconfig.json --noEmit"
+        ]
       }
     }
   }
