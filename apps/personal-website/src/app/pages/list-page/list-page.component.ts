@@ -1,10 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, viewChild } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { CardComponent, ListComponent } from 'personal-website-components';
-import { ListItemTemplateDirective } from 'utils';
-import { Room } from './room.type';
+import { CardComponent, ListComponent, ListItemTemplateDirective } from 'personal-website-components';
+import { Room } from './room';
 import { RoomsStore } from './rooms.store';
 
 @Component({
@@ -13,60 +12,32 @@ import { RoomsStore } from './rooms.store';
     CardComponent,
     ListComponent,
     ListItemTemplateDirective,
-    TranslocoDirective,
     MatButton,
-    MatIconButton,
     MatIcon,
+    MatIconButton,
+    TranslocoDirective,
   ],
   providers: [RoomsStore],
   templateUrl: './list-page.component.html',
   styleUrl: './list-page.component.scss',
 })
-export class ListPageComponent implements OnInit {
-  store = inject(RoomsStore);
-  skip = 0;
-  allRooms = Array.from({ length: 10000 }, (_, index): Room => ({
-    id: index + 1,
-    booked: false,
-  })).filter((i) => i.id !== 404);
+export class ListPageComponent {
+  private readonly list = viewChild.required<ListComponent<Room>>(ListComponent);
 
-  ngOnInit(): void {
-    this.getFirstRooms();
+  protected readonly store = inject(RoomsStore);
+
+  protected closeDetails() {
+    this.store.select(undefined);
+    this.focusList();
   }
 
-  getFirstRooms() {
-    this.skip = 0;
-    const firstRooms = this.allRooms.slice(this.skip, this.skip + 50);
-    this.store.setRooms({ total: 9999, data: firstRooms });
+  protected setBooked(room: Room, booked: boolean) {
+    this.store.setBooked(room, booked);
+    this.focusList();
   }
 
-  fetchMoreRooms() {
-    if (this.store.entities().length === this.store.total()) {
-      return;
-    }
-    this.skip += 50;
-    const nextRooms = this.allRooms.slice(this.skip, this.skip + 50);
-    this.store.addRooms(nextRooms);
-  }
-
-  selectRoom(selectedRoom: Room) {
-    this.store.patchSelectedRoom(selectedRoom.id);
-  }
-
-  cancel() {
-    this.store.patchSelectedRoom(null);
-  }
-
-  book() {
-    const index = this.store.selectedRoomId();
-    if (index) {
-      this.store.patchRoom(index, true);
-    }
-    this.cancel();
-  }
-
-  deleteReservation(room: Room) {
-    this.store.patchRoom(room.id, false);
-    this.cancel();
+  /** The clicked button disappears, so people who use a keyboard would have to start from the top of the page. */
+  private focusList() {
+    this.list().focus();
   }
 }

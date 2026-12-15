@@ -1,69 +1,66 @@
-<ng-container *transloco="let t; prefix: 'LIST'">
-  <lib-card>
-    <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
-    <div class="flex flex-col gap-4 items-center">
-      <p class="mb-4">{{ t('component-desc') }}</p>
-      <p class="text-lg">{{ t('hello') }}</p>
-      <div class="flex flex-col @2xl:flex-row gap-16">
-        <div class="psa-list">
-          <lib-list
-            [data]="store.entities()"
-            [itemHeight]="72"
-            (fetchMore)="fetchMoreRooms()"
-            (selected)="selectRoom($event)"
-          >
-            <ng-template libListItemTemplate let-dataItem>
-              <span class="flex flex-row justify-between items-center">
-                <p [class.hell]="dataItem.id === 666">{{ t('room-number') }} {{ dataItem.id }}</p>
-                @if (dataItem.booked) {
-                  <p class="booked">{{ t('reservation') }}</p>
-                }
-              </span>
-            </ng-template>
-          </lib-list>
-        </div>
-        <div class="flex flex-wrap content-start gap-x-16 gap-y-8">
-          <div class="flex flex-col gap-4 w-72">
-            <p>{{ t('selected-room') }}</p>
-            @if (store.selectedRoom(); as selected) {
-              <lib-card>
-                <p class="mb-4">{{ t('room-nr') }} {{ selected.id }}</p>
-                <span class="flex flex-row gap-4">
-                  @if (!selected.booked) {
-                    <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
-                    <button type="button" matButton (click)="book()">{{ t('reserve') }}</button>
-                  } @else {
-                    <button type="button" matButton (click)="cancel()">{{ t('cancel') }}</button>
-                    <button type="button" matButton (click)="deleteReservation(selected)">
-                      {{ t('delete-reservation') }}
-                    </button>
-                  }
-                </span>
-              </lib-card>
+<lib-card *transloco="let t; prefix: 'LIST'">
+  <h1 class="text-3xl mb-6">{{ t('header') }}</h1>
+  <div class="flex flex-col gap-4 items-center">
+    <p class="mb-4">{{ t('component-desc') }}</p>
+    <p class="text-lg">{{ t('hello') }}</p>
+    <div class="flex flex-col @2xl:flex-row gap-16">
+      <lib-list
+        class="h-[515px] w-[300px]"
+        [label]="t('rooms')"
+        [items]="store.entities()"
+        [itemHeight]="80"
+        [total]="store.total"
+        [selected]="store.selectedRoom()"
+        (selectedChange)="store.select($event)"
+        (fetchMore)="store.loadNextPage()"
+      >
+        <ng-template [libListItemTemplate]="store.entities()" let-room>
+          <span class="flex justify-between items-center">
+            <span [class.hell]="room.id === 666">{{ t('room-number') }} {{ room.id }}</span>
+            @if (room.booked) {
+              <span class="booked">{{ t('reservation') }}</span>
             }
-          </div>
-          <div class="flex flex-col gap-4 w-56">
-            <p>{{ t('your-reservations') }}</p>
-            @if (store.bookedRooms().length > 0) {
-              <lib-card>
+          </span>
+        </ng-template>
+      </lib-list>
+      <div class="flex flex-wrap content-start gap-x-16 gap-y-8">
+        <section class="flex flex-col gap-4 w-72">
+          <h2>{{ t('selected-room') }}</h2>
+          @if (store.selectedRoom(); as room) {
+            <lib-card>
+              <p class="mb-4">{{ t('room-nr') }} {{ room.id }}</p>
+              <div class="flex gap-4">
+                <button type="button" matButton (click)="closeDetails()">{{ t('cancel') }}</button>
+                <button type="button" matButton (click)="setBooked(room, !room.booked)">
+                  {{ room.booked ? t('delete-reservation') : t('reserve') }}
+                </button>
+              </div>
+            </lib-card>
+          }
+        </section>
+        <section class="flex flex-col gap-4 w-56">
+          <h2>{{ t('your-reservations') }}</h2>
+          @if (store.bookedRooms().length > 0) {
+            <lib-card>
+              <ul>
                 @for (room of store.bookedRooms(); track room.id) {
-                  <div class="flex flex-row items-center">
-                    <p class="text-base w-28">{{ t('room-nr') }} {{ room.id }}</p>
+                  <li class="flex items-center">
+                    <span class="w-28">{{ t('room-nr') }} {{ room.id }}</span>
                     <button
                       type="button"
                       matIconButton
-                      [aria-label]="t('delete-reservation')"
-                      (click)="deleteReservation(room)"
+                      [aria-label]="`${t('delete-reservation')}: ${t('room-nr')} ${room.id}`"
+                      (click)="setBooked(room, false)"
                     >
                       <mat-icon svgIcon="delete" />
                     </button>
-                  </div>
+                  </li>
                 }
-              </lib-card>
-            }
-          </div>
-        </div>
+              </ul>
+            </lib-card>
+          }
+        </section>
       </div>
     </div>
-  </lib-card>
-</ng-container>
+  </div>
+</lib-card>

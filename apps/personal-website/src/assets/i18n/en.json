@@ -102,6 +102,7 @@
     "header": "Infinite virtual list",
     "component-desc": "This list combines two techniques: infinite scrolling, which keeps adding items to the data source, and virtualization, which adds and removes items from the document as you scroll. Thanks to them even the largest lists load quickly and stay responsive.",
     "hello": "Welcome to the infinite hotel. Please select a room:",
+    "rooms": "Rooms",
     "room-number": "Room no.",
     "room-nr": "Room no.",
     "reservation": "reservation",

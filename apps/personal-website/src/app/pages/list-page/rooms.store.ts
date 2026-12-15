@@ -1,42 +1,33 @@
 import { computed } from '@angular/core';
-import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
-import { addEntities, setEntities, updateEntity, withEntities } from '@ngrx/signals/entities';
-import { Room, RoomsList } from './room.type';
+import { patchState, signalStore, withComputed, withHooks, withMethods, withProps, withState } from '@ngrx/signals';
+import { addEntities, updateEntity, withEntities } from '@ngrx/signals/entities';
+import { ALL_ROOMS, Room } from './room';
 
-const initialState = {
-  total: 0,
-  selectedRoomId: null as number | null,
-};
+const PAGE_SIZE = 50;
 
 export const RoomsStore = signalStore(
   withEntities<Room>(),
-  withState(initialState),
-  withComputed((store) => ({
-    bookedRooms: computed(() => store.entities().filter((i) => i.booked)),
+  withState<{ selectedId: number | undefined }>({ selectedId: undefined }),
+  withProps(() => ({ total: ALL_ROOMS.length })),
+  withComputed(({ entities, entityMap, selectedId }) => ({
     selectedRoom: computed(() => {
-      const id = store.selectedRoomId();
-      return id ? store.entityMap()[id] : null;
+      const id = selectedId();
+      return id === undefined ? undefined : entityMap()[id];
     }),
+    bookedRooms: computed(() => entities().filter(({ booked }) => booked)),
   })),
   withMethods((store) => ({
-    setRooms(rooms: RoomsList) {
-      patchState(store, setEntities(rooms.data));
-      patchState(store, { total: rooms.total });
+    loadNextPage() {
+      const loaded = store.ids().length;
+      patchState(store, addEntities(ALL_ROOMS.slice(loaded, loaded + PAGE_SIZE)));
     },
-    addRooms(nextRooms: Room[]) {
-      patchState(store, addEntities(nextRooms));
+    select(room: Room | undefined) {
+      patchState(store, { selectedId: room?.id });
     },
-    patchSelectedRoom(selectedRoomId: number | null) {
-      patchState(store, { selectedRoomId });
+    /** Books a room or cancels its reservation, which also closes its details. */
+    setBooked({ id }: Room, booked: boolean) {
+      patchState(store, updateEntity({ id, changes: { booked } }), { selectedId: undefined });
     },
-    patchRoom(roomId: number, booked: boolean) {
-      patchState(
-        store,
-        updateEntity({
-          id: roomId,
-          changes: () => ({ booked }),
-        })
-      );
-    },
-  }))
+  })),
+  withHooks({ onInit: ({ loadNextPage }) => loadNextPage() })
 );

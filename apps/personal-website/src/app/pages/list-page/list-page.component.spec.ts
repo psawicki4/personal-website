@@ -1,116 +1,83 @@
 import { TestBed } from '@angular/core/testing';
-import { provideIcons } from 'personal-website-components/icons';
+import { MatIconRegistry } from '@angular/material/icon';
+import { FakeMatIconRegistry } from '@angular/material/icon/testing';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ListPageComponent } from './list-page.component';
-import { Room } from './room.type';
-import { RoomsStore } from './rooms.store';
 
 describe('ListPageComponent', () => {
-  let component: ListPageComponent;
-  let store: InstanceType<typeof RoomsStore>;
+  let page: HTMLElement;
+  let stable: () => Promise<unknown>;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    // There is no layout in jsdom, and a list without a height shows nothing
+    vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(500);
     TestBed.configureTestingModule({
-      imports: [ListPageComponent],
-      providers: [provideIcons(), provideTranslocoTesting()],
+      providers: [
+        provideTranslocoTesting({
+          pl: {
+            LIST: {
+              'room-number': 'Pokój numer',
+              'room-nr': 'Pokój nr',
+              reservation: 'rezerwacja',
+              cancel: 'Anuluj',
+              reserve: 'Rezerwuj',
+              'delete-reservation': 'Usuń rezerwację',
+            },
+          },
+        }),
+        { provide: MatIconRegistry, useClass: FakeMatIconRegistry },
+      ],
     });
 
     const fixture = TestBed.createComponent(ListPageComponent);
-    component = fixture.componentInstance;
-    // Get the real store instance from the component's injector
-    store = fixture.debugElement.injector.get(RoomsStore);
+    page = fixture.nativeElement as HTMLElement;
+    document.body.append(page);
+    stable = () => fixture.whenStable();
+    await vi.waitFor(() => expect(option(1)).toBeDefined());
   });
 
-  it('should get first rooms on init', () => {
-    const getFirstRoomsSpy = vi.spyOn(component, 'getFirstRooms');
-    component.ngOnInit();
-    expect(getFirstRoomsSpy).toHaveBeenCalled();
+  const option = (id: number) =>
+    [...page.querySelectorAll<HTMLElement>('[role=option]')].find((room) =>
+      new RegExp(`Pokój numer ${id}(?!\\d)`).test(room.textContent)
+    );
+  const button = (name: string) =>
+    [...page.querySelectorAll('button')].find((element) => (element.ariaLabel ?? element.textContent.trim()) === name);
+  const click = async (element: HTMLElement | undefined) => {
+    element?.click();
+    await stable();
+  };
+
+  it('should book a room and cancel the reservation', async () => {
+    await click(option(3));
+    await click(button('Rezerwuj'));
+
+    expect(option(3)?.textContent).toContain('rezerwacja');
+    expect(button('Rezerwuj')).toBeUndefined();
+
+    await click(button('Usuń rezerwację: Pokój nr 3'));
+
+    expect(option(3)?.textContent).not.toContain('rezerwacja');
+    expect(button('Usuń rezerwację: Pokój nr 3')).toBeUndefined();
   });
 
-  it('should set first rooms in store', () => {
-    const spy = vi.spyOn(store, 'setRooms');
-    component.getFirstRooms();
-    expect(spy).toHaveBeenCalledWith({ total: 9999, data: component.allRooms.slice(0, 50) });
-    expect(store.entities()).toHaveLength(50);
+  it('should also cancel the reservation from the details of a booked room', async () => {
+    await click(option(3));
+    await click(button('Rezerwuj'));
+    await click(option(3));
+
+    await click(button('Usuń rezerwację'));
+
+    expect(option(3)?.textContent).not.toContain('rezerwacja');
   });
 
-  it('should fetch more rooms', () => {
-    component.skip = 0;
-    // Initial state
-    store.setRooms({ total: 10000, data: [] });
+  it('should clear the selection and return to the list when the details are closed', async () => {
+    await click(option(2));
+    expect(option(2)?.ariaSelected).toBe('true');
 
-    const spy = vi.spyOn(store, 'addRooms');
+    await click(button('Anuluj'));
 
-    component.fetchMoreRooms();
-
-    expect(component.skip).toBe(50);
-    expect(spy).toHaveBeenCalled();
-    // Verify state changed
-    expect(store.entities()).toHaveLength(50);
-  });
-
-  it('should not fetch more rooms if all are loaded', () => {
-    const total = 100;
-    // Set store to full
-    store.setRooms({
-      total,
-      data: Array.from({ length: total }, (_, i) => ({ id: i + 1, booked: false })),
-    });
-
-    const spy = vi.spyOn(store, 'addRooms');
-
-    component.fetchMoreRooms();
-
-    expect(spy).not.toHaveBeenCalled();
-  });
-
-  it('should select a room', () => {
-    const room: Room = { id: 101, booked: false };
-    const spy = vi.spyOn(store, 'patchSelectedRoom');
-
-    component.selectRoom(room);
-
-    expect(spy).toHaveBeenCalledWith(room.id);
-    expect(store.selectedRoomId()).toEqual(room.id);
-  });
-
-  it('should cancel selection', () => {
-    const spy = vi.spyOn(store, 'patchSelectedRoom');
-    component.cancel();
-    expect(spy).toHaveBeenCalledWith(null);
-    expect(store.selectedRoomId()).toBeNull();
-  });
-
-  it('should book a room', () => {
-    const roomToBook: Room = { id: 1, booked: false };
-    const spyPatchRoom = vi.spyOn(store, 'patchRoom');
-    const spyPatchSelected = vi.spyOn(store, 'patchSelectedRoom');
-
-    // Setup state
-    store.setRooms({ total: 9999, data: [{ ...roomToBook }] });
-    store.patchSelectedRoom(roomToBook.id);
-
-    component.book();
-
-    expect(spyPatchRoom).toHaveBeenCalledWith(roomToBook.id, true);
-    expect(store.entities()[0]?.booked).toBe(true);
-    expect(spyPatchSelected).toHaveBeenCalledWith(null);
-  });
-
-  it('should delete a reservation', () => {
-    const roomToUnbook: Room = { id: 1, booked: true };
-    const spyPatchRoom = vi.spyOn(store, 'patchRoom');
-    const spyPatchSelected = vi.spyOn(store, 'patchSelectedRoom');
-
-    // Setup state
-    store.setRooms({ total: 9999, data: [{ ...roomToUnbook }] });
-    store.patchSelectedRoom(roomToUnbook.id);
-
-    component.deleteReservation(roomToUnbook);
-
-    expect(spyPatchRoom).toHaveBeenCalledWith(roomToUnbook.id, false);
-    expect(store.entities()[0]?.booked).toBe(false);
-    expect(spyPatchSelected).toHaveBeenCalledWith(null);
+    expect(option(2)?.ariaSelected).toBe('false');
+    expect(document.activeElement).toBe(page.querySelector('[role=listbox]'));
   });
 });

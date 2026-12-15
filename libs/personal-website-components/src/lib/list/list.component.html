@@ -1,25 +1,28 @@
-<cdk-virtual-scroll-viewport #viewport [itemSize]="itemHeight()" class="list">
-  @if (listItemTemplateRef(); as itemTemplate) {
-    <ul role="listbox">
-      <li
-        *cdkVirtualFor="let dataItem of data(); let i = index; trackBy: trackBy"
-        [id]="i"
-        role="option"
-        [attr.aria-selected]="selectedItem === dataItem"
-        class="card"
-        [class.card__selected]="selectedItem === dataItem"
-        matRipple
-        [tabindex]="focusableIndex === i ? 0 : -1"
-        (click)="selectItem(dataItem)"
-        (keyup.enter)="selectItem(dataItem)"
-        (keydown.arrowDown)="changeFocus(i + 1)"
-        (keydown.arrowUp)="changeFocus(i - 1)"
-      >
-        <ng-container
-          [ngTemplateOutlet]="itemTemplate.templateRef"
-          [ngTemplateOutletContext]="{ $implicit: dataItem }"
-        />
-      </li>
-    </ul>
-  }
+<cdk-virtual-scroll-viewport
+  role="listbox"
+  tabindex="0"
+  class="list"
+  [aria-label]="label()"
+  [aria-activedescendant]="activeItemId()"
+  [itemSize]="itemHeight()"
+  (keydown)="onKeydown($event)"
+  (scrolledIndexChange)="onScroll()"
+>
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- the list itself has the focus and handles the keyboard -->
+  <div
+    *cdkVirtualFor="let item of items(); let index = index; trackBy: trackByIndex"
+    role="option"
+    class="item"
+    [id]="itemId(index)"
+    [class.item--active]="index === activeIndex()"
+    [style.height.px]="itemHeight()"
+    [aria-selected]="item === selected()"
+    [aria-setsize]="total() ?? items().length"
+    [aria-posinset]="index + 1"
+    (click)="select(index)"
+  >
+    <div class="card" matRipple>
+      <ng-container [ngTemplateOutlet]="itemTemplate().templateRef" [ngTemplateOutletContext]="{ $implicit: item }" />
+    </div>
+  </div>
 </cdk-virtual-scroll-viewport>
