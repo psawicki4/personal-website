@@ -11,6 +11,20 @@ html {
     )
   );
 
+  // For people who use a keyboard. Without it a focused button has only a slightly different background.
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var.$text-color,
+      border-width: 2px,
+    )
+  );
+
+  // These two would show it also after a click
+  mat-radio-button:not(:has(:focus-visible)),
+  mat-slider:not(:has(:focus-visible)) {
+    --mat-focus-indicator-display: none;
+  }
+
   @include mat.dialog-overrides(
     (
       container-color: var.$surface,
