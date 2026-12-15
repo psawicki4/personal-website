@@ -73,16 +73,6 @@ export default [
     },
   },
   {
-    // Still to be rewritten, then these files follow the same rules as the rest
-    files: ['**/pages/diagram/**/*.ts', 'src/lib/diagram/**/*.ts', 'libs/*/src/lib/diagram/**/*.ts'],
-    rules: Object.fromEntries(
-      typeChecked
-        .flatMap(({ rules }) => Object.entries(rules ?? {}))
-        .filter(([, level]) => level !== 'off')
-        .map(([name]) => [name, 'warn'])
-    ),
-  },
-  {
     files: ['**/*.html'],
     rules: {
       '@angular-eslint/template/button-has-type': 'error',

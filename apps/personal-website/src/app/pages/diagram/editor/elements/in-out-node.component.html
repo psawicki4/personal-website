@@ -1,0 +1,4 @@
+<div class="label">{{ label() }}</div>
+<div class="circle" ngDiagramNodeSelected [node]="node()" [style.background-color]="node().data.color"></div>
+<ng-diagram-port side="right" type="source" [id]="'port-right'" />
+<ng-diagram-port side="left" type="target" [id]="'port-left'" />

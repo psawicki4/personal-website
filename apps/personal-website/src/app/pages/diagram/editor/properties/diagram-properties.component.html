@@ -1,0 +1,19 @@
+<ng-container *transloco="let t; prefix: 'DIAGRAM.properties'">
+  @if (nodes().length + edges().length === 1) {
+    <lib-card class="panel">
+      <div class="flex items-center gap-2 mb-4">
+        <mat-icon svgIcon="settings" />
+        <h2 class="text-xl font-semibold">{{ t('header') }}</h2>
+      </div>
+      <!-- Tracking by id gives every element a form of its own -->
+      @for (node of nodes(); track node.id) {
+        <psa-node-form [node]="node" />
+      }
+      @for (edge of edges(); track edge.id) {
+        <psa-edge-form [edge]="edge" />
+      }
+    </lib-card>
+  } @else {
+    <p class="text-sm text-gray-400">{{ t('hint') }}</p>
+  }
+</ng-container>
