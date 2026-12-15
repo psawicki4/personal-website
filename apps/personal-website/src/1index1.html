@@ -69,11 +69,14 @@
         font-style: italic;
       }
 
+      /* Shown until Open Sans arrives. It takes the same place, so the lines of text don't move.
+         Linux and Android don't have Arial, but their fonts are equally wide. */
       @font-face {
         font-family: 'Open Sans fallback';
-        src: local('Arial');
-        ascent-override: 106.8847656%;
-        descent-override: 29.296875%;
+        src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular');
+        size-adjust: 104%;
+        ascent-override: 102.77%;
+        descent-override: 28.17%;
         line-gap-override: 0%;
       }
 
