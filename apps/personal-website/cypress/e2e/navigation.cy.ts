@@ -1,0 +1,62 @@
+import { visitPage, waitForHydration } from '../support/page';
+
+const pages = [
+  { path: '/model-3d', link: 'Wizualizacja 3D', heading: 'Wizualizacja 3D' },
+  { path: '/diagram', link: 'Kreator Diagramów', heading: 'Kreator Diagramów' },
+  { path: '/form', link: 'Dynamiczny Formularz', heading: 'Demo formularza' },
+  { path: '/grid', link: 'Zaawansowana Tabela', heading: 'Zaawansowana Tabela' },
+  { path: '/list', link: 'Wirtualna Lista', heading: 'Nieskończona wirtualna lista' },
+  { path: '/', link: 'Start', heading: 'Cześć!' },
+];
+
+describe('Navigation', () => {
+  it('should open every page from the menu', () => {
+    visitPage('/');
+
+    for (const { path, link, heading } of pages) {
+      cy.contains('a:visible', link).click();
+      cy.location('pathname').should('eq', path);
+      cy.get('main h1').first().should('have.text', heading);
+    }
+  });
+
+  it('should open the menu in a drawer on a phone and close it after navigation', () => {
+    cy.viewport(390, 844);
+    visitPage('/');
+
+    cy.contains('a', 'Wirtualna Lista').should('not.be.visible');
+    cy.get('button[aria-label="menu"]').click();
+    cy.contains('a:visible', 'Wirtualna Lista').click();
+
+    cy.location('pathname').should('eq', '/list');
+    cy.contains('a', 'Wirtualna Lista').should('not.be.visible');
+  });
+
+  it('should show contact details in a dialog', () => {
+    visitPage('/');
+
+    cy.contains('button', 'Kontakt').click();
+    cy.get('[role="dialog"]').should('be.visible').and('contain', 'LinkedIn').and('contain', 'GitHub');
+
+    cy.contains('[role="dialog"] button', 'Zamknij').click();
+    cy.get('[role="dialog"]').should('not.exist');
+  });
+});
+
+describe('Language', () => {
+  it('should switch the language and remember the choice', () => {
+    visitPage('/');
+    cy.get('main h1').should('have.text', 'Cześć!');
+
+    cy.contains('button', 'EN').click();
+    cy.get('main h1').should('have.text', 'Hi there!');
+    cy.contains('a:visible', 'Virtual List').should('exist');
+
+    cy.reload();
+    waitForHydration();
+    cy.get('main h1').should('have.text', 'Hi there!');
+
+    cy.contains('button', 'PL').click();
+    cy.get('main h1').should('have.text', 'Cześć!');
+  });
+});

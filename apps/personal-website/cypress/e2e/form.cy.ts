@@ -1,13 +1,8 @@
 import { formHelpers } from '../support/form-helpers';
+import { visitPage } from '../support/page';
 
-describe('Form Component (Signal Forms E2E Flows)', () => {
-  beforeEach(() => {
-    cy.visit('/form', {
-      onBeforeLoad: (win) => {
-        win.localStorage.setItem('langCode', 'pl');
-      },
-    });
-  });
+describe('Dynamic form', () => {
+  beforeEach(() => visitPage('/form'));
 
   // SCENARIO 1: Full user journey (Happy Path)
   it('should allow user to fill the cat form completely and submit successfully', () => {

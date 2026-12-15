@@ -2,23 +2,20 @@ import { nxE2EPreset } from '@nx/cypress/plugins/cypress-preset';
 import { defineConfig } from 'cypress';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-
 export default defineConfig({
   e2e: {
-    ...nxE2EPreset(__filename, {
+    ...nxE2EPreset(fileURLToPath(import.meta.url), {
       cypressDir: 'cypress',
       bundler: 'vite',
       webServerCommands: {
-        default: 'npm run start',
-        production: 'npm run start -- --configuration=production',
+        default: 'pnpm exec nx serve personal-website',
+        production: 'pnpm exec nx serve personal-website --configuration=production',
       },
     }),
     baseUrl: 'http://localhost:4200',
-    video: false,
-    defaultCommandTimeout: 30000,
-    pageLoadTimeout: 120000,
-    responseTimeout: 120000,
-    requestTimeout: 30000,
+    defaultBrowser: 'chrome',
+    defaultCommandTimeout: 10_000,
+    viewportWidth: 1600,
+    viewportHeight: 900,
   },
 });
