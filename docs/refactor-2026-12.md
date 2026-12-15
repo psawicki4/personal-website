@@ -27,7 +27,7 @@ JavaScript zmierzony na komputerze, Lighthouse na symulowanym telefonie, oba na 
 | Jakość kodu i testy                       | Przed              | Po                      |
 | ----------------------------------------- | ------------------ | ----------------------- |
 | Testy jednostkowe                         | 61                 | 131                     |
-| Testy e2e                                 | 7, tylko formularz | 96, wszystkie podstrony |
+| Testy e2e                                 | 7, tylko formularz | 97, wszystkie podstrony |
 | Publiczne pola i metody klas              | 184 ze 191         | 45 ze 184               |
 | Pola, którym brakowało `readonly`         | 90                 | 0                       |
 | Gettery zamiast `computed()`              | 17                 | 0                       |
@@ -42,7 +42,7 @@ JavaScript zmierzony na komputerze, Lighthouse na symulowanym telefonie, oba na 
 - **Gotowe strony wysyła CDN.** Vercel udostępniał folder `server`, więc pod `/` trafiał pusty szablon, a kod serwera można było pobrać. Teraz udostępnia folder `browser`, a serwer renderuje tylko adresy, dla których nie ma pliku. Dziś to strona 404.
 - **Build nie zależy od innych serwisów.** Wcześniej pobierał tłumaczenia z działającej strony, a listę krajów z zewnętrznego API, i zapisywał ją na stałe w HTML.
 - **Otwarta strona przeżywa wdrożenie nowej wersji.** Pliki poprzedniej wersji znikają wtedy z serwera, więc menu przestawało reagować. Teraz podstrona wczytuje się prosto z serwera, a w miejscu brakującej części pojawia się komunikat.
-- Pliki z hashem w nazwie mają długi cache, odpowiedzi mają podstawowe nagłówki bezpieczeństwa, a każda podstrona ma jeden adres (`/form/` przekierowuje na `/form`).
+- Pliki z hashem w nazwie mają długi cache, a informacji o braku pliku przeglądarka nie zapamiętuje. Odpowiedzi mają podstawowe nagłówki bezpieczeństwa, a każda podstrona ma jeden adres (`/form/` przekierowuje na `/form`).
 
 ### Wydajność
 

@@ -84,7 +84,8 @@ The production server keeps pages in memory: restart it after every build.
 
 ## Deployment (Vercel)
 
-- The CDN serves prerendered pages from `dist/apps/personal-website/browser`. `api/index.js` runs the server only for addresses without a file, which today means the "not found" page.
+- The CDN serves prerendered pages from `dist/apps/personal-website/browser`. Every address without a file goes to the server in `api/index.js`, which answers with the "not found" page, or with a short 404 that nobody caches when a file is missing.
+- The rewrite in `vercel.json` must catch everything (`/(.*)`). The Vercel project uses the "Angular" preset, which answers whatever is left with the home page and status 200, and the header rules would cache it as a script for a year.
 - `src/1index1.html` must keep its name. With `index.html` Angular adds an empty `index.csr.html` to the public folder, and Vercel could serve it as the home page.
 - Files in `public/assets` have no hash in their names and stay in the browser cache for a week: when the content changes, change the name too.
 

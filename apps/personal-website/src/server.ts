@@ -5,7 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -27,7 +27,19 @@ app.use(
   })
 );
 
-/** Everything that is not a static file is rendered by Angular. */
+/**
+ * A missing file gets a short answer that nobody keeps. Vercel adds the long cache to every script, also to one that
+ * isn't there, and a browser would remember it for a year, even if a later deployment brings the file back.
+ */
+app.use((req, res, next) => {
+  if (extname(req.path)) {
+    res.set('Cache-Control', 'no-store').sendStatus(404);
+  } else {
+    next();
+  }
+});
+
+/** Everything that is not a file is rendered by Angular. */
 app.use((req, res, next) => {
   angularApp
     .handle(req)

@@ -58,4 +58,12 @@ describe('Server rendering', () => {
       expect(page.querySelector('main h1')?.textContent).to.equal('Nie znaleziono strony');
     });
   });
+
+  it('should not let browsers remember that a file is missing, because it can come back', () => {
+    cy.request({ url: '/chunk-AAAAAAAA.js', failOnStatusCode: false }).then(({ headers, status }) => {
+      expect(status).to.equal(404);
+      expect(headers['cache-control']).to.equal('no-store');
+      expect(headers['content-type']).not.to.contain('html');
+    });
+  });
 });
