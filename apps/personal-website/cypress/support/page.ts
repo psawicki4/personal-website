@@ -40,8 +40,8 @@ export function removeFile(content: string) {
 }
 
 /**
- * Angular replays clicks made before hydration, but not the simulated ones from Cypress.
- * It removes the `jsaction` attributes once the server-rendered elements are interactive.
+ * Angular can lose a click made in the middle of hydration, and Cypress is fast enough to hit this moment.
+ * The `jsaction` attributes disappear once the server-rendered elements are interactive.
  */
 export function waitForHydration() {
   cy.get('[jsaction]').should('not.exist');

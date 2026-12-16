@@ -81,6 +81,7 @@ The production server keeps pages in memory: restart it after every build.
 - Code that runs at startup (`app.config.ts`, `app.component.ts`, `menu-drawer.component.ts`) may use the main entry only inside `@defer`.
 - `loading.cy.ts` checks which heavy libraries every page downloads, and budgets in `project.json` guard the size.
 - `hydrate on idle` always needs a time limit, like `idle(1s)`. A device that barely keeps up with a 3D scene is never idle, and neither is the CI, which has no graphics card.
+- Angular repeats the clicks made before the page has started, but loses those in a part that was hydrated earlier. A part with buttons waits for `started()` from `app.component.ts`. The start should be short, so heavy things load after it: `@defer` uses `on viewport`, and the 3D viewer loads models in a `stream`, because a `loader` of a `resource` prolongs the start.
 - After a deployment the server has only the newest files, so a page opened earlier can't load the rest of its own. The router handles it (`open-from-server.ts`). A `@defer` block that would leave an empty place needs `@error { <lib-defer-error /> }`, and a service from `injectAsync()` needs `reloadPage()` when it doesn't load.
 
 ## 3D models
