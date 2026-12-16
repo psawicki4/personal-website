@@ -77,4 +77,4 @@ The template of the page is called `1index1.html` on purpose. With `index.html` 
 
 ## License
 
-The code is available under the [MIT license](LICENSE). It doesn't cover the work of other authors: the 3D models, the background image and the fonts keep their own licenses. The website names the authors of the models and of the background next to them or in the footer.
+The code is available under the [MIT license](LICENSE). It doesn't cover the work of other authors: the 3D models, the background image and the fonts keep their own licenses. The website names the authors of the models and of the background next to them or in the footer. The models are modified: compressed and simplified, so they load faster.

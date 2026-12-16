@@ -51,8 +51,9 @@ export class ModelViewerComponent {
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly scene = signal<ModelScene | undefined>(undefined);
 
+  protected readonly licenses = LICENSES;
+  protected readonly credits = computed(() => [this.model(), this.model().basedOn].filter((work) => !!work));
   protected readonly unsupported = signal(false);
-  protected readonly licenseUrl = computed(() => LICENSES[this.model().license]);
   protected readonly gltf = resource({
     params: () => {
       const scene = this.scene();

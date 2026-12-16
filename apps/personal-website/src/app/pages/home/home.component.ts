@@ -13,12 +13,14 @@ import { mediaQuery } from 'utils';
 export class HomeComponent {
   protected readonly reducedMotion = mediaQuery('(prefers-reduced-motion: reduce)');
 
-  protected readonly rock: Model = {
-    url: 'assets/models/stylized_rock.glb',
-    scale: 0.34,
-    title: 'Stylized rock',
-    author: 'Coffeek',
-    source: 'https://skfb.ly/ovEzD',
-    license: 'CC BY-NC 4.0',
+  protected readonly koi: Model = {
+    url: 'assets/models/koi_fish.glb',
+    scale: 0.22,
+    glow: { strength: 0.2, radius: 0, threshold: 0.65 },
+    reflections: 0.25,
+    title: 'Koi Fish',
+    author: '7PLUS',
+    source: 'https://sketchfab.com/3d-models/koi-fish-236859b809984f52b70c94fd040b9c59',
+    license: 'CC BY 4.0',
   };
 }

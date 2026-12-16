@@ -174,7 +174,8 @@
   "MODEL_VIEWER": {
     "help": "Model 3D. Obracaj go strzałkami.",
     "error": "Nie udało się załadować modelu.",
-    "unsupported": "Ta przeglądarka nie obsługuje WebGL, więc nie pokaże modelu 3D."
+    "unsupported": "Ta przeglądarka nie obsługuje WebGL, więc nie pokaże modelu 3D.",
+    "based-on": "na podstawie"
   },
   "DIAGRAM": {
     "header": "Kreator Diagramów",
