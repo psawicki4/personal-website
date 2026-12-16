@@ -2,7 +2,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component, input, PLATFORM_ID } from '@angular/core';
 import { ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
-import { provideIcons } from 'personal-website-components/icons';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CountriesTableComponent } from './countries-table.component';
@@ -46,7 +45,7 @@ describe('GridComponent', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
       deferBlockBehavior: DeferBlockBehavior.Manual,
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideIcons(), provideTranslocoTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideTranslocoTesting()],
     })
       .overrideComponent(GridComponent, {
         remove: { imports: [CountriesTableComponent] },

@@ -6,7 +6,6 @@ import { MatDialogHarness } from '@angular/material/dialog/testing';
 import { reloadPage } from 'utils';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { provideIcons } from '../icons/icons';
 import { HeaderComponent } from './header.component';
 
 vi.mock('utils', async (importOriginal) => ({
@@ -21,7 +20,6 @@ describe('HeaderComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideIcons(),
         provideTranslocoTesting({
           pl: { contact: 'Kontakt', 'open-menu': 'Otwórz menu', CONTACT: { contact: 'Napisz do mnie' } },
         }),
