@@ -14,3 +14,11 @@ globalThis.ResizeObserver = class ResizeObserver {
     // No-op for testing purposes
   }
 };
+
+// jsdom has dialogs, but can't open them
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+};
