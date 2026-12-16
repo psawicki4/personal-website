@@ -1,6 +1,6 @@
 <dialog #dialog *transloco="let t" class="drawer" [aria-label]="t('MENU.label')">
   <div class="panel">
-    @defer (hydrate on idle) {
+    @defer (hydrate on idle(1s)) {
       <lib-menu (navigate)="dialog.close()" />
     }
   </div>

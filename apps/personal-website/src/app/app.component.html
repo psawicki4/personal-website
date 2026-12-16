@@ -1,13 +1,13 @@
 <a *transloco="let t" class="skip-link" [routerLink]="[]" fragment="main">{{ t('skip-to-content') }}</a>
 <psa-menu-drawer #drawer />
 <div class="min-h-dvh flex flex-col gap-4">
-  @defer (hydrate on idle) {
+  @defer (hydrate on idle(1s)) {
     <lib-header class="mt-4" (open)="drawer.open()" />
   } @placeholder {
     <div class="min-h-14"></div>
   }
   <div class="grow mx-2 lg:flex lg:flex-row lg:gap-8 lg:mx-8 xl:mx-16">
-    @defer (hydrate on idle) {
+    @defer (hydrate on idle(1s)) {
       <lib-menu class="max-lg:hidden" />
     } @placeholder {
       <div class="min-w-[215px]"></div>
