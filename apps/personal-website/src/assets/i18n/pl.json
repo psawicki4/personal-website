@@ -168,7 +168,8 @@
     "sea_turtle": "Żółw",
     "rotation": "Rotacja",
     "lighting": "Oświetlenie",
-    "model-animation": "Animacja modelu"
+    "model-animation": "Animacja modelu",
+    "glow": "Poświata"
   },
   "MODEL_VIEWER": {
     "help": "Model 3D. Obracaj go strzałkami.",

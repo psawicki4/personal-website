@@ -23,6 +23,11 @@
         <mat-slide-toggle labelPosition="before" [checked]="animation()" (change)="animation.set($event.checked)">
           {{ t('model-animation') }}
         </mat-slide-toggle>
+        @if (selected().glow) {
+          <mat-slide-toggle labelPosition="before" [checked]="glow()" (change)="glow.set($event.checked)">
+            {{ t('glow') }}
+          </mat-slide-toggle>
+        }
         <div class="flex flex-col w-72">
           <p id="lighting-label" class="text-sm">{{ t('lighting') }}</p>
           <mat-slider min="0" max="10" step="0.1">
@@ -39,6 +44,7 @@
           [rotationSpeed]="rotation() ? 0.5 : 0"
           [animated]="animation()"
           [lightIntensity]="lightIntensity()"
+          [glow]="glow()"
         />
       } @loading (after 200ms) {
         <lib-spinner />

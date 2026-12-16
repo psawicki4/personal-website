@@ -168,7 +168,8 @@
     "sea_turtle": "Turtle",
     "rotation": "Rotation",
     "lighting": "Lighting",
-    "model-animation": "Model animation"
+    "model-animation": "Model animation",
+    "glow": "Glow"
   },
   "MODEL_VIEWER": {
     "help": "3D model. Use the arrow keys to turn it.",

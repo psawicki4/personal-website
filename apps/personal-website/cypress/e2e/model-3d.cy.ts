@@ -11,6 +11,17 @@ describe('3D viewer', () => {
     cy.get('main').should('contain', 'Juvenile Green Sea Turtle').and('not.contain', 'Stylized WW1 Plane');
   });
 
+  it('should draw a model with and without its glow', () => {
+    visitPage('/model-3d');
+    cy.contains('button', 'Sci-fi').click();
+    cy.get('main').should('contain', 'The Rocket');
+    cy.get('mat-spinner').should('not.exist');
+
+    cy.contains('mat-slide-toggle', 'Poświata').find('button').click();
+
+    cy.contains('mat-slide-toggle', 'Poświata').find('button').should('have.attr', 'aria-checked', 'false');
+  });
+
   it('should let the visitor try again when a model fails to load', () => {
     cy.intercept({ url: '**/stylized_ww1_plane.glb', times: 1 }, { statusCode: 503 });
     visitPage('/model-3d');
