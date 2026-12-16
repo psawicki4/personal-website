@@ -15,7 +15,7 @@ export class HomeComponent {
 
   protected readonly koi: Model = {
     url: 'assets/models/koi_fish.glb',
-    scale: 0.25,
+    scale: 0.3,
     glow: { strength: 0.01, radius: 0, threshold: 0.65 },
     reflections: 0.25,
     title: 'Koi Fish',
