@@ -39,7 +39,6 @@
     "@vercel/speed-insights": "^2.0.0",
     "ag-grid-angular": "^36.1.0",
     "ag-grid-community": "^36.1.0",
-    "dayjs": "^1.11.23",
     "express": "^5.2.1",
     "luxon": "^3.7.2",
     "ng-diagram": "^1.3.0",

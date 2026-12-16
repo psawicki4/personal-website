@@ -29,7 +29,6 @@
         "stylePreprocessorOptions": {
           "includePaths": ["apps/personal-website/src/styles"]
         },
-        "allowedCommonJsDependencies": ["dayjs"],
         "server": "apps/personal-website/src/main.server.ts",
         "outputMode": "server",
         "ssr": {
