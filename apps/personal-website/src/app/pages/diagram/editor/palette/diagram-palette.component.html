@@ -1,9 +1,11 @@
 <div *transloco="let t; prefix: 'DIAGRAM.palette'" role="group" class="flex gap-2" [aria-label]="t('add')">
   @for (entry of entries; track entry.type) {
+    <!-- The label repeats the text, because Chrome doesn't name a button after something that can be dragged -->
     <ng-diagram-palette-item
       role="button"
       tabindex="0"
       class="flex-1 rounded-xl"
+      [aria-label]="t(entry.type)"
       [item]="entry.item"
       (click)="add(entry.item)"
       (keydown.enter)="add(entry.item)"

@@ -19,7 +19,8 @@ describe('DiagramPaletteComponent', () => {
   let diagram: FakeDiagram;
 
   const buttons = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('[role=button]')];
-  const names = () => buttons().map((button) => button.querySelector('.item')?.textContent);
+  const names = () => buttons().map(({ ariaLabel }) => ariaLabel);
+  const texts = () => buttons().map((button) => button.querySelector('.item')?.textContent);
   const button = (name: string) => buttons()[names().indexOf(name)];
 
   beforeEach(async () => {
@@ -36,11 +37,13 @@ describe('DiagramPaletteComponent', () => {
 
   it('should name the elements in the language of the page', async () => {
     expect(names()).toEqual(['Proces', 'Decyzja', 'Wejście/wyjście', 'Grupa', 'Notatka']);
+    expect(texts()).toEqual(names());
 
     TestBed.inject(TranslocoService).setActiveLang('en');
     await fixture.whenStable();
 
     expect(names()).toEqual(['Process', 'Decision', 'Input/output', 'Group', 'Note']);
+    expect(texts()).toEqual(names());
   });
 
   it('should add and select the clicked element where it can be seen', async () => {
