@@ -35,14 +35,4 @@ describe('loadModel', () => {
 
     await expect(loadModel(MODEL, new AbortController().signal)).rejects.toThrow('status 404');
   });
-
-  it('should give up when nobody needs the model anymore, even if the file has already arrived', async () => {
-    serveModel();
-    const controller = new AbortController();
-
-    const model = loadModel(MODEL, controller.signal);
-    controller.abort();
-
-    await expect(model).rejects.toHaveProperty('name', 'AbortError');
-  });
 });

@@ -15,6 +15,7 @@ export async function compileShaders(renderer: WebGLRenderer, draw: () => void):
     draw();
   } finally {
     renderer.render = render;
+    // Three.js can't stop compiling, so also after an error the materials have to stay until it ends
+    await Promise.all(compiled);
   }
-  await Promise.all(compiled);
 }
