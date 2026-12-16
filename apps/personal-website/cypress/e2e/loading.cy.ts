@@ -1,4 +1,4 @@
-import { pages, visitPage } from '../support/page';
+import { pages, visitPage, waitForHydration } from '../support/page';
 
 /** Big libraries with a piece of text that minification leaves in their code. */
 const libraries = { 'three.js': 'THREE.WebGLRenderer', ngDiagram: '[ngDiagram]', 'AG Grid': 'ag-root-wrapper' };
@@ -28,4 +28,16 @@ describe('Loading', () => {
       });
     });
   }
+
+  it('should start the header and the menu also in a browser that is never idle', () => {
+    cy.visit('/', {
+      onBeforeLoad: (win) => {
+        // A weak device has no idle moments while it draws a 3D model, so only a time limit helps
+        win.requestIdleCallback = (callback, options) =>
+          options?.timeout ? win.setTimeout(callback, options.timeout) : 0;
+      },
+    });
+
+    waitForHydration();
+  });
 });
