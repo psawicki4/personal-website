@@ -99,7 +99,9 @@
                 }
               </mat-chip-grid>
               <input
+                id="cat-toys"
                 matChipInputAddOnBlur
+                [aria-label]="t('favourite-toys')"
                 [placeholder]="t('new-toy')"
                 [matChipInputFor]="toys"
                 (matChipInputTokenEnd)="addToy($event)"

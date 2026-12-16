@@ -171,6 +171,7 @@
     "model-animation": "Model animation"
   },
   "MODEL_VIEWER": {
+    "help": "3D model. Use the arrow keys to turn it.",
     "error": "The model could not be loaded.",
     "unsupported": "This browser doesn't support WebGL, so it can't show the 3D model."
   },

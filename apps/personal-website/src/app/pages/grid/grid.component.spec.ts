@@ -91,6 +91,6 @@ describe('GridComponent', () => {
     TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
     await createPage();
 
-    TestBed.inject(HttpTestingController).verify();
+    expect(TestBed.inject(HttpTestingController).match(() => true)).toEqual([]);
   });
 });

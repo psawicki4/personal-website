@@ -1,13 +1,15 @@
 <div class="relative grow grid place-items-center">
   <canvas
     #canvas
-    role="img"
+    role="application"
     tabindex="0"
     class="absolute size-full cursor-grab active:cursor-grabbing"
+    aria-describedby="model-viewer-help"
     [aria-label]="model().title"
     (keydown)="turn($event)"
   ></canvas>
   <ng-container *transloco="let t; prefix: 'MODEL_VIEWER'">
+    <span id="model-viewer-help" hidden>{{ t('help') }}</span>
     @if (unsupported()) {
       <p class="relative" role="alert">{{ t('unsupported') }}</p>
     } @else if (gltf.status() === 'error') {
