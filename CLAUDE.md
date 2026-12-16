@@ -82,6 +82,10 @@ The production server keeps pages in memory: restart it after every build.
 - `loading.cy.ts` checks which heavy libraries every page downloads, and budgets in `project.json` guard the size.
 - After a deployment the server has only the newest files, so a page opened earlier can't load the rest of its own. The router handles it (`open-from-server.ts`). A `@defer` block that would leave an empty place needs `@error { <lib-defer-error /> }`, and a service from `injectAsync()` needs `reloadPage()` when it doesn't load.
 
+## 3D models
+
+- three.js compiles shaders when it draws something for the first time, on Windows for almost a second. Draw every new effect through `compileShaders()` first, it compiles them in the background.
+
 ## Deployment (Vercel)
 
 - The CDN serves prerendered pages from `dist/apps/personal-website/browser`. Every address without a file goes to the server in `api/index.js`, which answers with the "not found" page, or with a short 404 that nobody caches when a file is missing.

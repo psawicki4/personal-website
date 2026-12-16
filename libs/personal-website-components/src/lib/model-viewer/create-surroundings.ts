@@ -1,12 +1,16 @@
 import { PMREMGenerator, WebGLRenderer, WebGLRenderTarget } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { compileShaders } from './compile-shaders';
 
 /** Draws a room with lamps that metal and paint can reflect. It needs no files. */
-export function createSurroundings(renderer: WebGLRenderer): WebGLRenderTarget {
+export async function createSurroundings(renderer: WebGLRenderer): Promise<WebGLRenderTarget> {
   const room = new RoomEnvironment();
   const generator = new PMREMGenerator(renderer);
   // A little blur hides the edges of the lamps
-  const surroundings = generator.fromScene(room, 0.04);
+  const draw = () => generator.fromScene(room, 0.04);
+
+  await compileShaders(renderer, () => draw().dispose());
+  const surroundings = draw();
   generator.dispose();
   room.dispose();
   return surroundings;

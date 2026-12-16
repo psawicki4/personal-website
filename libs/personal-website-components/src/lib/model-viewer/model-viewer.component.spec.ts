@@ -11,6 +11,7 @@ import {
   Object3D,
   Scene,
   Texture,
+  WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
 import { GLTF } from 'three/addons/loaders/GLTFLoader.js';
@@ -27,9 +28,14 @@ const graphics = vi.hoisted(() => ({
   disposed: false,
   compiled: Promise.resolve(),
   drawFrame: null as (() => void) | null,
+  /** The last frame. */
   scene: undefined as Object3D | undefined,
   camera: undefined as Camera | undefined,
+  glowing: false,
+  /** What is on the canvas. */
+  models: [] as Object3D[],
 }));
+const glow = vi.hoisted(() => ({ enabled: false, drawing: false, disposed: 0 }));
 
 vi.mock('three', async (importOriginal) => ({
   ...(await importOriginal<typeof import('three')>()),
@@ -48,7 +54,12 @@ vi.mock('three', async (importOriginal) => ({
     }
 
     render(scene: Object3D, camera: Camera) {
-      Object.assign(graphics, { scene, camera });
+      const models = scene.children.filter(({ type }) => type === 'Group');
+      Object.assign(graphics, { scene, camera, models, glowing: glow.drawing });
+    }
+
+    clear() {
+      graphics.models = [];
     }
 
     compileAsync() {
@@ -65,18 +76,20 @@ vi.mock('three', async (importOriginal) => ({
 }));
 vi.mock('./load-model');
 vi.mock('./create-surroundings');
-/** Writes down the glow in the last frame. */
-const glow = vi.hoisted(() => ({ enabled: false, drawn: false, disposed: 0 }));
 vi.mock('./glow', () => ({
   Glow: class {
+    constructor(
+      private readonly renderer: WebGLRenderer,
+      private readonly scene: Scene,
+      private readonly camera: Camera
+    ) {}
     toggle(enabled: boolean) {
       glow.enabled = enabled;
     }
-    compile(compile: () => unknown) {
-      return compile();
-    }
     render() {
-      glow.drawn = true;
+      glow.drawing = true;
+      this.renderer.render(this.scene, this.camera);
+      glow.drawing = false;
     }
     dispose() {
       glow.disposed++;
@@ -94,6 +107,7 @@ const ROCK: Model = {
   license: 'CC BY-NC 4.0',
 };
 const PLANE: Model = { ...ROCK, url: 'plane.glb', title: 'Plane' };
+const GLOW = { strength: 1, radius: 1, threshold: 1 };
 
 function createGltf() {
   const picture = { close: vi.fn() };
@@ -124,7 +138,11 @@ describe('ModelViewerComponent', () => {
   const element = () => fixture.nativeElement as HTMLElement;
   const shownModels = () => {
     graphics.drawFrame?.();
-    return graphics.scene?.children.filter((object) => object instanceof Group);
+    return graphics.models;
+  };
+  const reflected = () => {
+    graphics.drawFrame?.();
+    return (graphics.scene as Scene).environment;
   };
 
   async function show(model: Model) {
@@ -133,9 +151,17 @@ describe('ModelViewerComponent', () => {
   }
 
   beforeEach(() => {
-    Object.assign(graphics, { supported: true, disposed: false, compiled: Promise.resolve(), drawFrame: null });
-    Object.assign(glow, { enabled: false, drawn: false, disposed: 0 });
+    Object.assign(graphics, {
+      supported: true,
+      disposed: false,
+      compiled: Promise.resolve(),
+      drawFrame: null,
+      scene: undefined,
+      models: [],
+    });
+    glow.disposed = 0;
     vi.mocked(loadModel).mockReset();
+    vi.mocked(createSurroundings).mockReset();
     vi.stubGlobal(
       'IntersectionObserver',
       class {
@@ -199,15 +225,28 @@ describe('ModelViewerComponent', () => {
     graphics.compiled = firstValueFrom(compiled);
     vi.mocked(loadModel).mockResolvedValue(rock.gltf);
 
-    fixture.componentRef.setInput('model', ROCK);
+    fixture.componentRef.setInput('model', { ...ROCK, glow: GLOW });
     await vi.waitFor(() => expect(loadModel).toHaveResolved());
-    expect(shownModels()).toEqual([]);
+    graphics.drawFrame?.();
+    // Even an empty scene would need the shaders of the glow
+    expect(graphics.scene).toBeUndefined();
     expect(element().querySelector('mat-spinner')).not.toBeNull();
 
     compiled.next();
     await fixture.whenStable();
     expect(shownModels()).toEqual([rock.scene]);
     expect(element().querySelector('mat-spinner')).toBeNull();
+  });
+
+  it('should clear the canvas while another model loads', async () => {
+    const rock = createGltf();
+    vi.mocked(loadModel).mockResolvedValueOnce(rock.gltf).mockReturnValueOnce(firstValueFrom(new Subject<GLTF>()));
+    await show(ROCK);
+    expect(shownModels()).toEqual([rock.scene]);
+
+    fixture.componentRef.setInput('model', PLANE);
+
+    await vi.waitFor(() => expect(shownModels()).toEqual([]));
   });
 
   it('should keep the renderer until its shaders are compiled, because three.js needs it', async () => {
@@ -262,29 +301,26 @@ describe('ModelViewerComponent', () => {
   it('should draw the glow only for a model that has it', async () => {
     vi.mocked(loadModel).mockImplementation(() => Promise.resolve(createGltf().gltf));
 
-    await show({ ...PLANE, glow: { strength: 1, radius: 1, threshold: 1 } });
+    await show({ ...PLANE, glow: GLOW });
     graphics.drawFrame?.();
-    expect(glow).toEqual({ enabled: true, drawn: true, disposed: 0 });
+    expect(graphics.glowing).toBe(true);
+    expect(glow.enabled).toBe(true);
 
     fixture.componentRef.setInput('glow', false);
     await fixture.whenStable();
     expect(glow.enabled).toBe(false);
 
     await show(ROCK);
-    glow.drawn = false;
     graphics.drawFrame?.();
-    expect(glow).toEqual({ enabled: false, drawn: false, disposed: 1 });
+    expect(graphics.glowing).toBe(false);
+    expect(glow.disposed).toBe(1);
   });
 
   it('should reflect the surroundings only in a model that asks for it', async () => {
     const surroundings = new WebGLRenderTarget();
     const dispose = vi.spyOn(surroundings, 'dispose');
-    vi.mocked(createSurroundings).mockReturnValue(surroundings);
+    vi.mocked(createSurroundings).mockResolvedValue(surroundings);
     vi.mocked(loadModel).mockImplementation(() => Promise.resolve(createGltf().gltf));
-    const reflected = () => {
-      graphics.drawFrame?.();
-      return (graphics.scene as Scene).environment;
-    };
 
     await show({ ...PLANE, reflections: 0.5 });
     expect(reflected()).toBe(surroundings.texture);
@@ -295,6 +331,20 @@ describe('ModelViewerComponent', () => {
 
     fixture.destroy();
     await vi.waitFor(() => expect(dispose).toHaveBeenCalled());
+  });
+
+  it('should not turn on the effects of a model when another one was chosen in the meantime', async () => {
+    const surroundings = new Subject<WebGLRenderTarget>();
+    vi.mocked(createSurroundings).mockReturnValue(firstValueFrom(surroundings));
+    vi.mocked(loadModel).mockImplementation(() => Promise.resolve(createGltf().gltf));
+    fixture.componentRef.setInput('model', { ...PLANE, reflections: 0.5 });
+    await vi.waitFor(() => expect(createSurroundings).toHaveBeenCalled());
+
+    await show(ROCK);
+    surroundings.next(new WebGLRenderTarget());
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(reflected()).toBeNull();
   });
 
   it('should explain that the browser cannot show 3D models', async () => {

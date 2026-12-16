@@ -11,12 +11,7 @@ export class Glow {
   private readonly bloom: UnrealBloomPass;
   private readonly output = new OutputPass();
 
-  constructor(
-    private readonly renderer: WebGLRenderer,
-    scene: Scene,
-    camera: Camera,
-    { strength, radius, threshold }: GlowOptions
-  ) {
+  constructor(renderer: WebGLRenderer, scene: Scene, camera: Camera, { strength, radius, threshold }: GlowOptions) {
     // Ordinary textures can't hold colors brighter than white, and `antialias` works only on the canvas
     this.composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }));
     this.bloom = new UnrealBloomPass(new Vector2(1, 1), strength, radius, threshold);
@@ -34,14 +29,6 @@ export class Glow {
     this.composer.setSize(Math.floor(width * pixelRatio), Math.floor(height * pixelRatio));
     // The glow is blurred anyway, and this way it is equally wide on every screen
     this.bloom.setSize(width, height);
-  }
-
-  /** Three.js chooses shaders by the place where it draws. */
-  compile<T>(compile: () => T): T {
-    this.renderer.setRenderTarget(this.composer.readBuffer);
-    const result = compile();
-    this.renderer.setRenderTarget(null);
-    return result;
   }
 
   render() {
