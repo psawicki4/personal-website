@@ -158,6 +158,20 @@ describe('ModelViewerComponent', () => {
     await loaded();
   }
 
+  /** Starts to load a model, and ends when its shaders are being compiled. */
+  async function startToShow(model: Model) {
+    vi.mocked(loadModel).mockClear();
+    fixture.componentRef.setInput('model', model);
+    await vi.waitFor(() => expect(loadModel).toHaveResolved());
+    await new Promise((resolve) => setTimeout(resolve));
+  }
+
+  async function tryAgain() {
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    await (await loader.getHarness(MatButtonHarness.with({ text: 'Ponów' }))).click();
+    await loaded();
+  }
+
   beforeEach(() => {
     Object.assign(graphics, {
       supported: true,
@@ -315,6 +329,27 @@ describe('ModelViewerComponent', () => {
 
     expect(shownModels()).toEqual([plane.scene]);
     expect(element().querySelector('mat-spinner')).toBeNull();
+    rock.expectDisposed();
+  });
+
+  it('should let three.js finish with one model before the next one takes its place', async () => {
+    const compiled = new Subject<void>();
+    const rock = createGltf();
+    const plane = createGltf();
+    vi.mocked(loadModel).mockResolvedValueOnce(rock.gltf).mockResolvedValueOnce(plane.gltf);
+    graphics.compiled = firstValueFrom(compiled);
+    await startToShow({ ...ROCK, glow: GLOW });
+
+    graphics.compiled = Promise.resolve();
+    await startToShow(PLANE);
+    expect(glow.disposed).toBe(0);
+    expect(element().querySelector('mat-spinner')).not.toBeNull();
+
+    compiled.next();
+    await loaded();
+    expect(glow.disposed).toBe(1);
+    expect(shownModels()).toEqual([plane.scene]);
+    rock.expectDisposed();
   });
 
   it('should let people try again when the model fails to load', async () => {
@@ -324,13 +359,53 @@ describe('ModelViewerComponent', () => {
     await show(ROCK);
     expect(element().querySelector('[role=alert]')?.textContent).toContain('Błąd');
 
-    const loader = TestbedHarnessEnvironment.loader(fixture);
-    const retry = await loader.getHarness(MatButtonHarness.with({ text: 'Ponów' }));
-    await retry.click();
-    await loaded();
+    await tryAgain();
 
     expect(element().querySelector('[role=alert]')).toBeNull();
     expect(shownModels()).toEqual([rock.scene]);
+  });
+
+  it('should let people try again also when the reflections fail', async () => {
+    const surroundings = new WebGLRenderTarget();
+    vi.mocked(createSurroundings).mockRejectedValueOnce(new Error('Broken')).mockResolvedValueOnce(surroundings);
+    const rock = createGltf();
+    vi.mocked(loadModel).mockResolvedValueOnce(rock.gltf).mockResolvedValueOnce(createGltf().gltf);
+
+    await show({ ...ROCK, reflections: 0.5 });
+    expect(element().querySelector('[role=alert]')?.textContent).toContain('Błąd');
+    rock.expectDisposed();
+
+    await tryAgain();
+
+    expect(reflected()).toBe(surroundings.texture);
+  });
+
+  it('should free the graphics card also after its shaders turned out to be broken', async () => {
+    const compiled = new Subject<void>();
+    const rock = createGltf();
+    vi.mocked(loadModel).mockResolvedValue(rock.gltf);
+    graphics.compiled = firstValueFrom(compiled);
+    await startToShow(ROCK);
+
+    compiled.error(new Error('Broken'));
+    await loaded();
+    expect(element().querySelector('[role=alert]')?.textContent).toContain('Błąd');
+    rock.expectDisposed();
+
+    fixture.destroy();
+    await vi.waitFor(() => expect(graphics.disposed).toBe(true));
+  });
+
+  it('should free the graphics card also when the reflections fail after the viewer is closed', async () => {
+    const surroundings = new Subject<WebGLRenderTarget>();
+    vi.mocked(createSurroundings).mockReturnValue(firstValueFrom(surroundings));
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+    await startToShow({ ...ROCK, reflections: 0.5 });
+
+    fixture.destroy();
+    surroundings.error(new Error('Broken'));
+
+    await vi.waitFor(() => expect(graphics.disposed).toBe(true));
   });
 
   it('should draw the glow only for a model that has it', async () => {

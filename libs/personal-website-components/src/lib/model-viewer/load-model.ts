@@ -10,7 +10,6 @@ export async function loadModel({ url, scale }: Model, signal: AbortSignal): Pro
 
   // The files are compressed with meshopt
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(), '');
-  signal.throwIfAborted();
   gltf.scene.scale.setScalar(scale);
   return gltf;
 }

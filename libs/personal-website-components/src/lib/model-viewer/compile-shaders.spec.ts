@@ -49,4 +49,21 @@ describe('compileShaders', () => {
     renderer.render(scene, camera);
     expect(render).toHaveBeenCalledOnce();
   });
+
+  it('should wait for the shaders also when drawing fails later, because three.js still needs the materials', async () => {
+    const compiled = new Subject<void>();
+    const { renderer } = createRenderer(firstValueFrom(compiled));
+    const failed = vi.fn();
+
+    const result = compileShaders(renderer, () => {
+      renderer.render(scene, camera);
+      throw new Error('Broken');
+    }).catch(failed);
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(failed).not.toHaveBeenCalled();
+
+    compiled.next();
+    await result;
+    expect(failed).toHaveBeenCalledWith(new Error('Broken'));
+  });
 });
