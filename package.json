@@ -1,6 +1,7 @@
 {
   "name": "personal-website-workspace",
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
