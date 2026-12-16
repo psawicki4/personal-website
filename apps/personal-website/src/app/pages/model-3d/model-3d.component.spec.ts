@@ -13,13 +13,14 @@ import { Model3DComponent } from './model-3d.component';
 @Component({
   selector: 'lib-model-viewer',
   template: `{{ model().title }}, rotation {{ rotationSpeed() }}, animated {{ animated() }}, light
-    {{ lightIntensity() }}`,
+    {{ lightIntensity() }}, glow {{ glow() }}`,
 })
 class FakeModelViewerComponent {
   readonly model = input.required<Model>();
   readonly rotationSpeed = input.required<number>();
   readonly animated = input.required<boolean>();
   readonly lightIntensity = input.required<number>();
+  readonly glow = input.required<boolean>();
 }
 
 describe('Model3DComponent', () => {
@@ -39,7 +40,9 @@ describe('Model3DComponent', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
       deferBlockBehavior: DeferBlockBehavior.Manual,
-      providers: [provideTranslocoTesting({ pl: { MODEL_3D: { sea_turtle: 'Żółw' } } })],
+      providers: [
+        provideTranslocoTesting({ pl: { MODEL_3D: { sea_turtle: 'Żółw', hover_bike: 'Sci-fi', glow: 'Poświata' } } }),
+      ],
     })
       .overrideComponent(Model3DComponent, {
         remove: { imports: [ModelViewerComponent] },
@@ -73,6 +76,19 @@ describe('Model3DComponent', () => {
     await (await slider.getEndThumb()).setValue(8);
 
     expect(viewer(fixture)).toContain('rotation 0, animated false, light 8');
+  });
+
+  it('should let people turn off the glow of a model that has it', async () => {
+    const { fixture, loader } = await createPage();
+    const glow = MatSlideToggleHarness.with({ label: 'Poświata' });
+    expect(await loader.getHarnessOrNull(glow)).toBeNull();
+
+    const bike = await loader.getHarness(MatButtonHarness.with({ text: 'Sci-fi' }));
+    await bike.click();
+    expect(viewer(fixture)).toContain('glow true');
+    await (await loader.getHarness(glow)).uncheck();
+
+    expect(viewer(fixture)).toContain('glow false');
   });
 
   it('should not move at the start when the system asks for less motion', async () => {

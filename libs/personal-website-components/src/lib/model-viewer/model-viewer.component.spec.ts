@@ -53,6 +53,25 @@ vi.mock('three', async (importOriginal) => ({
   },
 }));
 vi.mock('./load-model');
+/** Writes down the glow in the last frame. */
+const glow = vi.hoisted(() => ({ enabled: false, drawn: false, disposed: 0 }));
+vi.mock('./glow', () => ({
+  Glow: class {
+    toggle(enabled: boolean) {
+      glow.enabled = enabled;
+    }
+    compile(compile: () => unknown) {
+      return compile();
+    }
+    render() {
+      glow.drawn = true;
+    }
+    dispose() {
+      glow.disposed++;
+    }
+    resize = vi.fn();
+  },
+}));
 
 const ROCK: Model = {
   url: 'rock.glb',
@@ -103,6 +122,7 @@ describe('ModelViewerComponent', () => {
 
   beforeEach(() => {
     Object.assign(graphics, { supported: true, disposed: false, compiled: Promise.resolve(), drawFrame: null });
+    Object.assign(glow, { enabled: false, drawn: false, disposed: 0 });
     vi.mocked(loadModel).mockReset();
     vi.stubGlobal(
       'IntersectionObserver',
@@ -225,6 +245,23 @@ describe('ModelViewerComponent', () => {
 
     expect(element().querySelector('[role=alert]')).toBeNull();
     expect(shownModels()).toEqual([rock.scene]);
+  });
+
+  it('should draw the glow only for a model that has it', async () => {
+    vi.mocked(loadModel).mockImplementation(() => Promise.resolve(createGltf().gltf));
+
+    await show({ ...PLANE, glow: { strength: 1, radius: 1, threshold: 1 } });
+    graphics.drawFrame?.();
+    expect(glow).toEqual({ enabled: true, drawn: true, disposed: 0 });
+
+    fixture.componentRef.setInput('glow', false);
+    await fixture.whenStable();
+    expect(glow.enabled).toBe(false);
+
+    await show(ROCK);
+    glow.drawn = false;
+    graphics.drawFrame?.();
+    expect(glow).toEqual({ enabled: false, drawn: false, disposed: 1 });
   });
 
   it('should explain that the browser cannot show 3D models', async () => {

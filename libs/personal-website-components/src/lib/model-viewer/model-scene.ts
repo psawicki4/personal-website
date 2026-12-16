@@ -12,6 +12,8 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { disposeModel } from './dispose-model';
+import { Glow } from './glow';
+import { Model } from './model';
 
 interface SceneOptions {
   camera: Vector3Tuple;
@@ -26,6 +28,8 @@ interface SceneSettings {
   /** Plays the animation saved in the model. */
   animated: boolean;
   lightIntensity: number;
+  /** Works only for models that have it. */
+  glow: boolean;
 }
 
 const KEYBOARD_STEP = Math.PI / 16;
@@ -47,8 +51,10 @@ export class ModelScene {
 
   private rotationSpeed = 0;
   private animated = true;
+  private glowing = true;
   private model: Object3D | undefined;
   private mixer: AnimationMixer | undefined;
+  private glow: Glow | undefined;
   private compiling: Promise<unknown> | undefined;
 
   /** Throws an error when the browser doesn't support WebGL. */
@@ -73,10 +79,12 @@ export class ModelScene {
     this.visibilityObserver.observe(canvas);
   }
 
-  update({ rotationSpeed, animated, lightIntensity }: SceneSettings) {
+  update({ rotationSpeed, animated, lightIntensity, glow }: SceneSettings) {
     this.rotationSpeed = rotationSpeed;
     this.animated = animated;
     this.light.intensity = lightIntensity;
+    this.glowing = glow;
+    this.glow?.toggle(glow);
   }
 
   /** Turns the model in a direction on the screen, as if it was dragged there. */
@@ -85,9 +93,18 @@ export class ModelScene {
     this.controls.rotateUp(y * KEYBOARD_STEP);
   }
 
-  /** Compiles the shaders of a model in the background. On first use it would block the whole page. */
-  async prepare({ scene }: GLTF) {
-    const compiled = this.renderer.compileAsync(scene, this.camera, this.scene);
+  /**
+   * Turns on the effects of a model and compiles its shaders in the background. On first use it would block
+   * the whole page.
+   */
+  async prepare({ scene }: GLTF, { glow }: Model) {
+    this.glow?.dispose();
+    this.glow = glow && new Glow(this.renderer, this.scene, this.camera, glow);
+    this.glow?.toggle(this.glowing);
+    this.resize();
+
+    const compile = () => this.renderer.compileAsync(scene, this.camera, this.scene);
+    const compiled = this.glow ? this.glow.compile(compile) : compile();
     this.compiling = Promise.all([this.compiling, compiled]);
     await compiled;
   }
@@ -121,6 +138,7 @@ export class ModelScene {
     this.clear();
     // Three.js can't stop compiling, and without the renderer it would end with an error
     await this.compiling;
+    this.glow?.dispose();
     this.renderer.dispose();
     // Browsers limit the number of contexts, and an unused one waits for the garbage collector
     this.renderer.forceContextLoss();
@@ -142,12 +160,18 @@ export class ModelScene {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     // Screens have up to 4 times more pixels, but above 2 nobody can see the difference
-    this.renderer.setDrawingBufferSize(width, height, Math.min(devicePixelRatio, 2));
+    const pixelRatio = Math.min(devicePixelRatio, 2);
+    this.renderer.setDrawingBufferSize(width, height, pixelRatio);
+    this.glow?.resize(width, height, pixelRatio);
     // A new size clears the canvas
     this.render();
   }
 
   private render() {
-    this.renderer.render(this.scene, this.camera);
+    if (this.glow) {
+      this.glow.render();
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 }

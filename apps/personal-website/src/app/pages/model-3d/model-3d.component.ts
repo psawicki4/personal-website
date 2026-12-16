@@ -33,4 +33,5 @@ export class Model3DComponent {
   protected readonly rotation = linkedSignal(() => !this.reducedMotion());
   protected readonly animation = linkedSignal(() => !this.reducedMotion());
   protected readonly lightIntensity = signal(5);
+  protected readonly glow = signal(true);
 }

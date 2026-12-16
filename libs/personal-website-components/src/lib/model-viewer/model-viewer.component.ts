@@ -41,6 +41,8 @@ export class ModelViewerComponent {
   /** Plays the animation saved in the model. */
   readonly animated = input(true);
   readonly lightIntensity = input(5);
+  /** Works only for models that have it. */
+  readonly glow = input(true);
 
   // The camera belongs to the user after the start, so these are only the initial values
   readonly camera = input<Vector3Tuple>([2, 2, 4]);
@@ -56,7 +58,7 @@ export class ModelViewerComponent {
     params: () => this.scene() && this.model(),
     loader: async ({ params, abortSignal }) => {
       const gltf = await loadModel(params, abortSignal);
-      await this.scene()?.prepare(gltf);
+      await this.scene()?.prepare(gltf, params);
       return gltf;
     },
   });
@@ -83,6 +85,7 @@ export class ModelViewerComponent {
         rotationSpeed: this.rotationSpeed(),
         animated: this.animated(),
         lightIntensity: this.lightIntensity(),
+        glow: this.glow(),
       })
     );
 

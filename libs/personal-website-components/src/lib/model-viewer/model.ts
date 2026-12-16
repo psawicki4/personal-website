@@ -4,12 +4,22 @@ export const LICENSES = {
   'CC BY-NC 4.0': 'https://creativecommons.org/licenses/by-nc/4.0/',
 };
 
+/** How the light spreads around the brightest parts of a model. */
+export interface GlowOptions {
+  strength: number;
+  /** From 0 to 1. */
+  radius: number;
+  /** Darker parts don't glow. White has 1, and parts that shine have more. */
+  threshold: number;
+}
+
 /** A 3D model with the details that its license requires to show. */
 export interface Model {
   /** A file in the GLB format. */
   url: string;
   /** Models come in very different units. */
   scale: number;
+  glow?: GlowOptions;
   title: string;
   author: string;
   source: string;
