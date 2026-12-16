@@ -118,7 +118,7 @@
                   [formField]="petForm.cat.beauty"
                 />
               </mat-slider>
-              <div id="cat-beauty-error" role="status" class="absolute -bottom-2 text-xs">
+              <div id="cat-beauty-error" aria-live="polite" aria-atomic="true" class="absolute -bottom-2 text-xs">
                 @if (petForm.cat.beauty().errors()[0]; as error) {
                   <mat-error>{{ t(`errors.${error.kind}`) }}</mat-error>
                 }

@@ -37,11 +37,11 @@ export class FakeDiagram {
   }
 
   moveNodesBy(moved: Node[], { x, y }: Point) {
-    const ids = moved.map(({ id }) => id);
+    const ids = new Set(moved.map(({ id }) => id));
     this.nodes.update((nodes) =>
       nodes.map(({ position, ...node }) => ({
         ...node,
-        position: ids.includes(node.id) ? { x: position.x + x, y: position.y + y } : position,
+        position: ids.has(node.id) ? { x: position.x + x, y: position.y + y } : position,
       }))
     );
     return Promise.resolve();
