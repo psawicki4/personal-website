@@ -18,12 +18,4 @@ export const storage = {
       // Nothing to do, the value lasts until the page is closed
     }
   },
-
-  remove(key: string) {
-    try {
-      localStorage.removeItem(key);
-    } catch {
-      // Nothing was saved
-    }
-  },
 };
