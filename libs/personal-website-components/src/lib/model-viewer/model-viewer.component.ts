@@ -15,7 +15,6 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import type { Vector3Tuple } from 'three';
 import { LoadErrorComponent } from '../load-error/load-error.component';
 import { SpinnerComponent } from '../spinner/spinner.component';
-import { loadModel } from './load-model';
 import { LICENSES, Model } from './model';
 import { ModelScene } from './model-scene';
 
@@ -55,12 +54,11 @@ export class ModelViewerComponent {
   protected readonly unsupported = signal(false);
   protected readonly licenseUrl = computed(() => LICENSES[this.model().license]);
   protected readonly gltf = resource({
-    params: () => this.scene() && this.model(),
-    loader: async ({ params, abortSignal }) => {
-      const gltf = await loadModel(params, abortSignal);
-      await this.scene()?.prepare(gltf, params);
-      return gltf;
+    params: () => {
+      const scene = this.scene();
+      return scene && { scene, model: this.model() };
     },
+    loader: ({ params: { scene, model }, abortSignal }) => scene.load(model, abortSignal),
   });
 
   constructor() {

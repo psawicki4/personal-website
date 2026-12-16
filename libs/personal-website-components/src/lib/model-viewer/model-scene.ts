@@ -12,9 +12,11 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { compileShaders } from './compile-shaders';
 import { createSurroundings } from './create-surroundings';
 import { disposeModel } from './dispose-model';
 import { Glow } from './glow';
+import { loadModel } from './load-model';
 import { Model } from './model';
 
 interface SceneOptions {
@@ -57,7 +59,7 @@ export class ModelScene {
   private model: Object3D | undefined;
   private mixer: AnimationMixer | undefined;
   private glow: Glow | undefined;
-  private surroundings: WebGLRenderTarget | undefined;
+  private surroundings: Promise<WebGLRenderTarget> | undefined;
   private compiling: Promise<unknown> | undefined;
 
   /** Throws an error when the browser doesn't support WebGL. */
@@ -96,28 +98,30 @@ export class ModelScene {
     this.controls.rotateUp(y * KEYBOARD_STEP);
   }
 
-  /**
-   * Turns on the effects of a model and compiles its shaders in the background. On first use it would block
-   * the whole page.
-   */
-  async prepare({ scene }: GLTF, { glow, reflections }: Model) {
-    if (reflections) {
-      this.surroundings ??= createSurroundings(this.renderer);
-      this.scene.environment = this.surroundings.texture;
-      this.scene.environmentIntensity = reflections;
-    } else {
-      this.scene.environment = null;
-    }
+  /** Loads a model and turns on its effects. Nothing is visible until `show`. */
+  async load(model: Model, signal: AbortSignal): Promise<GLTF> {
+    const { glow, reflections } = model;
+    const [gltf, surroundings] = await Promise.all([
+      loadModel(model, signal),
+      reflections ? (this.surroundings ??= createSurroundings(this.renderer)) : undefined,
+    ]);
+    // Meanwhile another model could be chosen
+    signal.throwIfAborted();
 
+    this.scene.environment = surroundings?.texture ?? null;
+    this.scene.environmentIntensity = reflections ?? 1;
     this.glow?.dispose();
     this.glow = glow && new Glow(this.renderer, this.scene, this.camera, glow);
-    this.glow?.toggle(this.glowing);
     this.resize();
 
-    const compile = () => this.renderer.compileAsync(scene, this.camera, this.scene);
-    const compiled = this.glow ? this.glow.compile(compile) : compile();
+    // Here the model is in the scene only to be compiled
+    this.scene.add(gltf.scene);
+    const compiled = compileShaders(this.renderer, () => this.draw());
+    this.scene.remove(gltf.scene);
+    this.glow?.toggle(this.glowing);
     this.compiling = Promise.all([this.compiling, compiled]);
     await compiled;
+    return gltf;
   }
 
   /** Replaces the model. */
@@ -138,6 +142,7 @@ export class ModelScene {
       disposeModel(this.model);
       this.model = undefined;
       this.mixer = undefined;
+      this.renderer.clear();
     }
   }
 
@@ -150,7 +155,7 @@ export class ModelScene {
     // Three.js can't stop compiling, and without the renderer it would end with an error
     await this.compiling;
     this.glow?.dispose();
-    this.surroundings?.dispose();
+    (await this.surroundings)?.dispose();
     this.renderer.dispose();
     // Browsers limit the number of contexts, and an unused one waits for the garbage collector
     this.renderer.forceContextLoss();
@@ -180,6 +185,13 @@ export class ModelScene {
   }
 
   private render() {
+    // Without a model there is nothing to draw, and the effects of the next one may not be ready yet
+    if (this.model) {
+      this.draw();
+    }
+  }
+
+  private draw() {
     if (this.glow) {
       this.glow.render();
     } else {
