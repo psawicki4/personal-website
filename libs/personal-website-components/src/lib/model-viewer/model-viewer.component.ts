@@ -8,11 +8,13 @@ import {
   inject,
   input,
   resource,
+  ResourceStreamItem,
   signal,
   viewChild,
 } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import type { Vector3Tuple } from 'three';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { LoadErrorComponent } from '../load-error/load-error.component';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { LICENSES, Model } from './model';
@@ -59,7 +61,15 @@ export class ModelViewerComponent {
       const scene = this.scene();
       return scene && { scene, model: this.model() };
     },
-    loader: ({ params: { scene, model }, abortSignal }) => scene.load(model, abortSignal),
+    // With a `loader` Angular would wait for the model before it ends the start of the whole page
+    stream: ({ params: { scene, model }, abortSignal }) => {
+      const result = signal<ResourceStreamItem<GLTF | undefined>>({ value: undefined });
+      scene.load(model, abortSignal).then(
+        (value) => result.set({ value }),
+        (cause: unknown) => result.set({ error: new Error(`Loading of ${model.url} failed`, { cause }) })
+      );
+      return result;
+    },
   });
 
   constructor() {

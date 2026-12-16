@@ -147,9 +147,15 @@ describe('ModelViewerComponent', () => {
     return (graphics.scene as Scene).environment;
   };
 
+  /** The rest of the page doesn't wait for a model, so `whenStable` is not enough. */
+  async function loaded() {
+    await fixture.whenStable();
+    await vi.waitFor(() => expect(element().querySelector('mat-spinner')).toBeNull());
+  }
+
   async function show(model: Model) {
     fixture.componentRef.setInput('model', model);
-    await fixture.whenStable();
+    await loaded();
   }
 
   beforeEach(() => {
@@ -252,9 +258,18 @@ describe('ModelViewerComponent', () => {
     expect(element().querySelector('mat-spinner')).not.toBeNull();
 
     compiled.next();
-    await fixture.whenStable();
+    await loaded();
     expect(shownModels()).toEqual([rock.scene]);
-    expect(element().querySelector('mat-spinner')).toBeNull();
+  });
+
+  it('should not keep the rest of the page waiting for the model', async () => {
+    vi.mocked(loadModel).mockReturnValue(firstValueFrom(new Subject<GLTF>()));
+    fixture.componentRef.setInput('model', ROCK);
+
+    await fixture.whenStable();
+
+    expect(loadModel).toHaveBeenCalled();
+    expect(element().querySelector('mat-spinner')).not.toBeNull();
   });
 
   it('should clear the canvas while another model loads', async () => {
@@ -296,7 +311,7 @@ describe('ModelViewerComponent', () => {
 
     await show(PLANE);
     slowRock.next(rock.gltf);
-    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve));
 
     expect(shownModels()).toEqual([plane.scene]);
     expect(element().querySelector('mat-spinner')).toBeNull();
@@ -312,6 +327,7 @@ describe('ModelViewerComponent', () => {
     const loader = TestbedHarnessEnvironment.loader(fixture);
     const retry = await loader.getHarness(MatButtonHarness.with({ text: 'Ponów' }));
     await retry.click();
+    await loaded();
 
     expect(element().querySelector('[role=alert]')).toBeNull();
     expect(shownModels()).toEqual([rock.scene]);
