@@ -85,7 +85,7 @@ The production server keeps pages in memory: restart it after every build.
 ## 3D models
 
 - Optimize a new file with glTF-Transform, installed globally: `gltf-transform optimize <in> <out> --compress meshopt --texture-compress webp --texture-size 1024`. The tool leaves some waste to remove by hand: repeated cycles of an animation, tangents of morph targets (three.js ignores them) and `KHR_materials_transmission`, which draws the whole scene twice.
-- The size of a model on the screen depends on the height of the canvas. On the home page the width of the model must not be more than 0.36 of that height, otherwise it doesn't fit its column on laptops.
+- The size of a model on the screen depends on the height of the canvas. On the home page the width of the model must not be more than 0.41 of that height, otherwise it doesn't fit its column on laptops.
 - three.js compiles shaders when it draws something for the first time, on Windows for almost a second. Draw every new effect through `compileShaders()` first, it compiles them in the background.
 
 ## Deployment (Vercel)

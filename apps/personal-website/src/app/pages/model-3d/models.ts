@@ -20,7 +20,7 @@ export const models: [NamedModel, ...NamedModel[]] = [
     name: 'hover_bike',
     url: 'assets/models/hover_bike.glb',
     scale: 0.0045,
-    glow: { strength: 0.7, radius: 0, threshold: 2 },
+    glow: { strength: 0.3, radius: 0, threshold: 2 },
     reflections: 0.3,
     title: 'Hover bike - "The Rocket"',
     author: 'TuppsM',
