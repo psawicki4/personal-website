@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTranslocoTesting } from 'utils/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { provideTranslocoTesting } from '../testing';
 import { PageMetadata } from './page-metadata';
 
 @Component({ template: '' })

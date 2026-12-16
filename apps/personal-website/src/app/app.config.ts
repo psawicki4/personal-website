@@ -3,10 +3,8 @@ import { MAT_ICON_DEFAULT_OPTIONS } from '@angular/material/icon';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter, TitleStrategy, withInMemoryScrolling, withNavigationErrorHandler } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
-import { LANG_CODES } from 'utils';
+import { LANG_CODES, openFromServer, PageMetadata } from 'utils';
 import { routes } from './app.routes';
-import { openFromServer } from './open-from-server';
-import { PageMetadata } from './page-metadata';
 import { TranslationLoader } from './translation-loader';
 
 export const appConfig: ApplicationConfig = {

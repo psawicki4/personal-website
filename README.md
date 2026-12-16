@@ -59,7 +59,7 @@ An Nx monorepo with three projects. Lint guards the direction of imports: the ap
 ```
 apps/personal-website              the app, every page in its own folder in src/app/pages
 libs/personal-website-components   user interface shared by pages
-libs/utils                         language of the page and small helpers
+libs/utils                         language and metadata of the page, small helpers
 ```
 
 - **Rendering.** All pages are prerendered during the build and hydrated in the browser. The server renders only what can't be known earlier, which is the "not found" page.
