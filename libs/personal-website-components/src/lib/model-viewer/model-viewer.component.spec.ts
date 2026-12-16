@@ -9,8 +9,10 @@ import {
   Mesh,
   MeshBasicMaterial,
   Object3D,
+  PerspectiveCamera,
   Scene,
   Texture,
+  Vector3,
   WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
@@ -215,7 +217,10 @@ describe('ModelViewerComponent', () => {
     fixture = TestBed.createComponent(ModelViewerComponent);
   });
 
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
 
   it('should show the model with links to its source and license', async () => {
     const rock = createGltf();
@@ -241,6 +246,21 @@ describe('ModelViewerComponent', () => {
 
     expect(caption()).toBe('Rock (Someone, CC BY 4.0), na podstawie Stone (Anybody, CC BY 4.0)');
     expect(links()).toContain('https://example.com/stone');
+  });
+
+  it('should not cut the sides of the model in a narrow place', async () => {
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(100);
+    vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(400);
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+    fixture.componentRef.setInput('camera', [0, 0, 4]);
+
+    await show(ROCK);
+    graphics.drawFrame?.();
+
+    const camera = graphics.camera as PerspectiveCamera;
+    camera.updateMatrixWorld();
+    // The side of a model that takes half of the height
+    expect(new Vector3(0.9, 0, 0).project(camera).x).toBeLessThan(1);
   });
 
   it('should free the memory of models that are no longer shown', async () => {
