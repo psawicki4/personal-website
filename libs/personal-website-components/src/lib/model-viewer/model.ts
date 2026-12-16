@@ -1,8 +1,15 @@
 /** Every model shown on the website has to link to its license. */
 export const LICENSES = {
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
-  'CC BY-NC 4.0': 'https://creativecommons.org/licenses/by-nc/4.0/',
 };
+
+/** The details of somebody's work that its license requires to show. */
+export interface Credit {
+  title: string;
+  author: string;
+  source: string;
+  license: keyof typeof LICENSES;
+}
 
 /** How the light spreads around the brightest parts of a model. */
 export interface GlowOptions {
@@ -13,8 +20,7 @@ export interface GlowOptions {
   threshold: number;
 }
 
-/** A 3D model with the details that its license requires to show. */
-export interface Model {
+export interface Model extends Credit {
   /** A file in the GLB format. */
   url: string;
   /** Models come in very different units. */
@@ -22,8 +28,6 @@ export interface Model {
   glow?: GlowOptions;
   /** How strongly the model reflects its surroundings. Without it there are no reflections. */
   reflections?: number;
-  title: string;
-  author: string;
-  source: string;
-  license: keyof typeof LICENSES;
+  /** The work of another author that this model was made from. */
+  basedOn?: Credit;
 }

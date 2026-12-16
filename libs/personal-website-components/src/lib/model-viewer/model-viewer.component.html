@@ -19,8 +19,11 @@
     }
   </ng-container>
 </div>
-<p class="text-center text-xs italic text-gray-400">
-  <a class="underline" [href]="model().source">{{ model().title }}</a> ({{ model().author }},
-  <a class="underline" rel="license" [href]="licenseUrl()">{{ model().license }}</a
-  >)
+<p *transloco="let t; prefix: 'MODEL_VIEWER'" class="text-center text-xs italic text-gray-400">
+  @for (work of credits(); track work.source) {
+    {{ $first ? '' : t('based-on') }}
+    <a class="underline" [href]="work.source">{{ work.title }}</a> ({{ work.author }},
+    <a class="underline" rel="license" [href]="licenses[work.license]">{{ work.license }}</a
+    >){{ $last ? '' : ',' }}
+  }
 </p>

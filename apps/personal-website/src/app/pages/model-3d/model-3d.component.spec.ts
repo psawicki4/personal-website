@@ -60,7 +60,7 @@ describe('Model3DComponent', () => {
     const turtle = await loader.getHarness(MatButtonHarness.with({ text: 'Żółw' }));
     await turtle.click();
 
-    expect(viewer(fixture)).toContain('Juvenile Green Sea Turtle');
+    expect(viewer(fixture)).toContain('Sea Turtle Lowpoly Animated');
     const pressed = await loader.getAllHarnesses(MatButtonHarness.with({ selector: '[aria-pressed=true]' }));
     expect(await Promise.all(pressed.map((button) => button.getText()))).toEqual(['Żółw']);
   });

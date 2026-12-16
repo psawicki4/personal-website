@@ -10,6 +10,10 @@ describe('Home page', () => {
 
   it('should show a 3D scene with credits', () => {
     cy.get('main canvas:visible').should('have.length', 1);
-    cy.contains('main a:visible', 'Stylized rock').should('have.attr', 'href', 'https://skfb.ly/ovEzD');
+    cy.contains('main a:visible', 'Koi Fish')
+      .should('have.attr', 'href')
+      .and('match', /^https:\/\/sketchfab\.com\/3d-models\/koi-fish-/);
+    cy.get('main mat-spinner').should('not.exist');
+    cy.get('main [role=alert]').should('not.exist');
   });
 });

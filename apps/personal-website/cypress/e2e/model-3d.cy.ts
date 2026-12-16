@@ -8,7 +8,9 @@ describe('3D viewer', () => {
 
     cy.contains('button', 'Żółw').click();
 
-    cy.get('main').should('contain', 'Juvenile Green Sea Turtle').and('not.contain', 'Stylized WW1 Plane');
+    cy.get('main').should('contain', 'Sea Turtle Lowpoly Animated').and('not.contain', 'Stylized WW1 Plane');
+    cy.get('mat-spinner').should('not.exist');
+    cy.get('[role=alert]').should('not.exist');
   });
 
   it('should draw a model with and without its glow', () => {

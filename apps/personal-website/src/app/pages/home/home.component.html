@@ -12,12 +12,12 @@
       @defer (on viewport(scene)) {
         <lib-model-viewer
           class="grow"
-          [model]="rock"
-          [camera]="[3, 1.6, 2]"
-          [target]="[0, 1.6, 0]"
+          [model]="koi"
+          [camera]="[0, 1.5, 4]"
           [zoom]="false"
-          [rotationSpeed]="reducedMotion() ? 0 : 0.3"
+          [rotationSpeed]="reducedMotion() ? 0 : 0.25"
           [animated]="!reducedMotion()"
+          [lightIntensity]="2"
         />
       }
     </div>

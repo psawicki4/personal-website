@@ -104,7 +104,7 @@ const ROCK: Model = {
   title: 'Rock',
   author: 'Someone',
   source: 'https://example.com/rock',
-  license: 'CC BY-NC 4.0',
+  license: 'CC BY 4.0',
 };
 const PLANE: Model = { ...ROCK, url: 'plane.glb', title: 'Plane' };
 const GLOW = { strength: 1, radius: 1, threshold: 1 };
@@ -136,6 +136,8 @@ describe('ModelViewerComponent', () => {
   let scroll: (visible: boolean) => void;
 
   const element = () => fixture.nativeElement as HTMLElement;
+  const caption = () => element().lastElementChild?.textContent.replace(/\s+/g, ' ').trim();
+  const links = () => [...element().querySelectorAll('a')].map(({ href }) => href);
   const shownModels = () => {
     graphics.drawFrame?.();
     return graphics.models;
@@ -180,7 +182,12 @@ describe('ModelViewerComponent', () => {
         provideTranslocoTesting({
           pl: {
             'try-again': 'Ponów',
-            MODEL_VIEWER: { help: 'Użyj strzałek', error: 'Błąd', unsupported: 'Brak WebGL' },
+            MODEL_VIEWER: {
+              help: 'Użyj strzałek',
+              error: 'Błąd',
+              unsupported: 'Brak WebGL',
+              'based-on': 'na podstawie',
+            },
           },
         }),
       ],
@@ -197,11 +204,23 @@ describe('ModelViewerComponent', () => {
     await show(ROCK);
 
     expect(shownModels()).toEqual([rock.scene]);
-    expect(element().textContent).toContain('Rock (Someone, CC BY-NC 4.0)');
-    expect([...element().querySelectorAll('a')].map(({ href }) => href)).toEqual([
-      'https://example.com/rock',
-      'https://creativecommons.org/licenses/by-nc/4.0/',
-    ]);
+    expect(caption()).toBe('Rock (Someone, CC BY 4.0)');
+    expect(links()).toEqual(['https://example.com/rock', 'https://creativecommons.org/licenses/by/4.0/']);
+  });
+
+  it('should also credit the work that the model was made from', async () => {
+    const stone = {
+      title: 'Stone',
+      author: 'Anybody',
+      source: 'https://example.com/stone',
+      license: 'CC BY 4.0',
+    } as const;
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+
+    await show({ ...ROCK, basedOn: stone });
+
+    expect(caption()).toBe('Rock (Someone, CC BY 4.0), na podstawie Stone (Anybody, CC BY 4.0)');
+    expect(links()).toContain('https://example.com/stone');
   });
 
   it('should free the memory of models that are no longer shown', async () => {
