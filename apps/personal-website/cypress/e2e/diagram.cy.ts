@@ -82,7 +82,7 @@ describe('Diagram builder', () => {
 
     port('verification', 'left').then((target) => {
       const { x: clientX, y: clientY } = middle(target);
-      const pointer = { eventConstructor: 'PointerEvent', pointerId: 1, button: 0, force: true };
+      const pointer = { eventConstructor: 'PointerEvent', pointerId: 1, button: 0 };
       port('is-valid', 'bottom').trigger('pointerdown', pointer);
       cy.document().trigger('pointermove', { ...pointer, clientX, clientY });
       cy.document().trigger('pointerup', { ...pointer, clientX, clientY });

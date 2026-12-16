@@ -171,6 +171,7 @@
     "model-animation": "Animacja modelu"
   },
   "MODEL_VIEWER": {
+    "help": "Model 3D. Obracaj go strzałkami.",
     "error": "Nie udało się załadować modelu.",
     "unsupported": "Ta przeglądarka nie obsługuje WebGL, więc nie pokaże modelu 3D."
   },

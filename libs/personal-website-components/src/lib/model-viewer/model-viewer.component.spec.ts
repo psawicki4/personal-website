@@ -120,7 +120,10 @@ describe('ModelViewerComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         provideTranslocoTesting({
-          pl: { 'try-again': 'Ponów', MODEL_VIEWER: { error: 'Błąd', unsupported: 'Brak WebGL' } },
+          pl: {
+            'try-again': 'Ponów',
+            MODEL_VIEWER: { help: 'Użyj strzałek', error: 'Błąd', unsupported: 'Brak WebGL' },
+          },
         }),
       ],
     });
@@ -242,6 +245,19 @@ describe('ModelViewerComponent', () => {
 
     scroll(true);
     expect(graphics.drawFrame).not.toBeNull();
+  });
+
+  it('should tell screen readers what the model is and that the arrow keys turn it', async () => {
+    vi.mocked(loadModel).mockResolvedValue(createGltf().gltf);
+    await show(ROCK);
+
+    const canvas = element().querySelector('canvas');
+    const help = element().querySelector(`#${canvas?.getAttribute('aria-describedby')}`);
+
+    // With the role "img" a screen reader would keep the arrows for itself
+    expect(canvas?.getAttribute('role')).toBe('application');
+    expect(canvas?.getAttribute('aria-label')).toBe(ROCK.title);
+    expect(help?.textContent).toBe('Użyj strzałek');
   });
 
   it('should turn the model with the arrow keys', async () => {
