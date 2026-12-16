@@ -3,6 +3,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatButtonHarness } from '@angular/material/button/testing';
 import { MatDialogHarness } from '@angular/material/dialog/testing';
+import { provideRouter } from '@angular/router';
 import { reloadPage } from 'utils';
 import { provideTranslocoTesting } from 'utils/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,6 +21,7 @@ describe('HeaderComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         provideTranslocoTesting({
           pl: { contact: 'Kontakt', 'open-menu': 'Otwórz menu', CONTACT: { contact: 'Napisz do mnie' } },
         }),
@@ -29,14 +31,12 @@ describe('HeaderComponent', () => {
     loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
   });
 
-  it('should ask to open the menu', async () => {
-    const openMenu = vi.fn();
-    fixture.componentInstance.open.subscribe(openMenu);
-
+  it('should open the menu in a drawer', async () => {
     const button = await loader.getHarness(MatButtonHarness.with({ selector: '[aria-label="Otwórz menu"]' }));
     await button.click();
 
-    expect(openMenu).toHaveBeenCalledOnce();
+    const drawer = (fixture.nativeElement as HTMLElement).querySelector('dialog');
+    expect(drawer?.open).toBe(true);
   });
 
   it('should show contact details in a dialog', async () => {

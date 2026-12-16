@@ -5,11 +5,10 @@ import { inject as injectAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { HeaderComponent, MenuComponent } from 'personal-website-components';
 import { LangService } from 'utils';
-import { MenuDrawerComponent } from './menu-drawer.component';
 
 @Component({
   selector: 'psa-root',
-  imports: [HeaderComponent, MenuComponent, MenuDrawerComponent, RouterLink, RouterOutlet, TranslocoDirective],
+  imports: [HeaderComponent, MenuComponent, RouterLink, RouterOutlet, TranslocoDirective],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

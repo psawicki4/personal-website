@@ -1,8 +1,7 @@
 <a *transloco="let t" class="skip-link" [routerLink]="[]" fragment="main">{{ t('skip-to-content') }}</a>
-<psa-menu-drawer #drawer />
 <div class="min-h-dvh flex flex-col gap-4">
   @defer (hydrate when started(); hydrate on timer(2s)) {
-    <lib-header class="mt-4" (open)="drawer.open()" />
+    <lib-header class="mt-4" />
   } @placeholder {
     <div class="min-h-14"></div>
   }

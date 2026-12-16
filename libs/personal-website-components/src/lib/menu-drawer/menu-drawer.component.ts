@@ -1,10 +1,10 @@
 import { Component, ElementRef, viewChild } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { MenuComponent } from 'personal-website-components';
+import { MenuComponent } from '../menu/menu.component';
 
 /** The menu on screens that are too narrow to keep it next to the page. */
 @Component({
-  selector: 'psa-menu-drawer',
+  selector: 'lib-menu-drawer',
   imports: [MenuComponent, TranslocoDirective],
   templateUrl: './menu-drawer.component.html',
   styleUrl: './menu-drawer.component.scss',
