@@ -25,6 +25,8 @@ export interface Model extends Credit {
   url: string;
   /** Models come in very different units. */
   scale: number;
+  /** Turned by 180 degrees at the start. */
+  turnedAround?: boolean;
   glow?: GlowOptions;
   /** How strongly the model reflects its surroundings. Without it there are no reflections. */
   reflections?: number;
