@@ -31,7 +31,7 @@ Angular 22 portfolio site with SSR, in an Nx monorepo. Package manager: pnpm.
 - `apps/personal-website` – the app. Pages live in `src/app/pages/<page>` (home, diagram, form, grid, list-page, model-3d, not-found). SSR entry: `src/server.ts`, `src/main.server.ts`.
 - `apps/personal-website/public` – files copied to the website as they are (fonts, 3D models, `sitemap.xml`, ...).
 - `libs/personal-website-components` – shared UI components (header, menu, card, list, 3D model viewer, ...). It has several entry points, see "Bundles and loading".
-- `libs/utils` – shared helpers without UI. `utils/testing` is only for tests.
+- `libs/utils` – code without UI: the language and metadata of the page, small helpers. `utils/testing` is only for tests.
 - Translations: `apps/personal-website/src/assets/i18n/{pl,en}.json` (Transloco, default `pl`). Both languages share one address, and the server always renders Polish.
 
 ## Stack
@@ -73,7 +73,7 @@ The production server keeps pages in memory: restart it after every build.
 - Accessibility: semantic HTML, labels on form controls and icon buttons, keyboard support, sufficient contrast.
 - Layout: pages use container queries (`@3xl:`, not `lg:`), because the menu takes a part of the window. `layout.cy.ts` checks that nothing sticks out from 320 px up.
 - Formatting is Prettier (`printWidth: 120`, single quotes) and runs via lint-staged on commit – do not hand-format against it.
-- Shared, reusable UI goes in `libs/personal-website-components`; page-specific code stays in the page folder.
+- Shared, reusable UI goes in `libs/personal-website-components`, code without UI in `libs/utils`; page-specific code stays in the page folder. The main folder of the app keeps only `app.*` files and `translation-loader.ts`, which can't move because it loads the texts of the app.
 
 ## Bundles and loading
 
@@ -102,7 +102,7 @@ The production server keeps pages in memory: restart it after every build.
 - Unit tests use a component through the DOM, by roles and labels, with texts from `provideTranslocoTesting()`. They don't call its methods.
 - Every bug fix comes with a test that fails without it.
 - E2e tests open pages with `visitPage()`, which waits for hydration. An error in the browser console fails the test.
-- `vi.mock` works only in the libraries. In the app use `vi.stubGlobal` or a provider.
+- `vi.mock` works only in the libraries. In the app use `vi.stubGlobal` or a provider. Tests of the libraries can't replace `location`.
 
 ## Code review guidelines
 

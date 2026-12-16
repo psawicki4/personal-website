@@ -8,6 +8,6 @@ import { NavigationError, Router } from '@angular/router';
 export function openFromServer({ url }: NavigationError) {
   // The first page has just come from the server, so asking for it again would never end
   if (inject(Router).navigated) {
-    location.assign(url);
+    open(url, '_self');
   }
 }
