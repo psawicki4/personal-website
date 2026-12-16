@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { CardComponent } from 'personal-website-components';
+import { CardComponent, DeferErrorComponent } from 'personal-website-components';
 import { type Model, ModelViewerComponent } from 'personal-website-components/model-viewer';
 import { mediaQuery } from 'utils';
 
 @Component({
   selector: 'psa-home',
-  imports: [CardComponent, ModelViewerComponent, TranslocoDirective],
+  imports: [CardComponent, DeferErrorComponent, ModelViewerComponent, TranslocoDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
