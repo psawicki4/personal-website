@@ -29,6 +29,21 @@ describe('Loading', () => {
     });
   }
 
+  for (const { path } of pages) {
+    it(`should remember a click made before the scripts of ${path} start`, () => {
+      cy.visit(path, {
+        failOnStatusCode: false,
+        onBeforeLoad: ({ document }) => {
+          const click = () => Cypress.$('button:contains("Kontakt")', document).get(0).click();
+          // The first change means that the whole HTML is there, and the scripts run after it
+          document.addEventListener('readystatechange', click, { once: true });
+        },
+      });
+
+      cy.get('[role=dialog]').should('be.visible');
+    });
+  }
+
   it('should start the header and the menu also in a browser that is never idle', () => {
     cy.visit('/', {
       onBeforeLoad: (win) => {

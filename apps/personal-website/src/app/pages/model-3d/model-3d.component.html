@@ -36,8 +36,8 @@
         </div>
       </div>
     </div>
-    <div class="grow flex min-h-80 max-md:aspect-square">
-      @defer (on immediate) {
+    <div #scene class="grow flex min-h-80 max-md:aspect-square">
+      @defer (on viewport(scene)) {
         <lib-model-viewer
           class="grow"
           [model]="selected()"
