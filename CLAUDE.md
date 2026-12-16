@@ -87,7 +87,7 @@ The production server keeps pages in memory: restart it after every build.
 ## 3D models
 
 - Optimize a new file with glTF-Transform, installed globally: `gltf-transform optimize <in> <out> --compress meshopt --texture-compress webp --texture-size 1024`. The tool leaves some waste to remove by hand: repeated cycles of an animation, tangents of morph targets (three.js ignores them) and `KHR_materials_transmission`, which draws the whole scene twice.
-- The size of a model on the screen depends on the height of the canvas. On the home page a model wider than 0.41 of that height doesn't fit its column on laptops. The koi takes 0.49 on purpose: in windows of 800–1020 and 1130–1540 px its tail and mouth are cut when it is seen from the side. This is left for later, so don't make it smaller.
+- The size of a model on the screen depends on the height of the canvas. Only a canvas narrower than half of its height, like on the home page on laptops, makes the model smaller, so that its sides aren't cut. This works for models that take up to half of the height, and the koi takes 0.49.
 - three.js compiles shaders when it draws something for the first time, on Windows for almost a second. Draw every new effect through `compileShaders()` first, it compiles them in the background.
 
 ## Deployment (Vercel)

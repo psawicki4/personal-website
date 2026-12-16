@@ -200,6 +200,8 @@ export class ModelScene {
   private resize() {
     const { clientWidth: width, clientHeight: height } = this.renderer.domElement;
     this.camera.aspect = width / height;
+    // A model takes up to half of the height, so in a canvas narrower than that it has to be smaller
+    this.camera.zoom = Math.min(this.camera.aspect * 2, 1);
     this.camera.updateProjectionMatrix();
     // Screens have up to 4 times more pixels, but above 2 nobody can see the difference
     const pixelRatio = Math.min(devicePixelRatio, 2);
