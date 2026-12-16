@@ -8,9 +8,11 @@ import {
   Timer,
   Vector3Tuple,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { createSurroundings } from './create-surroundings';
 import { disposeModel } from './dispose-model';
 import { Glow } from './glow';
 import { Model } from './model';
@@ -55,6 +57,7 @@ export class ModelScene {
   private model: Object3D | undefined;
   private mixer: AnimationMixer | undefined;
   private glow: Glow | undefined;
+  private surroundings: WebGLRenderTarget | undefined;
   private compiling: Promise<unknown> | undefined;
 
   /** Throws an error when the browser doesn't support WebGL. */
@@ -97,7 +100,15 @@ export class ModelScene {
    * Turns on the effects of a model and compiles its shaders in the background. On first use it would block
    * the whole page.
    */
-  async prepare({ scene }: GLTF, { glow }: Model) {
+  async prepare({ scene }: GLTF, { glow, reflections }: Model) {
+    if (reflections) {
+      this.surroundings ??= createSurroundings(this.renderer);
+      this.scene.environment = this.surroundings.texture;
+      this.scene.environmentIntensity = reflections;
+    } else {
+      this.scene.environment = null;
+    }
+
     this.glow?.dispose();
     this.glow = glow && new Glow(this.renderer, this.scene, this.camera, glow);
     this.glow?.toggle(this.glowing);
@@ -139,6 +150,7 @@ export class ModelScene {
     // Three.js can't stop compiling, and without the renderer it would end with an error
     await this.compiling;
     this.glow?.dispose();
+    this.surroundings?.dispose();
     this.renderer.dispose();
     // Browsers limit the number of contexts, and an unused one waits for the garbage collector
     this.renderer.forceContextLoss();

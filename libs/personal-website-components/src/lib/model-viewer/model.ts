@@ -20,6 +20,8 @@ export interface Model {
   /** Models come in very different units. */
   scale: number;
   glow?: GlowOptions;
+  /** How strongly the model reflects its surroundings. Without it there are no reflections. */
+  reflections?: number;
   title: string;
   author: string;
   source: string;

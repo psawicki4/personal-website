@@ -2,10 +2,21 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatButtonHarness } from '@angular/material/button/testing';
 import { firstValueFrom, Subject } from 'rxjs';
-import { BoxGeometry, Camera, Group, Mesh, MeshBasicMaterial, Object3D, Texture } from 'three';
+import {
+  BoxGeometry,
+  Camera,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  Object3D,
+  Scene,
+  Texture,
+  WebGLRenderTarget,
+} from 'three';
 import { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { provideTranslocoTesting } from 'utils/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createSurroundings } from './create-surroundings';
 import { loadModel } from './load-model';
 import { Model } from './model';
 import { ModelViewerComponent } from './model-viewer.component';
@@ -53,6 +64,7 @@ vi.mock('three', async (importOriginal) => ({
   },
 }));
 vi.mock('./load-model');
+vi.mock('./create-surroundings');
 /** Writes down the glow in the last frame. */
 const glow = vi.hoisted(() => ({ enabled: false, drawn: false, disposed: 0 }));
 vi.mock('./glow', () => ({
@@ -262,6 +274,27 @@ describe('ModelViewerComponent', () => {
     glow.drawn = false;
     graphics.drawFrame?.();
     expect(glow).toEqual({ enabled: false, drawn: false, disposed: 1 });
+  });
+
+  it('should reflect the surroundings only in a model that asks for it', async () => {
+    const surroundings = new WebGLRenderTarget();
+    const dispose = vi.spyOn(surroundings, 'dispose');
+    vi.mocked(createSurroundings).mockReturnValue(surroundings);
+    vi.mocked(loadModel).mockImplementation(() => Promise.resolve(createGltf().gltf));
+    const reflected = () => {
+      graphics.drawFrame?.();
+      return (graphics.scene as Scene).environment;
+    };
+
+    await show({ ...PLANE, reflections: 0.5 });
+    expect(reflected()).toBe(surroundings.texture);
+    expect((graphics.scene as Scene).environmentIntensity).toBe(0.5);
+
+    await show(ROCK);
+    expect(reflected()).toBeNull();
+
+    fixture.destroy();
+    await vi.waitFor(() => expect(dispose).toHaveBeenCalled());
   });
 
   it('should explain that the browser cannot show 3D models', async () => {
