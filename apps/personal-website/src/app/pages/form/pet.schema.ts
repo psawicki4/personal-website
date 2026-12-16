@@ -1,11 +1,10 @@
 import { hidden, max, maxLength, min, required, schema, validate } from '@angular/forms/signals';
-import dayjs from 'dayjs';
 import { DateTime } from 'luxon';
 import { Pet } from './pet';
 
 /** Full years that have passed since the birthday. */
 export function ageFrom(birthday: DateTime) {
-  return dayjs().diff(birthday.toJSDate(), 'year');
+  return Math.trunc(DateTime.now().diff(birthday, 'years').years);
 }
 
 /** Messages for every kind of error are in the translations, under `FORM.errors`. */

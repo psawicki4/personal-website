@@ -39,7 +39,7 @@ Angular 22 portfolio site with SSR, in an Nx monorepo. Package manager: pnpm.
 - Zoneless change detection (the Angular default, no provider needed), client hydration, standalone components.
 - State: Angular signals and `@ngrx/signals`.
 - UI: Angular Material + CDK, Tailwind CSS 4, SCSS (`src/styles`).
-- Notable libs: ag-grid, ng-diagram, three.js, luxon/dayjs.
+- Notable libs: ag-grid, ng-diagram, three.js, luxon.
 
 ## Verify every change
 

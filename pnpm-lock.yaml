@@ -273,9 +273,6 @@ importers:
       ag-grid-community:
         specifier: ^36.1.0
         version: 36.1.0
-      dayjs:
-        specifier: ^1.11.23
-        version: 1.11.23
       express:
         specifier: ^5.2.1
         version: 5.2.1(supports-color@8.1.1)
