@@ -64,6 +64,15 @@ describe('GridComponent', () => {
     expect(table()).toBe('Poland');
   });
 
+  it.each([null, undefined])('should accept a country without a capital and an area (%s)', async (missing) => {
+    await createPage();
+
+    request().flush([{ ...POLAND, capital: missing, area: missing }]);
+    await fixture.whenStable();
+
+    expect(table()).toBe('Poland');
+  });
+
   it('should let people try again when countries fail to load', async () => {
     await createPage();
     request().flush(null, { status: 503, statusText: 'Service Unavailable' });
