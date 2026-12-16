@@ -38,7 +38,8 @@ export class Glow {
   }
 
   resize(width: number, height: number, pixelRatio: number) {
-    this.composer.setSize(Math.floor(width * pixelRatio), Math.floor(height * pixelRatio));
+    this.composer.setPixelRatio(pixelRatio);
+    this.composer.setSize(width, height);
     // The glow is blurred anyway, and this way it is equally wide on every screen
     this.bloom.setSize(width, height);
   }
