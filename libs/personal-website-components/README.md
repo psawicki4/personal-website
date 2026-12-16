@@ -5,7 +5,6 @@ User interface shared by the pages of the website.
 | Import                                     | What is inside                                                                                   |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `personal-website-components`              | header, menu, language switch, card, spinner, messages about errors, "rotate your phone" message |
-| `personal-website-components/icons`        | SVG icons registered when the app starts                                                         |
 | `personal-website-components/list`         | virtual list with support for the keyboard and screen readers                                    |
 | `personal-website-components/model-viewer` | viewer of 3D models, brings three.js along                                                       |
 
