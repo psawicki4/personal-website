@@ -8,7 +8,9 @@ export async function compileShaders(renderer: WebGLRenderer, draw: () => void):
   const compiled: Promise<unknown>[] = [];
   // eslint-disable-next-line @typescript-eslint/unbound-method -- in three.js it works without `this`
   const { render } = renderer;
-  renderer.render = (scene, camera) => void compiled.push(renderer.compileAsync(scene, camera));
+  renderer.render = (scene, camera) => {
+    compiled.push(renderer.compileAsync(scene, camera));
+  };
   try {
     draw();
   } finally {

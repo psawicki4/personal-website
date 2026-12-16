@@ -101,9 +101,12 @@ export class ModelScene {
   /** Loads a model and turns on its effects. Nothing is visible until `show`. */
   async load(model: Model, signal: AbortSignal): Promise<GLTF> {
     const { glow, reflections } = model;
+    if (reflections) {
+      this.surroundings ??= createSurroundings(this.renderer);
+    }
     const [gltf, surroundings] = await Promise.all([
       loadModel(model, signal),
-      reflections ? (this.surroundings ??= createSurroundings(this.renderer)) : undefined,
+      reflections ? this.surroundings : undefined,
     ]);
     // Meanwhile another model could be chosen
     signal.throwIfAborted();

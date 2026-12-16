@@ -13,6 +13,7 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { FakeMatIconRegistry } from '@angular/material/icon/testing';
 import { MatInputHarness } from '@angular/material/input/testing';
 import { MatRadioButtonHarness } from '@angular/material/radio/testing';
+import { MatSliderHarness } from '@angular/material/slider/testing';
 import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { provideTranslocoTesting } from 'utils/testing';
@@ -113,6 +114,20 @@ describe('FormComponent', () => {
       expect(await errors('Data urodzin (jeśli znana)')).toEqual(['Błędny format daty (YYYY-MM-DD)']);
     }
     expect(model().cat.age).toBeNull();
+  });
+
+  it('should announce that the cat is not beautiful enough', async () => {
+    await choose('kot');
+    const beauty = await (await loader.getHarness(MatSliderHarness)).getEndThumb();
+    const messageId = await (await beauty.host()).getAttribute('aria-describedby');
+    const message = page.querySelector(`#${messageId}`);
+    // Screen readers announce only the changes in an element that was there before
+    expect(message?.ariaLive).toBe('polite');
+    expect(message?.textContent).toBe('');
+
+    await beauty.setValue(4);
+
+    expect(message?.textContent).toBe('Piękno kota nie może wynosić poniżej 5');
   });
 
   it('should find breeds by their names in the language of the page', async () => {
